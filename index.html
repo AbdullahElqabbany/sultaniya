@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tarsus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='%238a5320'%3E%3Cpath d='M-7-7H7V7H-7z'/%3E%3Cpath d='M-7-7H7V7H-7z' transform='rotate(45)'/%3E%3C/svg%3E">
+<style>
+:root { --paper: #f6efe1; --panel: #ede2cc; --ink: #2a2119; --soft: #65543f; --accent: #84501f; --line: #cdbb9a; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1b1713; --panel: #28211a; --ink: #e9dfce; --soft: #b8a88f; --accent: #dba765; --line: #51442f; }
+}
+* { box-sizing: border-box; }
+html { font-size: 118.75%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.65; }
+main, #scores { max-width: 34rem; margin: 0 auto; padding: 0 1.1rem; }
+main { padding-top: 1.6rem; padding-bottom: 4rem; }
+h1, h2 { line-height: 1.25; font-weight: 600; margin: 0 0 1.1rem; }
+h1:focus, h2:focus, .reply:focus { outline: none; }
+p { margin: 0 0 1.05rem; overflow-wrap: break-word; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.small { font-size: .8rem; color: var(--soft); margin: 0 0 .35rem; }
+
+#bar { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+#scores { display: flex; gap: .7rem; padding-top: .45rem; padding-bottom: .55rem; }
+#scores div { flex: 1; min-width: 0; font-size: .68rem; line-height: 1.4; color: var(--soft); }
+#scores i { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#scores b { display: block; height: 100%; background: var(--accent); }
+
+button { display: block; width: 100%; min-height: 3rem; margin: 0 0 .65rem; padding: .65rem .95rem; font: inherit; line-height: 1.4; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.ask { background: none; border-style: dashed; }
+.group { margin-top: 1.7rem; }
+.reply { border-left: 3px solid var(--line); padding-left: .95rem; margin: 1.3rem 0; }
+.change { color: var(--accent); font-weight: 600; }
+
+.history { background: var(--panel); border-top: 3px double var(--accent); border-bottom: 3px double var(--accent); padding: 1.2rem 1.1rem .4rem; margin: 0 -1.1rem; }
+.history ul { padding-left: 1.1rem; font-size: .88rem; }
+
+.title { text-align: center; padding-top: 12vh; }
+.title svg { width: 100%; height: 120px; color: var(--accent); margin-bottom: 1.6rem; }
+.title h1 { font-size: 2.6rem; }
+.title button { text-align: center; }
+</style>
+</head>
+<body>
+<header id="bar" hidden><div id="scores"></div></header>
+<main id="page"><p>Loading…</p></main>
+
+<!-- Game rules: no page access in here, so they can be tested on their own. -->
+<script id="rules">
+function passes(st, cond) {
+  if (!cond) return true;
+  return cond.split(",").every(part => part.split("|").some(item => {
+    item = item.trim();
+    const m = item.match(/^(\w+)\s*(>=|<=|<|>|=)\s*(\d+)$/);
+    if (!m) return item[0] === "!" ? !st.flags[item.slice(1)] : !!st.flags[item];
+    const have = st.scores[m[1]], want = +m[3];
+    return { ">=": have >= want, "<=": have <= want, "<": have < want, ">": have > want, "=": have === want }[m[2]];
+  }));
+}
+
+function apply(st, effect) {
+  for (const k in effect.fx || {}) st.scores[k] = Math.min(10, Math.max(0, st.scores[k] + effect.fx[k]));
+  for (const f of effect.clear || []) delete st.flags[f];
+  for (const f of effect.set || []) st.flags[f] = true;
+}
+
+const copyState = st => ({ scores: { ...st.scores }, flags: { ...st.flags }, used: { ...st.used } });
+
+function newGame(story) {
+  const st = { scores: { ...story.vars }, flags: {}, used: {}, snap: null };
+  arrive(story, st, story.start);
+  return st;
+}
+
+// Moves to a scene, applying its enter effects and following any routes.
+function arrive(story, st, id) {
+  for (;;) {
+    const node = story.nodes[id];
+    if (node.chapter > (st.snap ? st.snap.chapter : 0)) st.snap = { chapter: node.chapter, id, ...copyState(st) };
+    st.id = id;
+    st.result = null;
+    for (const e of node.enter || []) if (passes(st, e.if)) apply(st, e);
+    if (!node.route) {
+      // Fixed on arrival, so asking a question can't rewrite text already read.
+      st.extra = (node.extra || []).flatMap((x, i) => passes(st, x.if) ? [i] : []);
+      return;
+    }
+    id = node.route.find(r => passes(st, r.if)).to;
+  }
+}
+
+function restartChapter(story, st) {
+  const fresh = { ...copyState(st.snap), snap: null };
+  arrive(story, fresh, st.snap.id);
+  return fresh;
+}
+
+const visibleScores = (story, st) => story.visible.filter(v => !(st.flags.out && story.hiddenWhenOut.includes(v)));
+
+const openChoices = (story, st) => (story.nodes[st.id].choices || []).filter(c => passes(st, c.if));
+
+function askQuestion(story, st, i) {
+  st.used[st.id + ":" + i] = true;
+  apply(st, story.nodes[st.id].ask[i]);
+}
+
+function pick(story, st, choice) {
+  const before = { ...st.scores };
+  const extras = (choice.outIf || []).filter(o => passes(st, o.if));
+  apply(st, choice);
+  extras.forEach(o => apply(st, o));
+  const text = [...(choice.out || []), ...extras.flatMap(o => o.text || [])];
+  const next = choice.next || story.nodes[st.id].next;
+  if (!text.length && next !== "END") return arrive(story, st, next);
+  const change = visibleScores(story, st).map(v => [v, st.scores[v] - before[v]]).filter(c => c[1]);
+  st.result = { text, next, change };
+}
+</script>
+
+<script>
+const KEY = "tarsus-save";
+const page = document.getElementById("page"), bar = document.getElementById("bar"), scores = document.getElementById("scores");
+let story, st, drawnAt = 0;
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* play on without saving */ }
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    return s && story.nodes[s.id] && s.scores && s.flags && s.used && s.extra && s.snap ? s : null;
+  } catch { return null; }
+}
+
+function el(tag, props, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+const para = text => el("p", {}, ...text.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
+// The short delay stops a double tap from also picking something on the next screen.
+const button = (label, act, className = "") => el("button", { type: "button", className, onclick() { if (performance.now() - drawnAt > 300) act(); } }, label);
+const heading = (tag, text) => el(tag, { tabIndex: -1 }, text);
+
+// Runs one step of the game, then saves and draws it.
+function step(act) {
+  act();
+  save();
+  draw();
+}
+
+function nextButtons(next) {
+  if (next !== "END") return [button("Continue", () => step(() => arrive(story, st, next)))];
+  return [
+    el("p", { className: "small" }, "The end"),
+    button("Play again", () => step(() => { st = newGame(story); })),
+    button("Restart this chapter", () => step(() => { st = restartChapter(story, st); })),
+  ];
+}
+
+function drawScores() {
+  const shown = visibleScores(story, st);
+  bar.hidden = !shown.length;
+  scores.replaceChildren(...shown.map(v => {
+    const fill = el("b");
+    fill.style.width = st.scores[v] * 10 + "%";
+    const box = el("div", {}, story.labels[v], el("i", {}, fill));
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", `${story.labels[v]}: ${st.scores[v]} out of 10`);
+    return box;
+  }));
+}
+
+function show(parts, focus) {
+  page.className = "";
+  page.replaceChildren(...parts);
+  drawnAt = performance.now();
+  if (focus) return focus.focus({ preventScroll: true });
+  scrollTo(0, 0);
+  page.querySelector("h1, h2")?.focus({ preventScroll: true });
+}
+
+function draw(askedIndex) {
+  const node = story.nodes[st.id];
+  const chapter = story.chapters[node.chapter];
+  drawScores();
+
+  if (st.result) {
+    const { text, change, next } = st.result;
+    return show([
+      ...(chapter ? [el("p", { className: "small" }, chapter)] : []),
+      heading("h2", node.title),
+      ...text.map(para),
+      ...(change.length ? [el("p", { className: "change" }, change.map(([v, n]) => `${story.labels[v]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`).join(" · "))] : []),
+      el("div", { className: "group" }, ...nextButtons(next)),
+    ]);
+  }
+
+  const body = el("article", { className: node.kind === "history" ? "history" : "" });
+  const label = [node.kind === "history" && "History", chapter].filter(Boolean).join(" · ");
+  if (label) body.append(el("p", { className: "small" }, label));
+  body.append(heading("h2", node.title), ...node.text.map(para), ...st.extra.flatMap(i => node.extra[i].text.map(para)));
+  if (node.sources) {
+    body.append(el("p", { className: "small" }, "Sources"), el("ul", {}, ...node.sources.map(s =>
+      el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))));
+  }
+
+  const replies = [], questions = [];
+  let latest;
+  (node.ask || []).forEach((q, i) => {
+    if (st.used[st.id + ":" + i]) {
+      const reply = el("div", { className: "reply", tabIndex: -1 }, el("p", { className: "small" }, q.who), ...q.say.map(para));
+      if (i === askedIndex) latest = reply;
+      replies.push(reply);
+    } else if (passes(st, q.if)) {
+      questions.push(button(q.who, () => { askQuestion(story, st, i); save(); draw(i); }, "ask"));
+    }
+  });
+  if (questions.length) questions.unshift(el("p", { className: "small" }, "Ask"));
+
+  const choices = openChoices(story, st).map(c => button(c.label, () => step(() => pick(story, st, c))));
+  show([
+    body, ...replies,
+    ...(questions.length ? [el("div", { className: "group" }, ...questions)] : []),
+    el("div", { className: "group" }, ...(choices.length ? choices : nextButtons(node.next))),
+  ], latest);
+  latest?.scrollIntoView({ block: "nearest" });
+}
+
+const PATTERN = `<svg aria-hidden="true"><defs><pattern id="stars" width="40" height="40" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 10H30V30H10z"/><path d="M10 10H30V30H10z" transform="rotate(45 20 20)"/>
+  <path d="M0 5.9 5.9 0M34.1 0 40 5.9M40 34.1 34.1 40M5.9 40 0 34.1M0 20H5.9M34.1 20H40M20 0V5.9M20 34.1V40"/></g></pattern></defs>
+  <rect width="100%" height="100%" fill="url(#stars)"/></svg>`;
+
+function drawTitle() {
+  const saved = load();
+  const start = button("New game", () => {
+    if (saved && !start.dataset.sure) {
+      start.dataset.sure = "yes";
+      start.textContent = "Start over and lose your saved game?";
+      return;
+    }
+    step(() => { st = newGame(story); });
+  });
+  const buttons = saved ? [button("Continue", () => { st = saved; draw(); }), start] : [start];
+  bar.hidden = true;
+  show([heading("h1", story.title), ...buttons]);
+  page.className = "title";
+  page.insertAdjacentHTML("afterbegin", PATTERN);
+}
+
+fetch("story.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(s => { story = s; document.title = s.title; drawTitle(); })
+  .catch(() => page.replaceChildren(el("p", {}, "The game didn't load. Check your connection and reload the page.")));
+</script>
+</body>
+</html>
