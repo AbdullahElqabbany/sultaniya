@@ -22,6 +22,7 @@ Follow the no-spoiler rules in `CLAUDE.md`.
 ## Look
 
 - A calm reading page: one column about 65 characters wide, a serif font at 18px or larger, generous line spacing.
+- On wide screens (900px and up) the questions and choices sit in a second column on the right and stay in view. On phones they go under the text.
 - Warm paper background with dark ink. Add a dark mode that follows the system setting.
 - The visible scores sit in a thin row at the top, as small labelled bars.
 - Works well on a phone. Buttons are full width and easy to tap.

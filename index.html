@@ -39,6 +39,14 @@ button.ask { background: none; border-style: dashed; }
 .history { background: var(--panel); border-top: 3px double var(--accent); border-bottom: 3px double var(--accent); padding: 1.2rem 1.1rem .4rem; margin: 0 -1.1rem; }
 .history ul { padding-left: 1.1rem; font-size: .88rem; }
 
+/* Wide screens: story on the left, choices staying in view on the right. */
+@media (min-width: 900px) {
+  main.scene, #scores { max-width: 58rem; }
+  main.scene { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 19fr); gap: 2.5rem; align-items: start; }
+  .side { position: sticky; top: 3.7rem; max-height: calc(100vh - 4.5rem); overflow-y: auto; padding: 5px; margin: -5px; }
+  .side .group:first-child { margin-top: 0; }
+}
+
 .title { text-align: center; padding-top: 12vh; }
 .title svg { width: 100%; height: 120px; color: var(--accent); margin-bottom: 1.6rem; }
 .title h1 { font-size: 2.6rem; }
@@ -142,8 +150,8 @@ function el(tag, props, ...kids) {
   return e;
 }
 const para = text => el("p", {}, ...text.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
-// The short delay stops a double tap from also picking something on the next screen.
-const button = (label, act, className = "") => el("button", { type: "button", className, onclick() { if (performance.now() - drawnAt > 300) act(); } }, label);
+// The short delay stops a double click from also picking something on the next screen.
+const button = (label, act, className = "") => el("button", { type: "button", className, onclick() { if (performance.now() - drawnAt > 500) act(); } }, label);
 const heading = (tag, text) => el(tag, { tabIndex: -1 }, text);
 
 // Runs one step of the game, then saves and draws it.
@@ -175,9 +183,9 @@ function drawScores() {
   }));
 }
 
-function show(parts, focus) {
-  page.className = "";
-  page.replaceChildren(...parts);
+function show(parts, side, focus) {
+  page.className = "scene";
+  page.replaceChildren(el("div", {}, ...parts), el("div", { className: "side" }, ...side));
   drawnAt = performance.now();
   if (focus) return focus.focus({ preventScroll: true });
   scrollTo(0, 0);
@@ -196,8 +204,7 @@ function draw(askedIndex) {
       heading("h2", node.title),
       ...text.map(para),
       ...(change.length ? [el("p", { className: "change" }, change.map(([v, n]) => `${story.labels[v]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`).join(" · "))] : []),
-      el("div", { className: "group" }, ...nextButtons(next)),
-    ]);
+    ], [el("div", { className: "group" }, ...nextButtons(next))]);
   }
 
   const body = el("article", { className: node.kind === "history" ? "history" : "" });
@@ -223,8 +230,7 @@ function draw(askedIndex) {
   if (questions.length) questions.unshift(el("p", { className: "small" }, "Ask"));
 
   const choices = openChoices(story, st).map(c => button(c.label, () => step(() => pick(story, st, c))));
-  show([
-    body, ...replies,
+  show([body, ...replies], [
     ...(questions.length ? [el("div", { className: "group" }, ...questions)] : []),
     el("div", { className: "group" }, ...(choices.length ? choices : nextButtons(node.next))),
   ], latest);
@@ -248,7 +254,7 @@ function drawTitle() {
   });
   const buttons = saved ? [button("Continue", () => { st = saved; draw(); }), start] : [start];
   bar.hidden = true;
-  show([heading("h1", story.title), ...buttons]);
+  show([heading("h1", story.title), ...buttons], []);
   page.className = "title";
   page.insertAdjacentHTML("afterbegin", PATTERN);
 }
