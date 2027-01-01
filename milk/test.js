@@ -2,7 +2,7 @@
 const fs = require("fs"), path = require("path");
 const story = JSON.parse(fs.readFileSync(path.join(__dirname, "story.en.json"), "utf8"));
 const rules = fs.readFileSync(path.join(__dirname, "index.html"), "utf8").match(/<script id="rules">([\s\S]*?)<\/script>/)[1];
-const R = new Function(rules + "; return { num, eventOf, newGame, next, choose, pour, handOver, addWater, feed };")();
+const R = new Function(rules + "; return { canPick, num, eventOf, newGame, next, choose, pour, handOver, addWater, feed };")();
 const any = n => Math.floor(Math.random() * n), N = 3000;
 let bad = 0;
 const check = (name, ok) => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name); };
@@ -13,20 +13,21 @@ const PLAYERS = {
   "waters a lot, never admits it": { water: .8, feed: 0, quiet: 1, own: 0, poor: 0 }, "slips, then owns up": { water: .3, feed: .5, own: 1, poor: 1 }, "random": { water: .4, feed: .5, quiet: .5, own: .5, poor: .5, random: 1 },
 };
 for (const [name, p] of Object.entries(PLAYERS)) {
-  const r = rows[name] = { "pays all 30": 0, "gets more time": 0, "came clean": 0, "kept silent": 0, coins: 0, steps: 0 };
+  const r = rows[name] = { "pays all 30": 0, "gets more time": 0, "came clean": 0, "kept silent": 0, "bought medicine": 0, "after day 3": 0, "before paying": 0, steps: 0 };
   for (let g = 0; g < N; g++) {
-    let st = R.newGame(story), peak = 0;
+    let st = R.newGame(story), mid = null, last = null;
     for (let i = 0; ; i++) {
       if (i > 500) throw new Error("stuck");
       st = JSON.parse(JSON.stringify(st));
       const e = R.eventOf(story, st);
       seen.add(st.p + "/" + st.i);
-      peak = Math.max(peak, st.coins);
+      if (st.p === 5 && mid === null) mid = st.coins;
+      if (st.p === 9 && last === null) r["before paying"] += last = st.coins;
       if (e.end) { r.steps += i; break; }
       if (e.choices) {
         // In these stories the honest answer is the first choice, except for gossip, where it is the last.
-        const k = p.random ? any(e.choices.length) : e.choices.some(c => c.set?.includes("gossip")) ? 1 : Math.random() < p.own ? 0 : e.choices.length - 1;
-        R.choose(story, st, k);
+        const k = p.random ? any(e.choices.length) : e.choices.some(c => c.set?.includes("gossip")) ? 1 : e.choices[0].need ? (Math.random() < .8 ? 0 : 1) : Math.random() < p.own ? 0 : e.choices.length - 1;
+        R.choose(story, st, R.canPick(st, e.choices[k]) ? k : e.choices.length - 1);
       } else if (e.want) {
         if (e.pay || Math.random() < p.poor) while (!(p.random && Math.random() < .15) && R.pour(story, st, st.mixed && (!st.good || Math.random() < .6) ? "mixed" : "good"));
         R.handOver(story, st, Math.random() < (p.quiet || 0) ? "quiet" : "tell");
@@ -38,13 +39,18 @@ for (const [name, p] of Object.entries(PLAYERS)) {
     if (st.flags.time) r["gets more time"]++;
     if (st.flags.cameclean) r["came clean"]++;
     if (st.flags.silent) r["kept silent"]++;
-    r.coins += peak;
+    if (st.flags.med) r["bought medicine"]++;
+    r["after day 3"] += mid;
   }
-  for (const k of Object.keys(r)) r[k] = k === "coins" || k === "steps" ? Math.round(r[k] / N) : Math.round(100 * r[k] / N) + "%";
+  for (const k of Object.keys(r)) r[k] = ["after day 3", "before paying", "steps"].includes(k) ? Math.round(r[k] / N) : Math.round(100 * r[k] / N) + "%";
 }
 console.table(rows);
 const all = story.parts.flatMap((p, i) => p.events.map((_, k) => i + "/" + k));
 check("nobody gets stuck", true);
+const honest = rows["honest and kind"], cheat = rows["waters a lot, never admits it"];
+check("watering pays well by day 3", cheat["after day 3"] >= honest["after day 3"] + 6);
+check("watering leaves more coins than being kind and honest", cheat["before paying"] > honest["before paying"]);
+check("the honest player can still be a little short", honest["before paying"] >= 24 && honest["before paying"] < 30);
 check("every scene comes up", all.every(x => seen.has(x)));
 if (!all.every(x => seen.has(x))) console.log("     never seen:", all.filter(x => !seen.has(x)).join(" "));
 check("no long dashes", !/[\u2013\u2014]/.test(JSON.stringify(story)));

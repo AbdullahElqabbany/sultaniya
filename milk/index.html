@@ -31,6 +31,9 @@ h1 { font-size: 2.8em; }
 h1:focus, h2:focus { outline: none; }
 #talk p { font: 400 21px/1.5 Amiri, Georgia, serif; margin-bottom: .6em; }
 #talk .small, .small { font: 400 15px/1.5 Readex, system-ui, sans-serif; color: var(--soft); }
+.coin.missed { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
+.gap { color: var(--accent); font-weight: 500; margin: 12px 0 0; }
+.pick:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); cursor: default; }
 .coin { display: inline-block; padding: 5px 13px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); font-weight: 500; color: var(--accent); }
 .go, .pick { display: block; width: 100%; min-height: 48px; margin: 10px 0 0; padding: 11px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; }
 .go { background: var(--go); color: var(--ongo); text-align: center; font-weight: 500; }
@@ -104,6 +107,8 @@ function next(story, st) {
   st.i++;
   settle(story, st);
 }
+// A choice with a need is shown but can't be picked without the coins.
+const canPick = (st, c) => st.coins >= (c.need || 0);
 function choose(story, st, k) {
   st.out = { kind: "choice", k, coins: apply(st, eventOf(story, st).choices[k]) };
 }
@@ -117,12 +122,12 @@ function pourBack(st) { st[st.glass.pop()]++; }
 // how: "tell" charges only for what is in the pot. "quiet" charges for all of it.
 function handOver(story, st, how) {
   const e = eventOf(story, st), n = st.glass.length;
-  if (!n) { st.out = { kind: "none", coins: 0 }; return; }
+  if (!n) { st.out = { kind: "none", coins: 0, missed: e.pay }; return; }
   const short = n < e.want, coins = short && how === "tell" ? Math.round(e.pay * n / e.want) : e.pay;
   st.coins += coins;
   st.flags["sold_" + e.id] = true;
   if (st.glass.includes("mixed") || short && how !== "tell") st.flags["wrong_" + e.id] = true;
-  st.out = { kind: "sold", short: short ? how : "", coins };
+  st.out = { kind: "sold", short: short ? how : "", coins, missed: e.pay - coins };
 }
 function addWater(st) { if (st.good < 1) return false; st.good--; st.mixed += 2; return true; }
 function feed(st) { if (st.good < 1 || st.fedTonight) return false; st.good--; st.fed++; st.fedTonight = true; return true; }
@@ -138,9 +143,11 @@ const L = {
   told: "You say that this is all you can pour. You only charge for what's in the pot.", quieted: "You hand over the pot and say nothing about it.",
   nightHelp: "Tap the water jar to mix a cup of water into a cup of milk. Tap Hamza's cup to give him some. When you're done, blow out the lamp.",
   noUndo: "You can't take the water back out.", fed: "Hamza drinks it all and falls asleep with a white moustache.", sleep: "Blow out the lamp",
+  missed: n => `${n === 1 ? "1 coin" : n + " coins"} you didn't earn`, cant: "You don't have enough coins",
+  gap: (have, left, days) => left > 0 ? `You have ${have}. You need ${left} more, and you have ${days === 1 ? "1 day" : days + " days"} left.` : `You have ${have}. That's enough for Abu Salih, if you can keep it.`,
   coins: n => n === 1 ? "1 coin" : n + " coins", talk: "To talk about together", from: "Where it comes from", loadError: "The story didn't load. Check your connection and reload the page.",
 };
-const SAVE = "milk-1-save", $ = id => document.getElementById(id);
+const SAVE = "milk-2-save", $ = id => document.getElementById(id);
 let story, st, note = "", asking = false;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = v => { try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch { /* play on without saving */ } };
@@ -222,10 +229,15 @@ function draw(moved = true) {
     const o = st.out, c = e.choices?.[o.k];
     body.push(...(c ? [small(c.label), ...c.out.map(para)] : o.kind === "none" ? e.none.map(para) : [...(o.short ? [para(o.short === "tell" ? L.told : L.quieted)] : []), ...e.thanks.map(para)]));
     if (o.coins) body.push(el("span", { className: "coin" }, (o.coins > 0 ? "+" : "−") + L.coins(Math.abs(o.coins))));
+    if (o.missed) body.push(el("span", { className: "coin missed" }, L.missed(o.missed)));
     side.push(onward);
   } else {
     body.push(...e.say.filter(s => typeof s === "string" || passes(st, s.if)).map(s => para(s.text || s)));
-    if (e.choices) side.push(...e.choices.map((c, k) => button(c.label, step(() => choose(story, st, k)))));
+    if (e.choices) side.push(...e.choices.map((c, k) => {
+      const b = button(canPick(st, c) ? c.label : `${c.label}. ${L.cant}`, step(() => choose(story, st, k)));
+      b.disabled = !canPick(st, c);
+      return b;
+    }));
     else if (e.want) {
       const n = st.glass.length;
       if (asking) side.push(small(L.shortAsk(n, e.want)), button(L.tell, step(() => handOver(story, st, "tell"))), button(L.quiet, step(() => handOver(story, st, "quiet"))));
@@ -235,7 +247,7 @@ function draw(moved = true) {
         else side.push(button(L.none, step(() => handOver(story, st))));
       }
       if (n) side.push(button(L.back, () => { asking = false; pourBack(st); store(st); draw(false); }));
-    } else if (e.night) side.push(small(note || L.nightHelp), button(L.sleep, step(() => next(story, st)), "go"));
+    } else if (e.night) side.push(el("p", { className: "small gap" }, L.gap(st.coins, story.goal - st.coins, story.parts.slice(st.p).filter(p => p.place === "stall").length)), small(note || L.nightHelp), button(L.sleep, step(() => next(story, st)), "go"));
     else if (e.end) { side.push(button(L.again, drawTitle, "go"), parents(true)); countPlay("finish", "milk"); }
     else side.push(onward);
   }
