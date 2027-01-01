@@ -71,7 +71,8 @@
       "close": "Close",
       "openBudget": "Open the chest",
       "gotIt": "Got it",
-      "next": "Next"
+      "next": "Next",
+      "progress": "Progress through the game: {n} percent"
     },
     "ar": {
       "langName": "العربية",
@@ -138,7 +139,8 @@
       "close": "إغلاق",
       "openBudget": "افتح الخزينة",
       "gotIt": "فهمت",
-      "next": "التالي"
+      "next": "التالي",
+      "progress": "تقدّمك في اللعبة: {n} بالمئة"
     }
   }
 }

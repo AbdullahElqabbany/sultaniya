@@ -617,7 +617,17 @@ async function useLanguage(code) {
   document.fonts?.ready.then(() => fitPage());
 }
 
+// The browser may still hold an old copy of this page, which wouldn't match the newer files. Load the new one, once.
+async function refresh() {
+  const r = await fetch(location.href, { cache: "no-cache" }).catch(() => null);
+  const newest = r?.headers.get("last-modified");
+  if (!newest || new Date(newest) - new Date(document.lastModified) < 1000) return;
+  try { if (sessionStorage.refreshed === newest) return; sessionStorage.refreshed = newest; } catch { return; }
+  location.reload();
+}
+
 async function start() {
+  refresh();
   ui = await getJson("ui.json");
   // Pictures are extra: the game runs without them.
   scenes = NAME === "story" ? await getJson("scenes.json").catch(() => ({})) : {};
