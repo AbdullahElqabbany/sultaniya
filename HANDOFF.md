@@ -1,10 +1,10 @@
-# Handoff, 31 December 2026
+# Handoff, 1 January 2027
 
 Read `CLAUDE.md` first, then `BUILD.md`, then this file. The owner is going to play the game, so never print or describe a story file. Have a helper do any story work.
 
 ## Where things stand
 
-The second version is on main and live at https://abdullahelqabbany.github.io/sultaniya/. The English story has been read from start to finish, fixed and trimmed. Repeated text was cut after the owner asked for it. A full game is about 2,800 words. `node test.js` passes every check, and 60 full games were clicked through on the page at phone and desktop size with no errors.
+The second version is on main and live at https://abdullahelqabbany.github.io/sultaniya/. The English story has been read from start to finish, fixed and trimmed. Repeated text was cut after the owner asked for it. A full game is about 3,200 words. `node test.js` passes every check, and 60 full games were clicked through on the page at phone and desktop size with no errors.
 
 The owner agreed to these win rates. They are for simulated players who guess what a choice will do, and are usually off by about one point per score. The players in `test.js` see the exact result before they pick, so they win more often.
 
@@ -21,11 +21,15 @@ They were set against similar games. About half of the players who got going in 
 
 The English wording was refined by another LLM and merged, with six lines fixed afterwards.
 
-The Arabic story is live, but the owner read it and says it sounds like English put into Arabic words. Another agent will rewrite it. Edit `story.ar.json` directly. Never rebuild it from older source files.
+The Arabic story was written again from scratch, from notes on what happens, after readers said the old one sounded like Google Translate and left out explanations. No real reader has tried the new one yet. Edit `story.ar.json` directly. Never rebuild it from older source files, and never translate new lines: see "Adding Arabic" in `BUILD.md`.
 
-1. **Hear how the owner's playthrough went** and fix what felt boring, obvious or unfair.
+A tester who played in English said the game is fine, so change the English only for real mistakes.
+
+The result of a choice now leads into the next scene on the same screen, and short link lines join the scenes. After one crisis, a normal scene or a budget comes before the next. In simulated games this moved the win rates by about a point on easy and up to three on hard.
+
+1. **Hear what a native reader says about the new Arabic**, and fix those lines first.
 2. **Ask the owner about three scenes** where the outcome may teach the wrong lesson. They are in the private notes outside this repo, which give away the story. Ask only after the owner has played.
-3. **Correct the English history pages**, if the owner agrees: c1_history, c3_history and c4_history. The Arabic already follows the sources.
+3. **Ask the owner about causes the English leaves out**, mostly in the crisis scenes: crisis_treasury, crisis_garrison, crisis_people, crisis_ulama, crisis_caliph.
 4. **Later, only when the owner asks:** versions for girls and for different age groups.
 
 Known and left alone: in about 4% of games one recap line shows again in the next recap.
@@ -65,6 +69,8 @@ A scholar should look at these first: c1_raid, c3_audience, c3_history, c4_plot,
 | Reworded or trimmed in the read-through | c1_friday, c1_raid, c2_prisoners, c3_audience, c3_order, c4_shaykh, c4_plot, c4_road, c4_history, c5_eve, c5_last, c5_history, crisis_ulama, warn_spots, lose_spots |
 | Shortened when repeats were cut | c5_eve (check this one first), c4_shaykh, c5_winter, c3_audience, c1_raid, c1_gift, c1_history, the five recaps (one shared line), lose_treasury, lose_ulama, lose_spots, lose_zeal |
 | Names given a title or relation beside religious content (the religious wording itself did not change) | c3_order, c3_history, c4_shaykh, c5_last, c5_history, and c3_death in the Arabic |
+| In the new Arabic: every line around religious wording is new. The 16 verses, hadith, rulings and quoted reports themselves are word for word as before | c1_gift, c1_raid, c2_prisoners, c3_audience, c3_order, c3_history, c4_shaykh, c4_plot, c4_history, c5_eve, c5_last |
+| In the English: link lines or small changes beside religious content | c1_letter, c3_audience, c3_order, c4_shaykh, c5_eve, c5_last |
 | In the Arabic: a verse | c5_eve |
 | In the Arabic: a hadith, shortened from the source | c1_gift |
 | In the Arabic: reports and sayings | c5_eve, c3_audience, c4_plot (paraphrased, original wording not found) |

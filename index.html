@@ -28,7 +28,7 @@ h1, h2, h3, p, ul { margin: 0; }
 h1, h2 { font: 400 1.6em/1.3 var(--book); margin-bottom: .5em; }
 h3 { font: 500 16px/1.4 var(--ui); color: var(--accent); margin: 1.5em 0 .4em; }
 :lang(ar) h1, :lang(ar) h2 { font-weight: 700; }
-h1:focus, h2:focus, .said:focus { outline: none; }
+h1:focus, h2:focus, .said:focus, .lead:focus { outline: none; }
 p { margin-bottom: .75em; overflow-wrap: break-word; }
 a { color: var(--accent); overflow-wrap: anywhere; }
 ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
@@ -53,6 +53,10 @@ ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
 /* The frame of the page: a strong line outside and a fine one inside, as in print. */
 .page { margin: 7px; padding: 1.1em 1.1em .7em; border: 1px solid var(--frame); box-shadow: 0 0 0 4px var(--page), 0 0 0 7px var(--frame); background: var(--page); font: 400 21px/1.55 var(--book); }
 :lang(ar) .page { font-size: 22px; line-height: 1.8; }
+/* What your last choice led to, above the next scene. */
+.lead { margin: 12px 20px 28px; font: 400 20px/1.5 var(--book); }
+:lang(ar) .lead { font-size: 21px; line-height: 1.75; }
+.lead p:last-child { margin-bottom: 0; }
 /* A faint picture of the place, at the top of the page and behind everything on wide screens. */
 .art { height: 190px; margin: -1.1em -1.1em .7em; color: var(--frame); opacity: .5; }
 .art svg, #behind svg { display: block; width: 100%; height: 100%; }
@@ -240,7 +244,9 @@ function go(story, st, next) {
   if (story.nodes[next].result !== "lose") {
     const over = story.watch.find(w => isLost(st, w));
     if (over) return arrive(story, st, over.lose);
-    const close = story.watch.find(w => isClose(story, st, w) && !st.warned[w.score]);
+    // After one crisis the story gets a scene before the next. The score is held short of a loss meanwhile.
+    const ahead = story.nodes[next], rest = story.nodes[st.id].kind === "crisis" && ahead.kind !== "crisis" && (ahead.choices || ahead.projects);
+    const close = !rest && story.watch.find(w => isClose(story, st, w) && !st.warned[w.score]);
     if (close) {
       st.warned[close.score] = true;
       st.after = next;
@@ -320,7 +326,19 @@ function step(act) {
   store(SAVE, st);
   draw();
 }
-const onward = next => group(button(T.continue, () => step(() => go(story, st, next)), "go"));
+const onward = next => group(button(T.continue, () => step(() => { st.last = null; go(story, st, next); }), "go"));
+
+// What a choice led to opens the next scene, so the story doesn't stop after every choice.
+// It keeps its own page before a history page, a recap, a new chapter or an ending.
+function decide(act) {
+  st.last = null;
+  act();
+  const last = { ...st.result, id: st.id }, ahead = { ...copyState(st), snap: st.snap };
+  go(story, ahead, last.next);
+  if (ahead.chapter !== st.chapter || ![undefined, "crisis", "plan"].includes(story.nodes[ahead.id].kind)) return;
+  st = ahead;
+  st.last = last;
+}
 
 function drawBar(money = st.money, men = st.men) {
   const total = Object.keys(story.chapters).length, low = story.levels[st.level].warnAt;
@@ -345,9 +363,11 @@ function drawBar(money = st.money, men = st.men) {
 
 function show(parts, side, kind = "", focus) {
   page.className = "scene";
-  page.replaceChildren(el("article", { className: "page " + kind }, ...parts), el("div", { className: "side" }, ...side));
+  const article = el("article", { className: "page " + kind }, ...parts);
+  const lead = st?.last && !st.result && !st.card ? [el("div", { className: "lead", tabIndex: -1 }, ...resultParts(st.last))] : [];
+  page.replaceChildren(el("div", {}, ...lead, article), el("div", { className: "side" }, ...side));
   const art = st ? place(scenes[st.id]) : "";
-  if (art) page.firstChild.prepend(Object.assign(el("div", { className: "art" }), { innerHTML: art }));
+  if (art) article.prepend(Object.assign(el("div", { className: "art" }), { innerHTML: art }));
   $("behind").innerHTML = art;
   drawnAt = performance.now();
   if (focus) {
@@ -355,7 +375,8 @@ function show(parts, side, kind = "", focus) {
     return focus.scrollIntoView({ block: "nearest" });
   }
   scrollTo(0, 0);
-  page.querySelector("h1, h2")?.focus({ preventScroll: true });
+  (lead[0] || page.querySelector("h1, h2"))?.focus({ preventScroll: true });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) page.animate({ opacity: [0, 1] }, 220);
 }
 
 const goalsOf = chapter => story.chapters[chapter].goals.map(g => g.text);
@@ -377,7 +398,7 @@ function draw(asked) {
   }
   const open = openChoices(story, st).map(i => {
     const c = node.choices[i], price = priceOf(c.cost), ok = canAfford(st, c.cost);
-    const b = button(c.label, () => step(() => pick(story, st, i)), "", "", ok ? price : `${price}. ${T.notEnough}`);
+    const b = button(c.label, () => step(() => decide(() => pick(story, st, i))), "", "", ok ? price : `${price}. ${T.notEnough}`);
     b.disabled = !ok;
     return b;
   });
@@ -391,8 +412,10 @@ function draw(asked) {
   ], node.kind, asked && reply[0]);
 }
 
+// Extra paragraphs marked "first" go before the text. They link the scene to what came before it.
+const extras = (node, first) => st.extra.map(i => node.extra[i]).filter(x => !!x.first === first).flatMap(x => x.text.map(para));
 const sceneText = node => [
-  heading("h2", node.title), ...(node.text || []).map(para), ...st.extra.flatMap(i => node.extra[i].text.map(para)),
+  heading("h2", node.title), ...extras(node, true), ...(node.text || []).map(para), ...extras(node, false),
   ...changes(st.entered),
 ];
 
@@ -423,20 +446,23 @@ function drawPlan(node) {
   }
   show([...sceneText(node), how], [
     group(...buttons),
-    group(rest, button(T.budgetDone, () => step(() => spend(story, st, [...picks].sort((a, b) => a - b))), "go")),
+    group(rest, button(T.budgetDone, () => step(() => decide(() => spend(story, st, [...picks].sort((a, b) => a - b)))), "go")),
     goalsNote(),
   ]);
   refresh();
 }
 
-function drawResult(node) {
-  const { choice, more, picks, react, change, next } = st.result;
-  const c = picks ? null : node.choices[choice];
+function resultParts({ id, choice, more, picks, react, change }) {
+  const node = story.nodes[id], c = picks ? null : node.choices[choice];
   const said = picks ? node.react?.[react] : c.react;
   const text = picks
     ? picks.length ? [list(picks.map(i => [el("strong", {}, node.projects[i].label), ...node.projects[i].out.map(para)]))] : [para(T.budgetNone)]
     : [small(c.label), ...c.out.map(para), ...more.flatMap(k => (c.outIf[k].text || []).map(para))];
-  show([heading("h2", node.title), ...text, ...(said ? [quote(said.who, said.say)] : []), ...changes(change)], [onward(next)]);
+  return [...text, ...(said ? [quote(said.who, said.say)] : []), ...changes(change)];
+}
+
+function drawResult(node) {
+  show([heading("h2", node.title), ...resultParts({ ...st.result, id: st.id })], [onward(st.result.next)]);
 }
 
 function drawRecap(node) {
@@ -454,7 +480,7 @@ function drawRecap(node) {
     const said = v.say.find(s => passes(st, s.if));
     return said ? [quote(v.who, said.text)] : [];
   });
-  const happened = [...(node.text || []), ...st.extra.flatMap(i => node.extra[i].text)].map(para);
+  const happened = [...extras(node, true), ...(node.text || []).map(para), ...extras(node, false)];
   const shown = happened.length > 5 ? 4 : happened.length;
   show([small(T.recap, "kind"), heading("h2", node.title), ...happened.slice(0, shown),
     el("h3", {}, T.yearGoals), list(goals, "rows"),
@@ -508,7 +534,7 @@ function drawTitle() {
   $("bar").className = "plain";
   show([heading("h1", story.title)], [group(...(saved ? [button(T.continueGame, () => { st = saved; draw(); }, "go")] : []), start("easy"), start("hard"))]);
   page.className = "title";
-  page.firstChild.insertAdjacentHTML("afterbegin", PATTERN);
+  page.querySelector(".page").insertAdjacentHTML("afterbegin", PATTERN);
 }
 
 const storyFile = code => `${NAME}.${code}.json`;

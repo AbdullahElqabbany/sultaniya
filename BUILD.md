@@ -23,6 +23,7 @@ Load files with relative paths so the game works under a GitHub Pages subfolder.
 - **Lose:** any visible score hits zero, in any chapter. Losing the post loses the game, even for a good reason.
 - **Lose:** too many sins, or too much harshness without knowledge. These two scores are hidden.
 - **One warning each.** The first time a visible score gets low, a crisis scene comes and gives one chance to fix it. The first time a hidden score gets high, a character says something. There is no second warning.
+- After a crisis, a normal scene or a budget comes before the next crisis, unless the year is about to end.
 - The warning always comes first. If one choice would take a score from safe to lost, the page holds it one point short and plays the warning.
 - Every choice that pleases one group costs something with another. Pleasing one group all the time must lose.
 - Doing the right thing can be survived, but it takes timing, advice, trust or money saved up first.
@@ -33,7 +34,7 @@ Easy starts with higher scores and warns earlier. Hitting zero loses on both. Af
 
 ## Length
 
-Five short chapters. Text is short, clear and never says the same thing twice. Each chapter has a goals card, a budget, three or four decisions, a history page and a recap. A full game is about 18 decisions and under 3,000 words of reading.
+Five short chapters. Text is short, clear and never says the same thing twice. Each chapter has a goals card, a budget, three or four decisions, a history page and a recap. A full game is about 18 decisions and about 3,200 words of reading. Being clear comes before being short: nothing turns up without the reader knowing what it is and where it came from.
 
 ## Screens
 
@@ -41,7 +42,7 @@ Five short chapters. Text is short, clear and never says the same thing twice. E
 2. **Goals card.** At the start of each chapter: its number and name, and the goals for that year. The first one also gives the goal of the whole game.
 3. **Budget.** Limited money and men for the season. The player picks which projects get them before trouble comes. A short explanation for people who don't play games is open in the first chapter and folded after that.
 4. **Scene.** Title, text, then the people you can ask, then the choices. There is time to ask one person per scene.
-5. **Result.** After a choice: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong".
+5. **Result.** After a choice: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong". It leads straight into the next scene, above it on the same screen. Before a history page, a recap, a new chapter or an ending it has its own page.
 6. **Crisis.** Looks different from a normal scene.
 7. **History.** A slightly different look, with its `sources` as links.
 8. **Recap.** Kept short: what came of the decisions, which goals were met, and each score's total change. At most five paragraphs show. Folded parts hold the detail: the rest of what happened, the scenes behind each change, and how the city, the scholars and the caliph see you now.
@@ -90,7 +91,7 @@ A scene can have:
 | `chapter`, `title`, `text` | What to show. Crisis and ending scenes have no `chapter` |
 | `kind` | `plan`, `crisis`, `history`, `recap` or `ending`. Missing means a normal scene |
 | `enter` | Effects applied once, on arriving. Visible changes are shown under the text |
-| `extra` | More paragraphs after `text`, as a list of `if` and `text`. Show each one whose `if` passes |
+| `extra` | More paragraphs after `text`, as a list of `if` and `text`. Show each one whose `if` passes. One with `"first": true` goes before `text`, and links the scene to what came before. Put those at the end of the list, so old saves still work |
 | `ask` | People to ask: `who` is the button, `say` is the reply. The player can ask one per scene. Asking can set flags and unlock choices. It never changes a visible score |
 | `choices` | `label` is the button, `cost` is the price, `out` is the result text, `react` is a character's reaction (`{"who": "...", "say": ["..."]}`), `next` overrides the scene's `next` |
 | `outIf` | Extra results inside a choice. Every one whose `if` passes is applied, and its `text` goes after `out` |
@@ -133,7 +134,7 @@ Save to `localStorage` after every step. Save ids and positions, not text, so a 
 
 ## Adding Arabic, or another language
 
-1. Copy `story.en.json` to `story.ar.json` and write the text again in that language. For Arabic, use Modern Standard Arabic and write each scene from scratch, the way an Arab writer would tell it. Take what happens from the English, not the sentences. Word for word translation gives English in Arabic words, and the owner does not want that. Verses and hadith use the original Arabic, copied from a source. Keep every scene id, number, flag and `if` the same.
+1. Copy `story.en.json` to `story.ar.json` and write the text again in that language. For Arabic, use Modern Standard Arabic and write each scene from scratch, the way an Arab writer would tell it. Take what happens from the English, not the sentences. Word for word translation gives English in Arabic words, and the owner does not want that. What worked: one person turns each scene into short notes in Arabic (who is there, what happens, what must be explained), and a writer who never sees the English writes the scene from the notes. Editing a translated draft did not make it sound more native. Then a new reader reads only the Arabic, and after that checks that no explanation from the English was lost. Verses and hadith use the original Arabic, copied from a source. Keep every scene id, number, flag and `if` the same.
 2. In `ui.json`, change `"story": ["en"]` to `"story": ["en", "ar"]`. The Arabic menu text is already there. Another language needs its own part under `text`, with the same keys.
 3. Run `node test.js`. It checks that the files match each other and the list.
 
