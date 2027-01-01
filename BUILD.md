@@ -137,7 +137,7 @@ Save to `localStorage` after every step. Save ids and positions, not text, so a 
 2. In `ui.json`, change `"story": ["en"]` to `"story": ["en", "ar"]`. The Arabic menu text is already there. Another language needs its own part under `text`, with the same keys.
 3. Run `node test.js`. It checks that the files match each other and the list.
 
-The language button shows once a story has two languages.
+The language button is at the top of every screen. It shows once a story has two languages.
 
 ## Adding another version of the story
 
@@ -155,7 +155,7 @@ GitHub Pages serves the main branch of this repo, so a push to main is live in a
 
 ## Home page and other stories
 
-- The main link opens `stories.html`. Add a story by adding a line to `STORIES` there. Tarsus opens at `index.html?story=story`.
+- The main link opens `stories.html`. Add a story by adding a line to `STORIES` there, in English and Arabic. The page keeps its own text in both languages, and its language button saves the same choice as the game. Tarsus opens at `index.html?story=story`.
 - `places.js` draws the faint pictures of places. `scenes.json` gives each Tarsus scene its place. When you add a scene, add it there too. A picture must not give away what happens. No people or animals, ever.
 - `milk/` is its own game, with its own rules and story file. Check it with `node milk/test.js`. The no-spoiler rules cover it too.
 - `analytics.js` counts starts and finishes by age group. It sends nothing until `CODE` is set.
