@@ -89,6 +89,11 @@ button.go { background: var(--go); color: var(--ongo); text-align: center; font-
 .group > .small { margin-inline-start: 8px; }
 details { margin: 18px 15px 0; font-size: 15px; color: var(--soft); }
 summary { cursor: pointer; }
+.how { margin: .9em -.5em .5em; padding: 12px 14px 4px; border-radius: 10px; background: var(--tint); color: inherit; font: 400 15px/1.5 var(--ui); }
+.how summary { font-weight: 500; margin-bottom: 8px; }
+.how li { margin-bottom: 6px; }
+.small.asking { margin-bottom: 0; color: var(--ink); font-weight: 500; }
+.small.left { color: var(--accent); font-weight: 500; }
 
 /* Wide screens: the page first, choices staying in view beside it. */
 @media (min-width: 900px) {
@@ -294,7 +299,8 @@ const heading = (tag, text) => el(tag, { tabIndex: -1 }, text);
 // Keeps the sign in front of the number in both directions.
 const signed = n => el("bdi", { dir: "ltr" }, (n > 0 ? "+" : "−") + figure(Math.abs(n)));
 const label = key => story.labels[key] || T[key];
-const priceOf = cost => ["money", "men"].filter(k => cost?.[k]).map(k => `${T[k]} ${figure(cost[k])}`).join(" · ");
+const supplies = s => ["money", "men"].filter(k => k in s).map(k => `${T[k]} ${figure(s[k])}`).join(" · ");
+const priceOf = cost => cost?.money || cost?.men ? t("needs", { what: supplies(cost) }) : "";
 const changes = change => change.length ? [el("div", { className: "change" }, ...change.map(([k, n]) => el("span", { className: n < 0 ? "down" : "" }, label(k) + " ", signed(n))))] : [];
 const quote = (who, say) => el("div", { className: "said", tabIndex: -1 }, small(who), ...say.map(para));
 
@@ -315,7 +321,7 @@ function drawBar(money = st.money, men = st.men) {
   const total = Object.keys(story.chapters).length, low = story.levels[st.level].warnAt;
   $("bar").className = "";
   $("chapter").textContent = t("chapterOf", { n: st.chapter, total });
-  $("purse").textContent = `${T.money} ${figure(money)} · ${T.men} ${figure(men)}`;
+  $("purse").textContent = supplies({ money, men });
   $("progress").setAttribute("aria-label", t("progress", { n: Math.round((st.chapter - 1 + st.progress) / total * 100) }));
   $("progress").replaceChildren(...Array.from({ length: total }, (_, i) => {
     const fill = el("b");
@@ -372,7 +378,7 @@ function draw(asked) {
   const used = st.used[st.id], askable = used === undefined ? (node.ask || []).filter(q => passes(st, q.if)) : [];
   const reply = used === undefined ? [] : [quote(node.ask[used].who, node.ask[used].say)];
   show([...body, ...reply], [
-    ...(askable.length ? [group(small(T.ask), ...askable.map(q =>
+    ...(askable.length ? [group(small(T.ask, "asking"), small(T.askHow), ...askable.map(q =>
       button(q.who, () => { askPerson(story, st, node.ask.indexOf(q)); store(SAVE, st); draw(true); }, "ask")))] : []),
     open.length ? group(small(T.choose), ...open) : onward(node.next),
     ...(node.chapter && open.length ? [goalsNote()] : []),
@@ -396,6 +402,9 @@ function drawCard() {
 function drawPlan(node) {
   const picks = new Set();
   const left = k => st[k] - [...picks].reduce((sum, i) => sum + (node.projects[i].cost?.[k] || 0), 0);
+  const rest = small("", "left");
+  rest.setAttribute("role", "status");
+  const how = el("details", { className: "how", open: node.chapter === +Object.keys(story.chapters)[0] }, el("summary", {}, T.budgetTitle), list(T.budgetHow));
   const buttons = node.projects.map((p, i) =>
     button(p.label, () => { picks.delete(i) || picks.add(i); refresh(); }, "", p.about, priceOf(p.cost)));
   function refresh() {
@@ -404,10 +413,11 @@ function drawPlan(node) {
       b.disabled = !picks.has(i) && !canAfford({ money: left("money"), men: left("men") }, node.projects[i].cost);
     });
     drawBar(left("money"), left("men"));
+    rest.textContent = t("budgetLeft", { what: supplies({ money: left("money"), men: left("men") }) });
   }
-  show(sceneText(node), [
-    group(small(T.budgetHelp), ...buttons),
-    group(button(T.budgetDone, () => step(() => spend(story, st, [...picks].sort((a, b) => a - b))), "go")),
+  show([...sceneText(node), how], [
+    group(...buttons),
+    group(rest, button(T.budgetDone, () => step(() => spend(story, st, [...picks].sort((a, b) => a - b))), "go")),
     goalsNote(),
   ]);
   refresh();

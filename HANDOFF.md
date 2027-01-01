@@ -41,7 +41,9 @@ After each step, run `node test.js`, look at the page, push to main, and send th
 - People can be hurt, jailed or killed, but never in graphic detail.
 - The look and feel follow ayatulquran.com and the scholars map (asaneed.net/map): the shapes, the frames and the quick response, with the game's own colors.
 - On wide screens the story is on the left and the decisions are on the right. Arabic is the other way round.
-- The Arabic page must be fully in Arabic.
+- The Arabic page must be fully in Arabic, short and direct, the way a native speaker would say it.
+- Every named person is introduced the first time the player meets them, and has a title or relation at the first mention on each screen. A title never gives something away early.
+- Sharing out money and men, and asking for advice, are explained for people who do not play games.
 - Publishing does not wait for the check of the religious lines, but the owner needs the list below.
 
 One thing was never cleared up: the owner mentioned "a vision board" and "New Year's goals". The game now shows "Goals for this year" at the start of each chapter, which may be what they meant.
@@ -62,6 +64,7 @@ A scholar should look at these first: c1_raid, c3_audience, c3_history, c4_plot,
 | Dropped with their scene | c1_dinner, c1_close, c2_night, c3_night, c4_night, c3_camp, c3_qadi, c3_chains, c4_donor, c5_oldman, c5_seal, c5_books |
 | Reworded or trimmed in the read-through | c1_friday, c1_raid, c2_prisoners, c3_audience, c3_order, c4_shaykh, c4_plot, c4_road, c4_history, c5_eve, c5_last, c5_history, crisis_ulama, warn_spots, lose_spots |
 | Shortened when repeats were cut | c5_eve (check this one first), c4_shaykh, c5_winter, c3_audience, c1_raid, c1_gift, c1_history, the five recaps (one shared line), lose_treasury, lose_ulama, lose_spots, lose_zeal |
+| Names given a title or relation beside religious content (the religious wording itself did not change) | c3_order, c3_history, c4_shaykh, c5_last, c5_history, and c3_death in the Arabic |
 | In the Arabic: a verse | c5_eve |
 | In the Arabic: a hadith, shortened from the source | c1_gift |
 | In the Arabic: reports and sayings | c5_eve, c3_audience, c4_plot (paraphrased, original wording not found) |

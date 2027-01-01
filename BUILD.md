@@ -39,7 +39,7 @@ Five short chapters. Text is short, clear and never says the same thing twice. E
 
 1. **Title.** The name, New game on easy or hard, and Continue if there's a save.
 2. **Goals card.** At the start of each chapter: its number and name, and the goals for that year. The first one also gives the goal of the whole game.
-3. **Budget.** Limited money and men for the season. The player picks which projects get them before trouble comes.
+3. **Budget.** Limited money and men for the season. The player picks which projects get them before trouble comes. A short explanation for people who don't play games is open in the first chapter and folded after that.
 4. **Scene.** Title, text, then the people you can ask, then the choices. There is time to ask one person per scene.
 5. **Result.** After a choice: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong".
 6. **Crisis.** Looks different from a normal scene.
