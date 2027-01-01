@@ -4,7 +4,7 @@ Read `CLAUDE.md` first, then `BUILD.md`, then this file. The owner is going to p
 
 ## Where things stand
 
-The second version is on main and live at https://abdullahelqabbany.github.io/sultaniya/. The English story has been read from start to finish, fixed and trimmed. A full game is about 2,900 words. `node test.js` passes every check, and 60 full games were clicked through on the page at phone and desktop size with no errors.
+The second version is on main and live at https://abdullahelqabbany.github.io/sultaniya/. The English story has been read from start to finish, fixed and trimmed. Repeated text was cut after the owner asked for it. A full game is about 2,800 words. `node test.js` passes every check, and 60 full games were clicked through on the page at phone and desktop size with no errors.
 
 The owner agreed to these win rates. They are for simulated players who guess what a choice will do, and are usually off by about one point per score. The players in `test.js` see the exact result before they pick, so they win more often.
 
@@ -18,6 +18,8 @@ The owner agreed to these win rates. They are for simulated players who guess wh
 They were set against similar games. About half of the players who got going in Yes, Your Grace finished it (Steam achievements). In Slay the Spire 2, 16% of runs on the lowest difficulty are wins (the developer's May 2026 newsletter).
 
 ## To do next, in this order
+
+Under way: another LLM may refine the English wording on the branch `language-pass`. Before merging it, check that only display text changed and that no ruling shifted. The Arabic story is being written from scratch at the same time.
 
 1. **Hear how the owner's playthrough went** and fix what felt boring, obvious or unfair.
 2. **Ask the owner about three scenes** where the outcome may teach the wrong lesson. They are in the private notes outside this repo, which give away the story. Ask only after the owner has played.
@@ -57,6 +59,7 @@ A scholar should look at these first: c1_raid, c3_audience, c3_history, c4_plot,
 | New text that touches on a religious matter | crisis_ulama, crisis_treasury, warn_spots, lose_letter, lose_ulama, lose_plot, c3_recap, c4_recap |
 | Dropped with their scene | c1_dinner, c1_close, c2_night, c3_night, c4_night, c3_camp, c3_qadi, c3_chains, c4_donor, c5_oldman, c5_seal, c5_books |
 | Reworded or trimmed in the read-through | c1_friday, c1_raid, c2_prisoners, c3_audience, c3_order, c4_shaykh, c4_plot, c4_road, c4_history, c5_eve, c5_last, c5_history, crisis_ulama, warn_spots, lose_spots |
+| Shortened when repeats were cut | c5_eve (check this one first), c4_shaykh, c5_winter, c3_audience, c1_raid, c1_gift, c1_history, the five recaps (one shared line), lose_treasury, lose_ulama, lose_spots, lose_zeal |
 
 ## Checking the page without spoilers
 
