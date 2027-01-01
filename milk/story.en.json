@@ -8,6 +8,7 @@
       "place": "stall",
       "name": "Day 1",
       "milk": 6,
+      "hardMilk": 5,
       "events": [
         {
           "title": "Your first morning",
@@ -109,8 +110,10 @@
       "place": "home",
       "name": "Night 1",
       "milk": 5,
+      "hardMilk": 4,
       "events": [
         {
+          "if": "!hard",
           "who": "Mother",
           "say": [
             "“Only five cups tonight. The goats are tired of this heat, and so am I.”",
@@ -141,7 +144,43 @@
         {
           "night": true,
           "say": [
+            {
+              "if": "hard",
+              "text": "Mother puts the jug down in front of you. “Four cups,” she says. “The goats are tired of this heat, and so am I.”"
+            },
+            {
+              "if": "hard",
+              "text": "Hamza coughs in the corner. “Umm Nabil puts a splash of water in hers,” says Mother. “She told me so herself.” She looks at the jug for a long time. Then she goes to lie down."
+            },
             "The house is quiet. This is tomorrow's milk. What will you do with it?"
+          ]
+        },
+        {
+          "if": "hard",
+          "who": "Mother",
+          "say": [
+            "You're almost asleep when you hear her voice in the dark.",
+            "“Thirty coins,” says Mother. “I keep counting them, and they're still not there.”"
+          ],
+          "choices": [
+            {
+              "label": "“What would Father say?”",
+              "out": [
+                "“I don't know,” says Mother. “He always knows what to say to people. I only know how to count.”"
+              ]
+            },
+            {
+              "label": "“How much do we still need?”",
+              "out": [
+                "She tells you. She doesn't have to stop and think."
+              ]
+            },
+            {
+              "label": "“Go to sleep, Mother.”",
+              "out": [
+                "She turns over. You can hear from her breathing that she isn't asleep. You aren't either."
+              ]
+            }
           ]
         }
       ]
@@ -273,6 +312,7 @@
       "place": "home",
       "name": "Night 2",
       "milk": 5,
+      "hardMilk": 4,
       "events": [
         {
           "if": "fed>=1",
@@ -287,6 +327,7 @@
           ]
         },
         {
+          "if": "!hard",
           "who": "Mother",
           "say": [
             "“A caravan came in today,” says Mother. “Travellers are always thirsty, and they pay well.”",
@@ -310,7 +351,98 @@
         {
           "night": true,
           "say": [
+            {
+              "if": "hard",
+              "text": "“A caravan came in today,” says Mother. “Travellers pay well.” She's mending a sandal that has been mended twice already."
+            },
+            {
+              "if": "hard",
+              "text": "Later, Hamza counts the coins in the box. He gets a different number every time. “Is it enough now?” he asks. Nobody answers him."
+            },
             "The lamp is low. Tomorrow's milk is waiting."
+          ]
+        },
+        {
+          "if": "hard, good<1",
+          "title": "Somebody is up early",
+          "say": [
+            "It's almost morning. Hamza is kneeling by the jug with his sleeves rolled up.",
+            "“I was going to put some water in, so you'd have more to sell,” he says. “But it's full already.” He looks at it again. “Did you do it?”"
+          ],
+          "choices": [
+            {
+              "label": "“Yes. I did.”",
+              "out": [
+                "“You're good at it,” says Hamza.",
+                "The market won't wait. You carry the jug to the stall and put it where it always goes."
+              ]
+            },
+            {
+              "label": "“Go back to bed, Hamza.”",
+              "out": [
+                "He goes. He walks backwards, so he can keep looking at the jug.",
+                "The market won't wait. You carry the jug to the stall and put it where it always goes."
+              ]
+            }
+          ]
+        },
+        {
+          "if": "hard, good>=1",
+          "title": "The heavy jug",
+          "say": [
+            "It's almost morning. You pick up the jug, and you nearly drop it. It's much heavier than it was last night.",
+            "Hamza is standing behind the door. His sleeves are wet up to the elbows. “I made more milk,” he whispers.",
+            {
+              "if": "fedTonight>=1",
+              "text": "“I drank a whole cup of yours. So I put some back, from the water jar.”"
+            },
+            {
+              "if": "fedTonight<1",
+              "text": "“There wasn't enough. So I put some in, from the water jar. Now there is.”"
+            },
+            {
+              "if": "mixed<1",
+              "text": "“Umm Nabil does it. I heard Mother say so. And now you can pay for the goats.”"
+            },
+            {
+              "if": "mixed>=1",
+              "text": "“I saw you do it last night. I did it just the same. And now you can pay for the goats.”"
+            },
+            "You look inside. There's water in all of it. There's no plain milk left, and the goats won't give any more until tonight."
+          ],
+          "mix": 9,
+          "set": [
+            "hamza_mix"
+          ]
+        },
+        {
+          "if": "hard, hamza_mix",
+          "who": "Hamza",
+          "say": [
+            "“I did it in the dark,” says Hamza, “and I didn't spill any.” He is holding on to the door, because his legs are still wobbly. “Are you happy?”"
+          ],
+          "choices": [
+            {
+              "label": "“I know you wanted to help.”",
+              "out": [
+                "“I did help,” says Hamza. He waves at you until you're round the corner.",
+                "The market won't wait. You carry the jug to the stall and put it where it always goes."
+              ]
+            },
+            {
+              "label": "“Hamza! That was all the milk we had!”",
+              "out": [
+                "His smile goes away, a bit at a time. “But now there's more,” he says.",
+                "The market won't wait. You carry the jug to the stall and put it where it always goes."
+              ]
+            },
+            {
+              "label": "Dry his arms and put him back to bed",
+              "out": [
+                "He's asleep before you've finished the second arm.",
+                "The market won't wait. You carry the jug to the stall and put it where it always goes."
+              ]
+            }
           ]
         }
       ]
@@ -381,7 +513,19 @@
           ],
           "none": [
             "“Ah. Well. Salam to you.” He hurries back to his camels."
-          ]
+          ],
+          "press": {
+            "if": "hard",
+            "more": 2,
+            "say": [
+              "“But that jug is full.” He puts **eight coins** down on your counter, all in a row.",
+              "“Next month I'll be in Syria,” he says. “If there's anything wrong with it, you'll never hear about it from me.”"
+            ],
+            "none": [
+              "He picks the coins up again, one by one. “Pity,” he says. “I met a man near Khaybar who has a daughter with a milk stall. He told everyone about her. I thought it might be you.”",
+              "You run round the counter to ask him more. But there's only dust, and a lot of camels, and they all look the same."
+            ]
+          }
         },
         {
           "id": "traveller2",
@@ -397,7 +541,17 @@
           ],
           "none": [
             "“No? No!” He looks at you, and at the caravan, and at you again. Then he runs."
-          ]
+          ],
+          "press": {
+            "if": "hard",
+            "say": [
+              "“It's right THERE!” He points at the jug with both hands, and his turban falls off.",
+              "“I've had nothing but dates and dust for nine days! Please!”"
+            ],
+            "none": [
+              "He picks up his turban and runs after the camels with an empty pot. He looks back at you twice."
+            ]
+          }
         },
         {
           "id": "potter",
@@ -413,7 +567,18 @@
           ],
           "none": [
             "“Hm,” he says sadly to his pot."
-          ]
+          ],
+          "press": {
+            "if": "hard",
+            "say": [
+              "Abu Yusuf looks at the jug. He looks at you. He puts his coin down on the counter anyway, very gently.",
+              "“I'm not fussy,” he says. “You've seen my pots.”"
+            ],
+            "none": [
+              "He takes his coin back. He bends down and sniffs at the jug for quite a long time.",
+              "“Hm,” he says. You can't tell which kind of “hm” it is."
+            ]
+          }
         },
         {
           "if": "wrong_baker",
@@ -464,6 +629,91 @@
           ],
           "none": [
             "“Next time keep me some, boss.”"
+          ],
+          "press": {
+            "if": "hard",
+            "say": [
+              "“But there's milk in that jug, boss. I can see it.” She comes closer and lowers her voice.",
+              "“Is it me? I was your very first customer. If I did something wrong, just tell me.”"
+            ],
+            "none": [
+              "“All right,” she says, very quietly. She picks up her jug and goes, and she doesn't call you boss."
+            ]
+          }
+        },
+        {
+          "if": "hard",
+          "id": "weaver2",
+          "who": "The weaver",
+          "pot": "#6d7f9c",
+          "want": 3,
+          "pay": 4,
+          "say": [
+            "“Three cups, four coins! The loom is broken, and two of my girls aren't speaking to each other. I need something to cheer them up.”"
+          ],
+          "thanks": [
+            "“Peace at last,” he says, and he carries the pot home as if it might wake up."
+          ],
+          "none": [
+            "“Nothing? Then I'm not going home,” he says. “Not yet.”"
+          ],
+          "press": {
+            "if": "hard",
+            "more": 2,
+            "say": [
+              "“Umm Nabil has never once told me no,” says the weaver. He scratches his beard and studies the sky.",
+              "“If there's something I should know, don't tell me. Nobody asks across the lane, so I won't ask here. **Six coins.**”"
+            ],
+            "none": [
+              "He goes across the lane. Umm Nabil fills his pot right to the top and wishes him a lovely day, very loudly."
+            ]
+          }
+        },
+        {
+          "if": "hard, !wrong_salma, !salma_ok",
+          "id": "salma2",
+          "who": "Salma",
+          "pot": "#8a6fa8",
+          "want": 1,
+          "pay": 1,
+          "say": [
+            "“One cup, quick! Khala Ruqayya has been in bed since last night. I'm taking her some milk, and I'm paying for it with my own coin.”"
+          ],
+          "thanks": [
+            "“She'll be so happy!” says Salma. She walks off with both hands around the cup."
+          ],
+          "none": [
+            "“Oh.” Salma looks into the empty cup. “I'll just go and sit with her, then.”"
+          ],
+          "press": {
+            "if": "hard",
+            "say": [
+              "Salma laughs. Then she sees that you aren't laughing.",
+              "“Layla, it's one cup, and there's milk right there. She asked me if your milk had come today.” She holds out the coin again. “You're my best friend. Please.”"
+            ],
+            "none": [
+              "“Then I'll tell her you said no,” says Salma.",
+              "She walks off down the lane. She always turns round at the corner to pull a face at you. Today she doesn't."
+            ]
+          }
+        },
+        {
+          "if": "hard, refused_traveller, refused_traveller2, refused_potter, !sold_khalid2, refused_weaver2, !sold_salma2",
+          "title": "Packing up",
+          "say": [
+            "Across the lane, Umm Nabil turns her empty jugs upside down. She's humming.",
+            "Yours is as full as it was this morning. You didn't earn one coin today.",
+            "You carry the jug home. You have to stop four times, because it's so heavy."
+          ],
+          "set": [
+            "full_jug"
+          ]
+        },
+        {
+          "if": "hard, !full_jug, mixed>=1",
+          "title": "Packing up",
+          "say": [
+            "There's still some milk in the jug when the market closes. You carry it home, and it slops from side to side all the way."
           ]
         }
       ]
@@ -472,6 +722,7 @@
       "place": "home",
       "name": "Night 3",
       "milk": 6,
+      "hardMilk": 5,
       "events": [
         {
           "if": "cheese",
@@ -514,6 +765,7 @@
           ]
         },
         {
+          "if": "!hard",
           "title": "The girl and the milk",
           "say": [
             "“Do you know what they're saying at the well?” says Mother, pouring out the lentils. Hamza sits up. He loves a story.",
@@ -523,6 +775,7 @@
           ]
         },
         {
+          "if": "!hard",
           "who": "Mother",
           "say": [
             "“And what did the girl say?” asks Hamza.",
@@ -554,7 +807,68 @@
         {
           "night": true,
           "say": [
-            "Hamza is asleep. Two more days to go. It's just you and the jug, and there's nobody behind the wall. You checked."
+            {
+              "if": "hard, full_jug",
+              "text": "Mother looks into the full jug, and then into the coin box. She doesn't ask. She cooks the lentils in the milk, all of it, and then she goes out to the goats."
+            },
+            {
+              "if": "hard, !full_jug",
+              "text": "Mother counts the coins and puts them back in the box. Then she goes out to the goats. She hasn't said much all evening."
+            },
+            {
+              "if": "!hard",
+              "text": "Hamza is asleep. Two more days to go. It's just you and the jug, and there's nobody behind the wall. You checked."
+            },
+            {
+              "if": "hard",
+              "text": "Hamza has gone to bed. Two more days to go. It's just you, the lamp, and tomorrow's milk."
+            }
+          ]
+        },
+        {
+          "if": "hard, hamza_mix, full_jug",
+          "who": "Hamza",
+          "say": [
+            "“Layla?” whispers Hamza in the dark. “Did they buy my milk?”"
+          ],
+          "choices": [
+            {
+              "label": "“No. I couldn't sell it with water in it.”",
+              "out": [
+                "Hamza thinks about that for a long time.",
+                "“But it was good water,” he says."
+              ]
+            },
+            {
+              "label": "“It was a quiet day.”",
+              "out": [
+                "“I can make more,” says Hamza.",
+                "When he's asleep, you get up and move the jug to the high shelf."
+              ]
+            }
+          ]
+        },
+        {
+          "if": "hard, hamza_mix, !full_jug",
+          "who": "Hamza",
+          "say": [
+            "“Layla?” whispers Hamza in the dark. “Did they buy my milk?”"
+          ],
+          "choices": [
+            {
+              "label": "“Yes. But I didn't tell them about the water.”",
+              "out": [
+                "“Why not?” asks Hamza.",
+                "You listen to the goats for a while. When you turn round to answer, he's asleep."
+              ]
+            },
+            {
+              "label": "“Yes. You were a big help.”",
+              "out": [
+                "“I knew it,” he whispers. “I can make more.”",
+                "When he's asleep, you get up and move the jug to the high shelf."
+              ]
+            }
           ]
         }
       ]
@@ -610,7 +924,18 @@
           "want": 3,
           "pay": 3,
           "say": [
-            "“Are you the boss? My sister says your milk is only milk. Three cups!”",
+            {
+              "if": "!hard",
+              "text": "“Are you the boss? My sister says your milk is only milk. Three cups!”"
+            },
+            {
+              "if": "hard, refused_khalid2",
+              "text": "“Are you the boss? My sister says you had a full jug yesterday, and you wouldn't sell her a drop. Three cups, please! Let's see if I do better.”"
+            },
+            {
+              "if": "hard, !refused_khalid2",
+              "text": "“Are you the boss? My sister told me about you. Three cups, please!”"
+            },
             "Behind her, two boys are trying to climb your stall."
           ],
           "thanks": [
@@ -630,6 +955,10 @@
           "who": "A woman you don't know",
           "say": [
             "“I've stopped buying from Umm Nabil,” she says, a bit too loudly. “She waters her milk, doesn't she? You'd know. You're right across from her.”",
+            {
+              "if": "hard, full_jug",
+              "text": "“And what was in that jug of yours yesterday? You sent everyone away, and you wouldn't say why. People are talking.”"
+            },
             "Umm Nabil is ten steps away. Her hands have stopped moving."
           ],
           "choices": [
@@ -663,6 +992,10 @@
           "want": 2,
           "pay": 2,
           "say": [
+            {
+              "if": "hard, refused_khalid2",
+              "text": "Umm Khalid looks at your jug before she looks at you. “Is this one for selling?” she asks."
+            },
             "“Two cups, boss. Abu Yusuf made us a table out of clay. We'll see.”"
           ],
           "thanks": [
@@ -688,6 +1021,44 @@
           "none": [
             "“Sold out! Good for you, bad for me!”"
           ]
+        },
+        {
+          "if": "hard, wrong_salma2",
+          "who": "Salma",
+          "say": [
+            "“Khala Ruqayya only drank half of it,” says Salma. “She said to thank you very much. But she said it didn't taste like yours.”"
+          ],
+          "choices": [
+            {
+              "label": "“It had water in it, and I knew. Here's your coin.”",
+              "fx": {
+                "coins": -1
+              },
+              "clear": [
+                "wrong_salma2"
+              ],
+              "set": [
+                "told"
+              ],
+              "out": [
+                "Salma turns the coin over and over. “I told her it was the best milk in Madinah,” she says.",
+                "She puts the coin in her pocket. “Come with me and tell her,” she says. So you do. Khala Ruqayya holds your hand the whole time, and that makes it harder."
+              ]
+            },
+            {
+              "label": "“Things taste strange when you're ill.”",
+              "out": [
+                "“I suppose so,” says Salma."
+              ]
+            }
+          ]
+        },
+        {
+          "if": "hard, refused_salma2",
+          "say": [
+            "Salma walks past with Khala Ruqayya's cup. It's full. She's been to Umm Nabil.",
+            "She gives you a small, polite wave, like the one you give to somebody else's aunt."
+          ]
         }
       ]
     },
@@ -695,6 +1066,7 @@
       "place": "home",
       "name": "Night 4",
       "milk": 7,
+      "hardMilk": 5,
       "events": [
         {
           "if": "!waited",
@@ -736,6 +1108,7 @@
           ]
         },
         {
+          "if": "!hard",
           "who": "Mother",
           "say": [
             "“Abu Salih comes tomorrow evening,” says Mother. She has lined the coins up on the mat in little rows.",
@@ -759,7 +1132,41 @@
         {
           "night": true,
           "say": [
-            "It's the last night. Seven cups, and a big day tomorrow."
+            {
+              "if": "hard",
+              "text": "Mother puts the coins on the mat in little rows. She looks at them for a while, and then she puts them back in the box. “Abu Salih comes tomorrow evening,” she says. That's all she says."
+            },
+            {
+              "if": "!hard",
+              "text": "It's the last night. Seven cups, and a big day tomorrow."
+            },
+            {
+              "if": "hard",
+              "text": "It's the last night. Five cups, and a big day tomorrow."
+            }
+          ]
+        },
+        {
+          "if": "hard",
+          "who": "Mother",
+          "say": [
+            "You can't sleep. Mother can't either.",
+            "“He's a fair man,” she says to the ceiling. “But thirty is thirty.”"
+          ],
+          "choices": [
+            {
+              "label": "“We'll be all right, in sha Allah.”",
+              "out": [
+                "“In sha Allah,” says Mother. It takes her a moment to say it."
+              ]
+            },
+            {
+              "label": "“What if we don't have enough?”",
+              "out": [
+                "“Then maybe he takes the goats back,” says Mother. “And without goats, there's no stall.”",
+                "After that it's quiet for a long time."
+              ]
+            }
           ]
         }
       ]
@@ -773,6 +1180,10 @@
           "who": "Umm Nabil",
           "say": [
             "Umm Nabil is standing at your stall. She has brought her own cup.",
+            {
+              "if": "hard, full_jug",
+              "text": "“I saw you with that full jug,” she says. “No, no, no, all day long! I thought the sun had cooked your head.”"
+            },
             "“I heard what you said to that woman,” she says. “You could have finished me off.” She turns the cup around in her hands. “I poured mine out last night. All of it. I don't even know why I'm telling you.”"
           ],
           "choices": [
@@ -822,7 +1233,11 @@
           "pay": 0,
           "say": [
             "Khala Ruqayya puts down her chipped cup. Next to it she puts three dates, wrapped in a leaf.",
-            "“It isn't a coin,” she says. “But they're good dates.”"
+            "“It isn't a coin,” she says. “But they're good dates.”",
+            {
+              "if": "hard, refused_salma2",
+              "text": "“I was in bed for two days,” she says. “I missed your milk.”"
+            }
           ],
           "thanks": [
             "“There,” she says. “Now we've both been shopping.”"
@@ -864,6 +1279,30 @@
           "none": [
             "“You worked hard this week, boss,” she says. “Even if my jug is empty.”"
           ]
+        },
+        {
+          "if": "hard, hamza_mix, refused_salma2",
+          "who": "Salma",
+          "say": [
+            "You're wiping down the counter when Salma sits on your stool.",
+            "“I went to see Hamza,” she says. “He told me he made eight hundred cups of milk, all by himself, with water.” She picks at the edge of the counter. “Why didn't you just say?”"
+          ],
+          "choices": [
+            {
+              "label": "“I didn't want people to be cross with him.”",
+              "out": [
+                "“So they were cross with you,” says Salma.",
+                "She takes the other cloth and starts wiping. “I only told my mother,” she says. So by now the whole lane knows."
+              ]
+            },
+            {
+              "label": "“You didn't ask. You just left.”",
+              "out": [
+                "Salma goes red. “I did,” she says.",
+                "She takes the other cloth and starts wiping. “I only told my mother,” she says. So by now the whole lane knows."
+              ]
+            }
+          ]
         }
       ]
     },
@@ -876,8 +1315,26 @@
           "if": "cheated>=1",
           "who": "Mother",
           "say": [
-            "Mother is counting, and then she stops.",
-            "“Layla,” she says. “Is there something about these coins you want to tell me?” She isn't angry. She just waits."
+            {
+              "if": "!hard",
+              "text": "Mother is counting, and then she stops."
+            },
+            {
+              "if": "!hard",
+              "text": "“Layla,” she says. “Is there something about these coins you want to tell me?” She isn't angry. She just waits."
+            },
+            {
+              "if": "hard",
+              "text": "Mother tips the coins out onto the mat and starts to count."
+            },
+            {
+              "if": "hard, !waited",
+              "text": "Hamza helps her, so she has to start again."
+            },
+            {
+              "if": "hard",
+              "text": "“So that was the week,” she says. She doesn't ask you anything. She just goes on counting."
+            }
           ],
           "choices": [
             {
@@ -907,10 +1364,38 @@
           "if": "cheated=0, !cameclean, coins<30",
           "title": "A knock at the door",
           "say": [
+            {
+              "if": "hard",
+              "text": "There's nothing left to sell, and no more days to sell it. Mother sits next to the coin box with her hands in her lap."
+            },
             "You've counted the coins four times. It isn't thirty. Then someone knocks.",
             "It's Umm Khalid, and her sister, and the baker, and behind them Abu Yusuf with a pot that leans.",
+            {
+              "if": "hard, refused_khalid2",
+              "text": "Umm Khalid doesn't come in right away. “I was cross with you, boss,” she says. “A full jug, and you told me no! I went home and banged every pot I own.”"
+            },
+            {
+              "if": "hard, refused_khalid2, hamza_mix, refused_salma2",
+              "text": "“And then Salma's mother told me what was in it.” Hamza pulls the blanket over his head."
+            },
+            {
+              "if": "hard, refused_khalid2, hamza_mix, !refused_salma2",
+              "text": "“And then I thought about it,” she says."
+            },
+            {
+              "if": "hard, refused_khalid2, !hamza_mix",
+              "text": "“And then I thought about it,” she says."
+            },
             "“We want milk every morning for the whole month,” says Umm Khalid. “From you, not from anybody else. So we're paying now, before you get too famous.”",
+            {
+              "if": "hard",
+              "text": "“It isn't a present,” says her sister. “That's a whole month of getting up before the sun.”"
+            },
             "“I've bought milk in this lane for twenty years,” says the baker. “With you, I don't have to taste it first.”",
+            {
+              "if": "hard, full_jug",
+              "text": "“She had a full jug,” says Abu Yusuf. “She could have sold it.” Then he looks into his pot, as if somebody else had said it."
+            },
             "They put their coins on the mat, one after another. You count again. **Thirty.** Hamza counts too, and gets forty."
           ],
           "topup": 30
@@ -972,6 +1457,10 @@
               "text": "You lie on your mat and look at the ceiling. You did the sums, and the sums were fine. But you keep thinking of the people you sold to, and who will stop at your stall tomorrow."
             },
             {
+              "if": "hard, silent, hamza_mix, !full_jug",
+              "text": "Before he fell asleep, Hamza asked if he could help with the milk again."
+            },
+            {
               "if": "silent",
               "text": "In the morning you open the stall and line up your jugs. Umm Khalid walks past. The baker walks past. By noon the milk is still there, and nobody has asked for a single cup."
             },
@@ -996,6 +1485,10 @@
               "text": "You lie on your mat and go through the week, customer by customer. There's nobody you sold to that you'd want to hide from tomorrow."
             },
             {
+              "if": "hard, full_jug, !silent, !cameclean",
+              "text": "The day with the full jug still feels like the longest one. You remember what every one of them said."
+            },
+            {
               "if": "gossip",
               "text": "Except that you keep seeing Umm Nabil's upside-down jugs. Her brother's house isn't far. You could walk there tomorrow."
             },
@@ -1014,6 +1507,14 @@
             {
               "if": "waited",
               "text": "Hamza is still hot and still coughing. Abu Salih saw him on his way out. Ten minutes later his son is at the door with a little jar of medicine, and he won't take a coin for it."
+            },
+            {
+              "if": "hard, refused_salma2, !hamza_mix, !silent",
+              "text": "Salma pulls faces at you from the corner again, so that's all right."
+            },
+            {
+              "if": "hard, refused_traveller, !silent",
+              "text": "Somewhere near Khaybar, a man told a stranger about his daughter's milk stall. You keep thinking about that."
             },
             {
               "text": "Outside, very far away, you think you can hear camel bells."
@@ -1044,7 +1545,7 @@
     ],
     "facts": [
       "Layla, her family and her customers are made up. So is the man calling out in the market.",
-      "The girl and the milk is an old report about Umar, may Allah be pleased with him, in al-Ajurri's book on Umar ibn Abd al-Aziz. Its chain is weak. It is told here for the lesson, in our own words."
+      { "if": "!hard", "text": "The girl and the milk is an old report about Umar, may Allah be pleased with him, in al-Ajurri's book on Umar ibn Abd al-Aziz. Its chain is weak. It is told here for the lesson, in our own words." }
     ],
     "sources": [
       {

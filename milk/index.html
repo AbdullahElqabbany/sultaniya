@@ -43,7 +43,7 @@ details { margin-top: 24px; padding: 12px 18px; border-radius: 16px; background:
 summary { cursor: pointer; font-weight: 500; }
 details ul { padding-inline-start: 1.1em; margin: .7em 0; }
 a { color: var(--accent); }
-@media (max-width: 500px) { #scene { aspect-ratio: 10 / 8; } }
+@media (max-width: 500px) { #scene { aspect-ratio: 10 / 8; } header span, header a { padding: 6px 10px; } #day { white-space: normal; text-align: center; } }
 @media (min-width: 860px) {
   main { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 26px; align-items: start; }
   #scene { position: sticky; top: 12px; }
@@ -71,7 +71,7 @@ function enter(story, st) {
   const part = story.parts[st.p];
   st.i = 0;
   st.fedTonight = false;
-  if (part.milk !== undefined) { st.good = part.milk; st.mixed = 0; }
+  if (part.milk !== undefined) { st.good = st.flags.hard ? part.hardMilk ?? part.milk : part.milk; st.mixed = 0; }
 }
 // Skips events that don't apply, moving to the next part when this one is over.
 function settle(story, st) {
@@ -81,8 +81,8 @@ function settle(story, st) {
     st.i++;
   }
 }
-function newGame(story) {
-  const st = { p: 0, i: 0, good: 0, mixed: 0, coins: 0, fed: 0, fedTonight: false, flags: {}, glass: [], out: null };
+function newGame(story, hard) {
+  const st = { p: 0, i: 0, good: 0, mixed: 0, coins: 0, fed: 0, fedTonight: false, flags: hard ? { hard: true } : {}, glass: [], out: null };
   enter(story, st);
   settle(story, st);
   return st;
@@ -97,6 +97,8 @@ function apply(st, e) {
     for (const f of Object.keys(st.flags)) if (f.startsWith("wrong_")) delete st.flags[f];
   }
   if (e.topup) st.coins = Math.max(st.coins, e.topup);
+  // Someone else has put water in this many cups of the milk.
+  if (e.mix) { const n = Math.min(e.mix, st.good); st.good -= n; st.mixed += 2 * n; }
   return st.coins - before;
 }
 // An event's own effects apply on leaving it, so a reload can't apply them twice.
@@ -105,6 +107,7 @@ function next(story, st) {
   if (!e.choices) apply(st, e);
   st.out = null;
   st.glass = [];
+  st.pressed = false;
   st.i++;
   settle(story, st);
 }
@@ -120,15 +123,23 @@ function pour(story, st, kind) {
   return true;
 }
 function pourBack(st) { st[st.glass.pop()]++; }
+// A customer with "press" asks once more when they're refused and can see the watered jar. They may offer more.
+const presses = (st, e) => !!e.press && !st.pressed && st.mixed > 0 && passes(st, e.press.if);
+const payOf = (st, e) => e.pay + (st.pressed && e.press.more || 0);
 // how: "tell" charges only for what is in the pot. "quiet" charges for all of it.
 function handOver(story, st, how) {
   const e = eventOf(story, st), n = st.glass.length;
-  if (!n) { st.out = { kind: "none", coins: 0, missed: e.pay }; return; }
-  const short = n < e.want, coins = short && how === "tell" ? Math.round(e.pay * n / e.want) : e.pay;
+  if (!n) {
+    if (presses(st, e)) { st.pressed = true; return; }
+    if (st.mixed > 0) st.flags["refused_" + e.id] = true;
+    st.out = { kind: "none", coins: 0, missed: payOf(st, e) };
+    return;
+  }
+  const pay = payOf(st, e), short = n < e.want, coins = short && how === "tell" ? Math.round(pay * n / e.want) : pay;
   st.coins += coins;
   st.flags["sold_" + e.id] = true;
   if (st.glass.includes("mixed") || short && how !== "tell") st.flags["wrong_" + e.id] = true;
-  st.out = { kind: "sold", short: short ? how : "", coins, missed: e.pay - coins };
+  st.out = { kind: "sold", short: short ? how : "", coins, missed: pay - coins };
 }
 function addWater(st) { if (st.good < 1) return false; st.good--; st.mixed += 2; return true; }
 function feed(st) { if (st.good < 1 || st.fedTonight) return false; st.good--; st.fed++; st.fedTonight = true; return true; }
@@ -137,19 +148,21 @@ function feed(st) { if (st.good < 1 || st.fedTonight) return false; st.good--; s
 <script src="../analytics.js"></script>
 <script>
 const L = {
-  continue: "Continue", again: "Play again", start: "Open the stall", resume: "Keep playing", sure: "Start again from day 1?",
+  continue: "Continue", again: "Play again", start: "Open the stall", hard: "Open the stall: hard", hardAbout: "Less milk, less help, and harder customers.", resume: "Keep playing", sure: "Start again from day 1?",
   milk: "Milk", mixed: "Watered", water: "Water", cup: "Hamza's cup", lamp: "Lamp", cups: n => n === 1 ? "1 cup" : n + " cups",
-  pourHelp: (n, w) => `Tap a jug to pour. ${n} of ${w} in the pot.`, hand: "Hand it over", back: "Pour one back", none: "Say there's no milk left",
+  pourHelp: (n, w) => `Tap a jug to pour. ${n} of ${w} in the pot.`, hand: "Hand it over", back: "Pour one back", none: "Say there's no milk left", refuse: "Don't sell them any",
   shortAsk: (n, w) => `That's ${n}, not ${w}.`, tell: "Tell them, and only charge for what's there", quiet: "Say nothing, and charge for all of it",
   told: "You say that this is all you can pour. You only charge for what's in the pot.", quieted: "You hand over the pot and say nothing about it.",
-  nightHelp: "Tap the water jar to mix a cup of water into a cup of milk. Tap Hamza's cup to give him some. When you're done, blow out the lamp.",
+  nightHelp: "Tap the milk to pour a cup for Hamza. Tap the water to mix some into the milk. Nothing is final until you say so. When you're done, blow out the lamp.",
+  askMilk: "You pour a cup of milk for Hamza.", giveCup: "Give it to him", cupBack: "Pour it back", fedAlready: "Hamza has had his cup tonight.",
+  askWater: "Mix a cup of water into a cup of milk? You can't take it back out.", mixIn: "Mix it in", leaveIt: "Leave the milk as it is", noMilk: "There's no plain milk left.",
   noUndo: "You can't take the water back out.", fed: "Hamza drinks it all and falls asleep with a white moustache.", sleep: "Blow out the lamp",
   missed: n => `${n === 1 ? "1 coin" : n + " coins"} you didn't earn`, cant: "You don't have enough coins",
   gap: (have, left, days) => left > 0 ? `You have ${have}. You need ${left} more, and you have ${days === 1 ? "1 day" : days + " days"} left.` : `You have ${have}. That's enough for Abu Salih, if you can keep it.`,
   coins: n => n === 1 ? "1 coin" : n + " coins", talk: "To talk about together", from: "Where it comes from", loadError: "The story didn't load. Check your connection and reload the page.",
 };
 const SAVE = "milk-2-save", $ = id => document.getElementById(id);
-let story, st, note = "", asking = false;
+let story, st, note = "", asking = false, hand = "";  // hand: the jug picked up at night, "milk" or "water"
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = v => { try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch { /* play on without saving */ } };
 const recall = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && story.parts[s.p]?.events[s.i] ? s : null; } catch { return null; } };
@@ -157,7 +170,7 @@ function el(tag, props, ...kids) { const e = Object.assign(document.createElemen
 const para = s => el("p", {}, ...s.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
 const small = s => el("p", { className: "small" }, s);
 const button = (text, act, cls = "pick") => el("button", { type: "button", className: cls, onclick: act }, text);
-const step = (act, moved) => () => { act(); note = ""; asking = false; store(st); draw(moved); };
+const step = (act, moved) => () => { act(); note = ""; asking = false; hand = ""; store(st); draw(moved); };
 
 // ---- Drawing. No people or animals, only places and things. ----
 const pot = (color, fill = 0, milk = "#fffdf5") => `<svg aria-hidden="true" viewBox="0 0 100 120"><defs><clipPath id="c${color.slice(1)}"><path d="M33 22C10 42 6 62 10 84Q16 112 50 112T90 84C94 62 90 42 67 22z"/></clipPath></defs>
@@ -165,6 +178,7 @@ const pot = (color, fill = 0, milk = "#fffdf5") => `<svg aria-hidden="true" view
   ${fill ? `<g clip-path="url(#c${color.slice(1)})"><rect x="0" y="${112 - 80 * fill}" width="100" height="90" fill="${milk}" opacity=".92"/></g>` : ""}
   <path fill="#0002" d="M70 30C90 46 94 64 90 86Q84 112 56 116Q80 104 80 74Q80 46 62 26z"/><ellipse cx="50" cy="11" rx="20" ry="5" fill="#0005"/><path stroke="#fff5" stroke-width="3" fill="none" d="M14 58Q50 70 86 58"/></svg>`;
 const cupArt = `<svg aria-hidden="true" viewBox="0 0 100 120"><path fill="#a8744a" d="M22 62H78L70 112Q50 118 30 112z"/><ellipse cx="50" cy="62" rx="28" ry="7" fill="#5f3b22"/></svg>`;
+const fullCup = cupArt.replace("#5f3b22", "#fffdf5");
 const lampArt = `<svg aria-hidden="true" viewBox="0 0 100 120"><circle cx="76" cy="58" r="40" fill="#ffd27a" opacity=".3"/><path fill="#ffcf5e" d="M78 36Q92 58 78 72Q64 58 78 36z"/><path fill="#8a5a33" d="M14 84Q16 72 40 72H84L74 86Q66 104 42 104T14 84z"/></svg>`;
 const palm = (x, y, h) => `<g fill="#6f8354"><path fill="#9a7650" d="M${x - 5} ${y}L${x - 2} ${y - h}H${x + 4}L${x + 7} ${y}z"/>${[[-60, 8], [-48, -26], [-14, -44], [22, -44], [50, -24], [62, 8]].map(([a, b]) => `<path d="M${x} ${y - h}Q${x + a / 2} ${y - h + b - 18} ${x + a} ${y - h + b + 16}Q${x + a / 2} ${y - h + b} ${x} ${y - h + 6}z"/>`).join("")}</g>`;
 const mud = (x, y, w, h, c) => `<path fill="${c}" d="M${x} ${y}V${y - h}H${x + w}V${y}z"/><path fill="#7a5a3c" d="M${x + w * .4} ${y}v-44h26v44zM${x + w * .15} ${y - h + 22}h14v20h-14zM${x + w * .75} ${y - h + 22}h14v20h-14z" opacity=".55"/>`;
@@ -200,9 +214,16 @@ function drawScene(e) {
   const box = $("scene");
   box.innerHTML = stall ? stallArt : homeArt;
   const pourFrom = kind => selling && st[kind] && st.glass.length < e.want ? () => { asking = false; if (pour(story, st, kind)) again(kind); } : null;
+  const pickUp = jug => () => {
+    hand = "";
+    if (st.good < 1) note = L.noMilk;
+    else if (jug === "milk" && st.fedTonight) note = L.fedAlready;
+    else { note = ""; hand = jug; }
+    again(jug === "milk" ? "good" : "water");
+  };
   const top = stall ? 50 : 54, wide = 15;
   if (stall || night) {
-    box.append(thing(pot("#e3d3b4", Math.min(1, st.good / 7)), 13, wide, top, L.milk, L.cups(st.good), pourFrom("good"), "good"));
+    box.append(thing(pot("#e3d3b4", Math.min(1, st.good / 7)), 13, wide, top, L.milk, L.cups(st.good - (hand === "milk" ? 1 : 0)), night ? pickUp("milk") : pourFrom("good"), "good"));
     if (st.mixed) box.append(thing(pot("#c3c9c4", Math.min(1, st.mixed / 8), "#eef3f4"), 33, wide, top, L.mixed, L.cups(st.mixed), pourFrom("mixed"), "mixed"));
   }
   if (stall && e.want) {
@@ -211,8 +232,8 @@ function drawScene(e) {
   }
   if (night) {
     box.append(
-      thing(pot("#5d7f93", .8, "#a9cfdd"), 53, wide, top, L.water, "", st.good ? () => { note = L.noUndo; addWater(st); again("water"); } : null, "water"),
-      thing(cupArt, 71, 13, top + 3, L.cup, "", st.good && !st.fedTonight ? () => { note = L.fed; feed(st); again("cup"); } : null, "cup"),
+      thing(pot("#5d7f93", .8, "#a9cfdd"), 53, wide, top, L.water, "", pickUp("water"), "water"),
+      thing(hand === "milk" ? fullCup : cupArt, 71, 13, top + 3, L.cup, "", pickUp("milk"), "cup"),
       thing(lampArt, 88, 14, 36, L.lamp, "", step(() => next(story, st)), "lamp"));
   }
 }
@@ -228,12 +249,12 @@ function draw(moved = true) {
   const onward = button(L.continue, step(() => next(story, st)), "go");
   if (st.out) {
     const o = st.out, c = e.choices?.[o.k];
-    body.push(...(c ? [small(c.label), ...c.out.map(para)] : o.kind === "none" ? e.none.map(para) : [...(o.short ? [para(o.short === "tell" ? L.told : L.quieted)] : []), ...e.thanks.map(para)]));
+    body.push(...(c ? [small(c.label), ...c.out.map(para)] : o.kind === "none" ? (st.pressed && e.press.none || e.none).map(para) : [...(o.short ? [para(o.short === "tell" ? L.told : L.quieted)] : []), ...e.thanks.map(para)]));
     if (o.coins) body.push(el("span", { className: "coin" }, (o.coins > 0 ? "+" : "−") + L.coins(Math.abs(o.coins))));
     if (o.missed) body.push(el("span", { className: "coin missed" }, L.missed(o.missed)));
     side.push(onward);
   } else {
-    body.push(...e.say.filter(s => typeof s === "string" || passes(st, s.if)).map(s => para(s.text || s)));
+    body.push(...(st.pressed ? e.press.say : e.say).filter(s => typeof s === "string" || passes(st, s.if)).map(s => para(s.text || s)));
     if (e.choices) side.push(...e.choices.map((c, k) => {
       const b = button(canPick(st, c) ? c.label : `${c.label}. ${L.cant}`, step(() => choose(story, st, k)));
       b.disabled = !canPick(st, c);
@@ -245,10 +266,13 @@ function draw(moved = true) {
       else {
         side.push(small(L.pourHelp(n, e.want)));
         if (n) side.push(button(L.hand, () => n < e.want ? (asking = true, draw(false)) : step(() => handOver(story, st))(), "go"));
-        else side.push(button(L.none, step(() => handOver(story, st))));
+        else side.push(button(st.mixed ? L.refuse : L.none, step(() => handOver(story, st))));
       }
       if (n) side.push(button(L.back, () => { asking = false; pourBack(st); store(st); draw(false); }));
-    } else if (e.night) side.push(el("p", { className: "small gap" }, L.gap(st.coins, story.goal - st.coins, story.parts.slice(st.p).filter(p => p.place === "stall").length)), small(note || L.nightHelp), button(L.sleep, step(() => next(story, st)), "go"));
+    } else if (e.night) side.push(el("p", { className: "small gap" }, L.gap(st.coins, story.goal - st.coins, story.parts.slice(st.p).filter(p => p.place === "stall").length)), ...(hand ? [el("p", { className: "small" }, hand === "milk" ? L.askMilk : L.askWater),
+        button(hand === "milk" ? L.giveCup : L.mixIn, () => { const milk = hand === "milk"; hand = ""; note = milk ? L.fed : L.noUndo; milk ? feed(st) : addWater(st); again(milk ? "cup" : "water"); }),
+        button(hand === "milk" ? L.cupBack : L.leaveIt, () => { hand = ""; note = ""; draw(false); })]
+      : [small(note || L.nightHelp), button(L.sleep, step(() => next(story, st)), "go")]));
     else if (e.end) { side.push(button(L.again, drawTitle, "go"), parents(true)); countPlay("finish", "milk"); }
     else side.push(onward);
   }
@@ -260,7 +284,7 @@ function parents(open) {
   const p = story.parents;
   return el("details", { open }, el("summary", {}, p.title),
     small(L.talk), el("ul", {}, ...p.talk.map(t => el("li", {}, t))),
-    small(L.from), el("ul", {}, ...p.facts.map(t => el("li", {}, t)), ...p.sources.map(s => el("li", {}, s.text + " ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))),
+    small(L.from), el("ul", {}, ...p.facts.filter(t => passes(st, t.if)).map(t => el("li", {}, t.text || t)), ...p.sources.map(s => el("li", {}, s.text + " ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))),
     small(p.note));
 }
 
@@ -269,13 +293,16 @@ function drawTitle() {
   $("day").hidden = $("coins").hidden = true;
   $("scene").innerHTML = stallArt;
   $("scene").append(thing(pot("#e3d3b4", 1), 20, 17, 47, "", ""), thing(pot("#b5623c"), 42, 15, 50, "", ""), thing(pot("#7d8f69"), 76, 14, 51, "", ""));
-  const fresh = button(L.start, () => {
-    if (playing && !fresh.dataset.sure) { fresh.dataset.sure = 1; fresh.textContent = L.sure; return; }
-    countPlay("start", "milk");
-    step(() => { st = newGame(story); })();
-  }, playing ? "pick" : "go");
+  const open = (text, hard, cls) => {
+    const b = button(text, () => {
+      if (playing && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = L.sure; return; }
+      countPlay("start", "milk");
+      step(() => { st = newGame(story, hard); })();
+    }, cls);
+    return b;
+  };
   $("talk").replaceChildren(el("h1", { tabIndex: -1 }, story.title), para(story.about), small(story.ages),
-    ...(playing ? [button(L.resume, () => { st = playing; draw(); }, "go")] : []), fresh);
+    ...(playing ? [button(L.resume, () => { st = playing; draw(); }, "go")] : []), open(L.start, false, playing ? "pick" : "go"), open(L.hard, true, "pick"), small(L.hardAbout));
 }
 
 fetch("story.en.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); })
