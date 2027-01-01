@@ -21,7 +21,7 @@ They were set against similar games. About half of the players who got going in 
 
 The English wording was refined by another LLM and merged, with six lines fixed afterwards.
 
-The Arabic story is live. It was written from scratch in Modern Standard Arabic and edited by a second reader. Its text and build script are in the private notes outside this repo (`arabic-source/`): change the text there and run `build.py`, not `story.ar.json` by hand. If the structure of `story.en.json` changes, build it again.
+The Arabic story is live, but the owner read it and says it sounds like English put into Arabic words. Another agent will rewrite it. Edit `story.ar.json` directly. Never rebuild it from older source files.
 
 1. **Hear how the owner's playthrough went** and fix what felt boring, obvious or unfair.
 2. **Ask the owner about three scenes** where the outcome may teach the wrong lesson. They are in the private notes outside this repo, which give away the story. Ask only after the owner has played.
