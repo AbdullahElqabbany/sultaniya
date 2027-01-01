@@ -89,6 +89,11 @@ button.go { background: var(--go); color: var(--ongo); text-align: center; font-
 .group > .small { margin-inline-start: 8px; }
 details { margin: 18px 15px 0; font-size: 15px; color: var(--soft); }
 summary { cursor: pointer; }
+.fold { margin: .6em 0; font: 400 15px/1.5 var(--ui); }
+.fold summary { color: var(--accent); padding: 7px 0; }
+.fold > p { font: 400 19px/1.5 var(--book); color: var(--ink); }
+.fold .said, .fold .rows strong { color: var(--ink); }
+.fold .said { margin-inline: 0; font: 400 19px/1.5 var(--book); }
 .how { margin: .9em -.5em .5em; padding: 12px 14px 4px; border-radius: 10px; background: var(--tint); color: inherit; font: 400 15px/1.5 var(--ui); }
 .how summary { font-weight: 500; margin-bottom: 8px; }
 .how li { margin-bottom: 6px; }
@@ -354,6 +359,7 @@ function show(parts, side, kind = "", focus) {
 }
 
 const goalsOf = chapter => story.chapters[chapter].goals.map(g => g.text);
+const fold = (title, ...kids) => el("details", { className: "fold" }, el("summary", {}, title), ...kids);
 const goalsNote = () => el("details", {}, el("summary", {}, T.yearGoals), list(goalsOf(st.chapter)));
 
 function draw(asked) {
@@ -387,7 +393,7 @@ function draw(asked) {
 
 const sceneText = node => [
   heading("h2", node.title), ...(node.text || []).map(para), ...st.extra.flatMap(i => node.extra[i].text.map(para)),
-  ...(node.kind === "recap" ? [] : changes(st.entered)),
+  ...changes(st.entered),
 ];
 
 function drawCard() {
@@ -434,12 +440,13 @@ function drawResult(node) {
 }
 
 function drawRecap(node) {
-  const rows = story.visible.map(v => {
+  const net = story.visible.map(v => [v, st.scores[v] - st.snap.scores[v]]).filter(c => c[1]);
+  const rows = net.map(([v]) => {
     const why = {};
     for (const [id, change] of st.log) for (const [k, n] of change) if (k === v) why[id] = (why[id] || 0) + n;
     const from = st.snap.scores[v], to = st.scores[v];
     const reasons = Object.entries(why).filter(r => r[1]).map(([id, n]) => el("span", {}, (id === st.id ? T.yearGoals : story.nodes[id].title) + " ", signed(n)));
-    return [el("strong", {}, label(v)), " ", el("bdi", {}, from === to ? T.noChange : t("fromTo", { from, to })),
+    return [el("strong", {}, label(v)), " ", el("bdi", {}, t("fromTo", { from, to })),
       el("p", { className: "small" }, ...reasons.flatMap((r, i) => i ? [" · ", r] : [r]))];
   });
   const goals = story.chapters[node.chapter].goals.map((g, i) => [el("strong", {}, T[st.goals[i] ? "met" : "missed"] + ". "), g.text]);
@@ -447,10 +454,15 @@ function drawRecap(node) {
     const said = v.say.find(s => passes(st, s.if));
     return said ? [quote(v.who, said.text)] : [];
   });
-  show([small(T.recap, "kind"), ...sceneText(node),
+  const happened = [...(node.text || []), ...st.extra.flatMap(i => node.extra[i].text)].map(para);
+  const shown = happened.length > 5 ? 4 : happened.length;
+  show([small(T.recap, "kind"), heading("h2", node.title), ...happened.slice(0, shown),
     el("h3", {}, T.yearGoals), list(goals, "rows"),
-    el("h3", {}, T.changes), list(rows, "rows"),
-    el("h3", {}, T.seen), ...views,
+    ...(net.length ? changes(net) : [small(T.noChange)]),
+    // The detail is there for anyone who wants it.
+    ...(shown < happened.length ? [fold(T.alsoHappened, ...happened.slice(shown))] : []),
+    ...(net.length ? [fold(T.changes, list(rows, "rows"))] : []),
+    ...(views.length ? [fold(T.seen, ...views)] : []),
   ], [onward(node.next)]);
 }
 

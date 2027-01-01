@@ -44,7 +44,7 @@ Five short chapters. Text is short, clear and never says the same thing twice. E
 5. **Result.** After a choice: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong".
 6. **Crisis.** Looks different from a normal scene.
 7. **History.** A slightly different look, with its `sources` as links.
-8. **Recap.** What came of the decisions, each score's change and the scenes that caused it, which goals were met, and how the city, the scholars and the caliph see you now.
+8. **Recap.** Kept short: what came of the decisions, which goals were met, and each score's total change. At most five paragraphs show. Folded parts hold the detail: the rest of what happened, the scenes behind each change, and how the city, the scholars and the caliph see you now.
 9. **Ending.** Win or lose, why, what kind of man you were, which ending it is and how many you haven't seen.
 
 The top row always shows the chapter number, a progress bar with one part per chapter, the visible scores, and the money and men left.
