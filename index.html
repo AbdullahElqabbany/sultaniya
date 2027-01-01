@@ -372,7 +372,6 @@ const sceneText = node => [
 function drawCard() {
   const first = st.chapter === +Object.keys(story.chapters)[0];
   show([
-    small(t("chapterOf", { n: st.chapter, total: Object.keys(story.chapters).length }), "kind"),
     heading("h2", story.chapters[st.chapter].name),
     ...(first ? [el("h3", {}, T.mainGoal), ...story.goal.map(para), para(t("howYouLose", { scores: story.visible.map(label).join(T.comma) }))] : []),
     el("h3", {}, T.yearGoals), list(goalsOf(st.chapter)),
