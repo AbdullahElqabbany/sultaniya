@@ -28,71 +28,71 @@ h1, h2, h3, p, ul { margin: 0; }
 h1, h2 { font: 400 1.6em/1.3 var(--book); margin-bottom: .5em; }
 h3 { font: 500 16px/1.4 var(--ui); color: var(--accent); margin: 1.5em 0 .4em; }
 :lang(ar) h1, :lang(ar) h2 { font-weight: 700; }
-h1:focus, h2:focus, .said:focus, .lead:focus { outline: none; }
+h1:focus, h2:focus, .said:focus { outline: none; }
 p { margin-bottom: .75em; overflow-wrap: break-word; }
 a { color: var(--accent); overflow-wrap: anywhere; }
 ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
 .small { font: 400 15px/1.5 var(--ui); color: var(--soft); margin-bottom: .4em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 
-#bar { position: sticky; top: 0; z-index: 1; background: var(--land); padding: 10px 0 8px; font-size: 13.5px; line-height: 1.3; }
-#top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-#top span, #lang { padding: 7px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--shade); white-space: nowrap; }
-#progress { flex: 1; display: flex; gap: 4px; }
-#progress i, #scores i { flex: 1; display: block; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
-#progress b, #scores b { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
-#scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; padding: 8px 14px 10px; border-radius: 14px; background: var(--paper); box-shadow: var(--shade); }
-#scores i { margin-top: 3px; }
+#bar { padding: 10px 0 4px; font-size: 13.5px; line-height: 1.3; }
+#top { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+#top button, #top span { width: auto; min-height: 0; margin: 0; padding: 7px 13px; border-radius: 18px; background: var(--paper); box-shadow: var(--shade); font: inherit; white-space: nowrap; }
+#top #lang { margin-inline-start: auto; }
+#scores { display: flex; gap: 10px; padding: 0 4px; }
+#scores div { flex: 1 1 0; min-width: 0; white-space: nowrap; }
+#scores i { display: block; height: 4px; margin-top: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#scores b { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 #scores .low { color: var(--low); font-weight: 600; }
 #scores .low b { background: var(--low); }
-@media (min-width: 560px) { #scores { grid-template-columns: repeat(6, 1fr); } }
-#scores:not(:has(:nth-child(5))) { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 560px) { #scores:not(:has(:nth-child(5))) { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 559px) { #top { flex-wrap: wrap; justify-content: space-between; gap: 8px; } #top span, #lang { padding-inline: 11px; } #progress { order: 1; flex-basis: 100%; } }
+@media (max-width: 480px) { #scores { gap: 6px; padding: 0 1px; font-size: 11.5px; letter-spacing: -.02em; } }
 /* The title screen shows only the language button. */
 #bar.plain #top > :not(#lang), #bar.plain #scores { display: none; }
 
-/* The frame of the page: a strong line outside and a fine one inside, as in print. */
-.page { margin: 7px; padding: 1.1em 1.1em .7em; border: 1px solid var(--frame); box-shadow: 0 0 0 4px var(--page), 0 0 0 7px var(--frame); background: var(--page); font: 400 21px/1.55 var(--book); }
-:lang(ar) .page { font-size: 22px; line-height: 1.8; }
-/* What your last choice led to, above the next scene. */
-.lead { margin: 12px 20px 28px; font: 400 20px/1.5 var(--book); }
-:lang(ar) .lead { font-size: 21px; line-height: 1.75; }
-.lead p:last-child { margin-bottom: 0; }
-/* A faint picture of the place, at the top of the page and behind everything on wide screens. */
-.art { height: 190px; margin: -1.1em -1.1em .7em; color: var(--frame); opacity: .5; }
-.art svg, #behind svg { display: block; width: 100%; height: 100%; }
-#behind { position: fixed; inset: auto 0 0; height: 60vh; z-index: -1; color: var(--frame); opacity: .2; --hole: var(--land); pointer-events: none; }
-@media (max-width: 899px) { .art { height: 110px; } }
-/* The water station: one light picture behind a short text, and one thing to do. */
-:root[data-story="station"] { --land: #faf5ea; --page: #faf5ea; --accent: #1c6270; --tint: #e0eeec; --frame: #5b9097; --go: #17464f; --hole: #faf5ea; }
-@media (prefers-color-scheme: dark) { :root[data-story="station"] { --land: #131a1d; --paper: #20292d; --page: #131a1d; --ink: #e9e4d6; --soft: #a9b5b3; --accent: #7fc4cd; --tint: #213539; --line: #37464a; --frame: #4d858c; --go: #7fc4cd; --hole: #131a1d; } }
-[data-story="station"] .page { margin: 0; padding: .4em 8px 0; border: 0; box-shadow: none; background: none; }
-[data-story="station"] .page.crisis { padding-inline-start: 14px; border-inline-start: 4px solid var(--low); }
-:lang(ar)[data-story="station"] .page { font-size: 21px; line-height: 1.65; }
-[data-story="station"] #behind { inset: 0; height: 100dvh; opacity: .3; }
-[data-story="station"] #behind::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, var(--land) 62%); }
-[data-story="station"] #behind svg { height: 62%; }
-[data-story="station"] #bar { background: none; position: static; }
-[data-story="station"] #progress, [data-story="station"] .pouring #purse { display: none; }
-[data-story="station"] #top { flex-wrap: nowrap; justify-content: space-between; margin-bottom: 10px; }
-[data-story="station"] #scores { grid-template-columns: repeat(3, 1fr); padding: 0 4px; background: none; box-shadow: none; }
-[data-story="station"] .lead { margin: 6px 8px 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-[data-story="station"] .group { margin: 16px 0 0; }
+/* One screen, one short text, one thing to do. Everything else opens in a window. */
+.page { padding: .2em 8px 0; font: 400 var(--read, 21px)/1.5 var(--book); }
+:lang(ar) .page, :lang(ar) #pop { line-height: 1.65; }
+.page p { margin-bottom: .6em; }
+[hidden] { display: none !important; }
+#behind { position: fixed; inset: 0; z-index: -1; color: var(--frame); --hole: var(--land); pointer-events: none; }
+#behind svg { display: block; width: 100%; height: 55%; opacity: .22; }
+#behind::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 20%, var(--land) 56%); }
+:root[data-story="station"] { --land: #faf5ea; --accent: #1c6270; --tint: #e0eeec; --frame: #5b9097; --go: #17464f; }
+:root[data-story="station"] #behind svg { opacity: .32; }
+@media (prefers-color-scheme: dark) { :root[data-story="station"] { --land: #131a1d; --paper: #20292d; --ink: #e9e4d6; --soft: #a9b5b3; --accent: #7fc4cd; --tint: #213539; --line: #37464a; --frame: #4d858c; --go: #7fc4cd; } }
+#pop { width: min(34rem, calc(100vw - 20px)); max-height: calc(100dvh - 20px); margin: auto; padding: 18px 18px 10px; border: 0; border-radius: 24px; overflow: auto; background: var(--land); color: var(--ink); box-shadow: 0 8px 40px #0005; font: 400 var(--read, 20px)/1.45 var(--book); }
+#pop::backdrop { background: #1a120a8c; }
+#pop h2 { font-size: 1.3em; margin-bottom: .4em; padding-inline-end: 44px; }
+#pop .group { margin: 14px 0 0; }
+#pop button { font: 400 17px/1.4 var(--ui); }
+#pop button.go { font-weight: 500; }
+#pop .shut { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; min-height: 44px; margin: 0; padding: 0; background: none; box-shadow: none; text-align: center; font-size: 22px; }
+.jobs { display: grid; gap: 8px; }
+.jobs button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; min-height: 46px; margin: 0; padding: 9px 16px; }
+.jobs button > .small { flex-basis: 100%; order: 1; }
+.jobs button > .price { flex: none; order: 0; margin: 0; }
+@media (min-width: 700px) { #pop.wide { width: min(50rem, calc(100vw - 40px)); } .jobs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699px) { .jobs button:not(.last) > .small:not(.price) { display: none; } }
+.pair { display: flex; gap: 10px; }
+.pair button { margin-bottom: 10px; text-align: center; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.more button { width: auto; min-height: 42px; margin: 0; padding: 8px 15px; font-size: 15px; }
+.pouring #purse { display: none; }
+@media (min-width: 900px) and (min-height: 760px) { main.scene { padding-top: 7vh; } main, .wrap { max-width: 42rem; } }
 .things, .pots { display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
 .things button, .pots button { flex: 1 1 0; max-width: 130px; min-width: 0; margin: 0; padding: 6px 2px; background: none; box-shadow: none; text-align: center; font-size: 15px; line-height: 1.25; }
 .things svg { display: block; width: 52px; height: 52px; margin: 0 auto 4px; }
 .things button.ask { box-shadow: none; }
 .pots svg { display: block; width: 100%; max-width: 76px; margin: 0 auto 6px; }
 .pots button:disabled { box-shadow: none; color: inherit; }
+@media (max-height: 640px) { .pots svg { max-width: 54px; } .store svg { width: 40px; } }
 .dots { display: flex; justify-content: center; gap: 5px; margin-top: 6px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .dots .on { background: var(--accent); }
 .store { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; font-weight: 500; }
 .store svg { width: 54px; }
 .store button { width: auto; min-height: 40px; margin: 0; padding: 7px 16px; font-size: 15px; }
-.page.crisis { --frame: var(--low); }
-.page.history { border-color: var(--line); box-shadow: none; }
+.page.crisis { padding-inline-start: 14px; border-inline-start: 4px solid var(--low); }
 .kind { color: var(--accent); font-weight: 500; }
 .crisis .kind { color: var(--low); }
 .verdict { font: 600 19px/1.4 var(--ui); color: var(--accent); margin-bottom: .3em; }
@@ -105,7 +105,7 @@ ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
 .rows { list-style: none; padding: 0; }
 .rows li { border-top: 1px solid var(--line); padding: .3em 0; }
 .rows .small { margin: 0; }
-.rows strong, .lead li strong, .page li strong { font: 500 16px/1.5 var(--ui); }
+.rows strong, .page li strong, #pop li strong { font: 500 16px/1.5 var(--ui); }
 
 button { display: block; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 12px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { button:hover:enabled { background: var(--tint); } button.go:hover { background: var(--go); } }
@@ -118,51 +118,25 @@ button .price { color: var(--accent); }
 button:disabled .price { color: inherit; }
 button.ask { background: none; box-shadow: inset 0 0 0 1px var(--frame); }
 button.go { background: var(--go); color: var(--ongo); text-align: center; font-weight: 500; }
-.group { margin: 22px 7px 0; }
+.group { margin: 14px 0 0; }
 .group > .small { margin-inline-start: 8px; }
-details { margin: 18px 15px 0; font-size: 15px; color: var(--soft); }
-summary { cursor: pointer; }
-.fold { margin: .6em 0; font: 400 15px/1.5 var(--ui); }
-.fold summary { color: var(--accent); padding: 7px 0; }
-.fold > p { font: 400 19px/1.5 var(--book); color: var(--ink); }
-.fold .said, .fold .rows strong { color: var(--ink); }
-.fold .said { margin-inline: 0; font: 400 19px/1.5 var(--book); }
-.how { margin: .9em -.5em .5em; padding: 12px 14px 4px; border-radius: 10px; background: var(--tint); color: inherit; font: 400 15px/1.5 var(--ui); }
-.how summary { font-weight: 500; margin-bottom: 8px; }
-.how li { margin-bottom: 6px; }
-.small.asking { margin-bottom: 0; color: var(--ink); font-weight: 500; }
-.small.left { color: var(--accent); font-weight: 500; }
-
-/* Wide screens: the page first, choices staying in view beside it. */
-@media (min-width: 900px) {
-  main.scene, #bar .wrap { max-width: 66rem; }
-  main.scene { display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 12fr); gap: 20px; align-items: start; }
-  .page { padding: 1.3em 1.6em .9em; }
-  .art { margin: -1.3em -1.6em .7em; }
-  .side { position: sticky; top: 104px; max-height: calc(100vh - 112px); overflow-y: auto; padding-bottom: 8px; }
-  main.scene .side .group:first-child { margin-top: 4px; }
-  [data-story="station"] main.scene, [data-story="station"] #bar .wrap { display: block; max-width: 37rem; }
-  [data-story="station"] .side { position: static; max-height: none; overflow: visible; }
-  [data-story="station"] main.scene .side .group:first-child { margin-top: 16px; }
-}
-
 .title { padding-top: 5vh; }
-.title .page { text-align: center; padding: 1.1em 1.1em .6em; }
-.title svg { width: 100%; height: 120px; color: var(--frame); }
+.title .page { text-align: center; }
+.title .page svg { width: 100%; height: 120px; color: var(--frame); }
 .title h1 { font-size: 3.1em; margin: .35em 0 .2em; }
 .title button { text-align: center; }
 #lang { position: relative; width: auto; min-height: 0; margin: 0; margin-inline-start: auto; border-radius: 18px; white-space: nowrap; }
 #lang::after { content: ""; position: absolute; inset: -7px -5px; } /* a bigger area to tap */
-#lang[hidden] { display: none; }
 </style>
 </head>
 <body>
 <header id="bar" class="plain"><div class="wrap">
-  <div id="top"><span id="chapter"></span><div id="progress" role="img"></div><span id="purse"></span><button id="lang" type="button" hidden></button></div>
+  <div id="top"><button id="chapter" type="button"></button><span id="purse"></span><button id="lang" type="button" hidden></button></div>
   <div id="scores"></div>
 </div></header>
 <div id="behind" aria-hidden="true"></div>
 <main id="page"><p>…</p></main>
+<dialog id="pop"></dialog>
 <script src="places.js"></script>
 <script src="analytics.js"></script>
 
@@ -212,7 +186,7 @@ const copyState = st => JSON.parse(JSON.stringify({ ...st, snap: null }));
 
 function newGame(story, level) {
   const st = {
-    level, id: null, chapter: 0, step: 0, progress: 0, card: false, after: null,
+    level, id: null, chapter: 0, card: false, after: null,
     scores: { ...story.levels[level].scores }, money: 0, men: 0,
     flags: { [level]: true }, used: {}, warned: {}, log: [], snap: null,
   };
@@ -223,7 +197,6 @@ function newGame(story, level) {
 function startChapter(story, st, chapter, id) {
   const { money, men } = story.season;
   st.chapter = chapter;
-  st.step = 0;
   st.log = [];
   st.card = true;
   if (money) st.money += money.base + Math.floor(st.scores[money.from] / 2) + story.levels[st.level].money;
@@ -235,14 +208,6 @@ function restartChapter(story, st) {
   const fresh = { ...copyState(st.snap), snap: st.snap };
   arrive(story, fresh, st.snap.id);
   return fresh;
-}
-
-// The most screens still to come in this chapter, for the progress bar.
-function screensLeft(story, id, chapter) {
-  const n = story.nodes[id];
-  if (!n || n.chapter !== chapter) return 0;
-  const to = [n.next, ...(n.choices || []).map(c => c.next), ...(n.route || []).map(r => r.to)];
-  return (n.route ? 0 : 1) + Math.max(...to.map(t => screensLeft(story, t, chapter)));
 }
 
 // Moves to a scene, applying its enter effects and following any routes.
@@ -262,8 +227,6 @@ function arrive(story, st, id) {
       }
     });
     if (node.route) { id = node.route.find(r => passes(st, r.if)).to; continue; }
-    if (node.chapter) st.progress = st.step / (st.step + screensLeft(story, id, node.chapter)), st.step++;
-    if (node.result === "win") st.progress = 1;
     // Fixed on arrival, so asking someone can't rewrite text already read.
     st.extra = (node.extra || []).flatMap((x, i) => passes(st, x.if) ? [i] : []);
     return;
@@ -332,7 +295,7 @@ const NAME = (new URLSearchParams(location.search).get("story") || "story").repl
 const SAVE = `tarsus-2-${NAME}-save`, SEEN = `tarsus-2-${NAME}-endings`, LANG = "tarsus-lang";
 const $ = id => document.getElementById(id);
 document.documentElement.dataset.story = NAME;
-const page = $("page");
+const page = $("page"), pop = $("pop");
 let scenes = {}, ui, T, lang, story, st, drawnAt = 0;
 
 const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* play on without saving */ } };
@@ -369,32 +332,56 @@ function step(act) {
   store(SAVE, st);
   draw();
 }
-const onward = next => group(button(T.continue, () => step(() => { st.last = null; go(story, st, next); }), "go"));
+const onward = next => group(button(T.continue, () => step(() => go(story, st, next)), "go"));
 
-// What a choice led to opens the next scene, so the story doesn't stop after every choice.
-// It keeps its own page before a history page, a recap, a new chapter or an ending.
-function decide(act) {
-  st.last = null;
-  act();
-  if (story.cover) return;  // One short thing per screen.
-  const last = { ...st.result, id: st.id }, ahead = { ...copyState(st), snap: st.snap };
-  go(story, ahead, last.next);
-  if (ahead.chapter !== st.chapter || ![undefined, "crisis", "plan"].includes(story.nodes[ahead.id].kind)) return;
-  st = ahead;
-  st.last = last;
+// One window over the page at a time. A locked one stays until the player taps a button in it.
+function popup(kids, { locked = false, wide = false } = {}) {
+  const shut = button("×", () => pop.close(), "shut");
+  shut.setAttribute("aria-label", T.close);
+  pop.replaceChildren(...(locked ? [] : [shut]), ...kids);
+  pop.className = wide ? "wide" : "";
+  pop.dataset.locked = locked ? "yes" : "";
+  if (!pop.open) pop.showModal();
+  fitPop();
+  drawnAt = performance.now();
+  pop.querySelector("h2")?.focus({ preventScroll: true });
 }
+pop.oncancel = e => { if (pop.dataset.locked) e.preventDefault(); };
+pop.onclose = () => { if (!pop.open && pop.dataset.locked && st?.result) draw(); };
+pop.onclick = e => { if (e.target === pop && !pop.dataset.locked) pop.close(); };
+
+// Long texts get a little smaller, down to 18px, so that a screen needs no scrolling.
+function fit(box, fits) {
+  for (const size of box === pop ? [20, 19, 18, 17] : [...(innerWidth > 899 ? [24, 23, 22] : []), 21, 20, 19, 18]) {
+    box.style.setProperty("--read", size + "px");
+    if (fits()) return;
+  }
+}
+// A text that is still too long turns like a book: the rest of it waits behind a Next button.
+function turn(box, body, actions, fits, from = 0) {
+  box.querySelector(".turn")?.remove();
+  const parts = body.flatMap(e => e.tagName === "UL" ? [...e.children] : [e]);
+  const see = end => { parts.forEach((p, i) => { p.hidden = i < from || i >= end; }); actions.forEach(a => { a.hidden = end < parts.length; }); };
+  see(parts.length);
+  fit(box, fits);
+  if (fits() || parts.length - from < 2) return;
+  let end = parts.length;
+  const next = group(button(T.next, () => { turn(box, body, actions, fits, end); drawnAt = performance.now(); box.querySelector("h1, h2")?.focus({ preventScroll: true }); }, "go"));
+  next.classList.add("turn");
+  box.append(next);
+  do see(--end); while (!fits() && end > from + 1);
+}
+const fitPage = () => turn(page, [...page.querySelectorAll(".page > :not(h1, h2, .kind)")], [...page.children].slice(1).filter(a => !a.classList.contains("turn")),
+  () => document.documentElement.scrollHeight <= innerHeight);
+const fitPop = () => turn(pop, [...pop.querySelectorAll(":scope > :not(h2, .shut, .group, .jobs)")], [...pop.querySelectorAll(":scope > .group:not(.turn)")],
+  () => pop.scrollHeight <= pop.clientHeight);
+addEventListener("resize", () => fitPage());
 
 function drawBar(money = st.money, men = st.men) {
   const total = Object.keys(story.chapters).length, low = story.levels[st.level].warnAt;
   $("bar").className = st.result || st.card || !story.nodes[st.id].pour ? "" : "pouring";
   $("chapter").textContent = t("chapterOf", { n: st.chapter, total });
   $("purse").textContent = supplies({ money, men });
-  $("progress").setAttribute("aria-label", t("progress", { n: Math.round((st.chapter - 1 + st.progress) / total * 100) }));
-  $("progress").replaceChildren(...Array.from({ length: total }, (_, i) => {
-    const fill = el("b");
-    fill.style.width = (i + 1 < st.chapter ? 1 : i + 1 > st.chapter ? 0 : st.progress) * 100 + "%";
-    return el("i", {}, fill);
-  }));
   $("scores").replaceChildren(...story.visible.map(v => {
     const fill = el("b");
     fill.style.width = st.scores[v] * 10 + "%";
@@ -405,30 +392,26 @@ function drawBar(money = st.money, men = st.men) {
   }));
 }
 
-function show(parts, side, kind = "", focus) {
+function show(parts, actions, kind = "") {
+  pop.dataset.locked = "";
+  if (pop.open) pop.close();
   page.className = "scene";
-  const article = el("article", { className: "page " + kind }, ...parts);
-  const lead = st?.last && !st.result && !st.card ? [el("div", { className: "lead", tabIndex: -1 }, ...resultParts(st.last))] : [];
-  page.replaceChildren(el("div", {}, ...lead, article), el("div", { className: "side" }, ...side));
-  const art = st ? place(scenes[st.id]) : "";
-  if (art) article.prepend(Object.assign(el("div", { className: "art" }), { innerHTML: art }));
+  page.replaceChildren(el("article", { className: "page " + kind }, ...parts), ...actions);
   const scene = st && story.nodes[st.id].place ? [story.nodes[st.id].place, story.nodes[st.id].sky] : story.cover;
-  $("behind").innerHTML = scene ? scenery(...scene) : art;
+  $("behind").innerHTML = scene ? scenery(...scene) : st ? place(scenes[st.id]) : "";
+  fitPage();
   drawnAt = performance.now();
-  if (focus) {
-    focus.focus({ preventScroll: true });
-    return focus.scrollIntoView({ block: "nearest" });
-  }
   scrollTo(0, 0);
-  (lead[0] || page.querySelector("h1, h2"))?.focus({ preventScroll: true });
+  page.querySelector("h1, h2")?.focus({ preventScroll: true });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) page.animate({ opacity: [0, 1] }, 220);
 }
 
 const goalsOf = chapter => story.chapters[chapter].goals.map(g => g.text);
-const fold = (title, ...kids) => el("details", { className: "fold" }, el("summary", {}, title), ...kids);
-const goalsNote = () => el("details", {}, el("summary", {}, T.yearGoals), list(goalsOf(st.chapter)));
+// Small buttons that open more in a window, for anyone who wants it.
+const more = items => el("div", { className: "more" }, ...items.map(([title, ...kids]) => button(title, () => popup([heading("h2", title), ...kids]))));
+$("chapter").onclick = () => popup([heading("h2", T.yearGoals), list(goalsOf(st.chapter))]);
 
-function draw(asked) {
+function draw() {
   drawBar();
   const node = story.nodes[st.id];
   if (st.card) return drawCard();
@@ -438,29 +421,26 @@ function draw(asked) {
   if (node.kind === "ending") return drawEnding(node);
 
   const body = [...(T[node.kind] ? [small(T[node.kind], "kind")] : []), ...sceneText(node)];
-  if (node.sources) {
-    body.push(small(T.sources), list(node.sources.map(s => el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)), "small"));
-  }
-  const open = openChoices(story, st).map(i => {
+  const sources = node.sources ? [more([[T.sources, list(node.sources.map(s => el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))]])] : [];
+  const open = openChoices(story, st), used = st.used[st.id];
+  if (!open.length) return show(body, [...sources, onward(node.next)], node.kind);
+
+  const choose = () => popup([heading("h2", T.choose), ...open.map(i => {
     const c = node.choices[i], price = priceOf(c.cost), ok = canAfford(st, c.cost);
-    const b = button(c.label, () => step(() => decide(() => pick(story, st, i))), "", "", ok ? price : `${price}. ${T.notEnough}`);
+    const b = button(c.label, () => step(() => pick(story, st, i)), "", "", ok ? price : `${price}. ${T.notEnough}`);
     b.disabled = !ok;
     return b;
-  });
-  const used = st.used[st.id], askable = used === undefined ? (node.ask || []).filter(q => passes(st, q.if)) : [];
-  const askButton = q => {
-    const b = button(q.who, () => { askPerson(story, st, node.ask.indexOf(q)); store(SAVE, st); draw(true); }, "ask");
+  })]);
+  const reply = q => popup([heading("h2", q.who), ...q.say.map(para), group(button(T.decide, choose, "go"))]);
+  const askable = used === undefined ? (node.ask || []).filter(q => passes(st, q.if)) : [];
+  const people = askable.map(q => {
+    const b = button(q.who, () => { askPerson(story, st, node.ask.indexOf(q)); store(SAVE, st); draw(); reply(q); }, "ask");
     if (things[q.thing]) b.insertAdjacentHTML("afterbegin", things[q.thing]);
     return b;
-  };
-  const reply = used === undefined ? [] : [quote(node.ask[used].who, node.ask[used].say)];
-  show([...body, ...reply], [
-    ...(askable.length ? [askable[0].thing
-      ? group(small(T.ask, "asking"), el("div", { className: "things" }, ...askable.map(askButton)))
-      : group(small(T.ask, "asking"), small(T.askHow), ...askable.map(askButton))] : []),
-    open.length ? group(...(story.cover ? [] : [small(T.choose)]), ...open) : onward(node.next),
-    ...(node.chapter && open.length && !story.cover ? [goalsNote()] : []),
-  ], node.kind, asked && reply[0]);
+  });
+  const advice = () => popup([heading("h2", T.ask), ...(st.chapter === 1 ? [small(T.askHow)] : []), el("div", { className: askable[0].thing ? "things" : "" }, ...people)]);
+  const before = used !== undefined ? [button(t("said", { who: node.ask[used].who }), () => reply(node.ask[used]))] : askable.length ? [button(T.advice, advice)] : [];
+  show(body, [el("div", { className: "group pair" }, ...before, button(T.decide, choose, "go"))], node.kind);
 }
 
 // Extra paragraphs marked "first" go before the text. They link the scene to what came before it.
@@ -474,7 +454,7 @@ function drawCard() {
   const first = st.chapter === +Object.keys(story.chapters)[0];
   show([
     heading("h2", story.chapters[st.chapter].name),
-    ...(first ? [el("h3", {}, T.mainGoal), ...story.goal.map(para), para(t("howYouLose", { scores: story.visible.map(label).join(T.comma) }))] : []),
+    ...(first ? [...story.goal.map(para), small(t("howYouLose", { scores: story.visible.map(label).join(T.comma) }))] : []),
     el("h3", {}, T.yearGoals), list(goalsOf(st.chapter)),
   ], [group(button(T.begin, () => step(() => { st.card = false; }), "go"))]);
 }
@@ -504,9 +484,10 @@ function drawPour(node) {
   }
   show(sceneText(node), [
     group(el("div", { className: "store" }, big, left, undo), el("div", { className: "pots" }, ...pots)),
-    group(button(T.pourDone, () => step(() => decide(() => spend(story, st, picks))), "go")),
+    group(button(T.pourDone, () => step(() => spend(story, st, picks)), "go")),
   ]);
   refresh();
+  fitPage();
 }
 
 function drawPlan(node) {
@@ -515,38 +496,36 @@ function drawPlan(node) {
   const left = k => st[k] - [...picks].reduce((sum, i) => sum + (node.projects[i].cost?.[k] || 0), 0);
   const rest = small("", "left");
   rest.setAttribute("role", "status");
-  const how = el("details", { className: "how", open: node.chapter === +Object.keys(story.chapters)[0] }, el("summary", {}, T.budgetTitle), list(T.budgetHow));
-  const buttons = node.projects.map((p, i) =>
-    button(p.label, () => { picks.delete(i) || picks.add(i); refresh(); }, "", p.about, priceOf(p.cost)));
+  const jobs = node.projects.map((p, i) =>
+    button(p.label, () => { picks.delete(i) || picks.add(i); jobs.forEach((b, k) => b.classList.toggle("last", k === i)); refresh(); }, "", p.about, supplies(p.cost)));
   function refresh() {
-    buttons.forEach((b, i) => {
+    jobs.forEach((b, i) => {
       b.setAttribute("aria-pressed", picks.has(i));
       b.disabled = !picks.has(i) && !canAfford({ money: left("money"), men: left("men") }, node.projects[i].cost);
     });
     drawBar(left("money"), left("men"));
     rest.textContent = t("budgetLeft", { what: supplies({ money: left("money"), men: left("men") }) });
   }
-  show([...sceneText(node), how], [
-    group(...buttons),
-    group(rest, button(T.budgetDone, () => step(() => decide(() => spend(story, st, [...picks].sort((a, b) => a - b)))), "go")),
-    goalsNote(),
-  ]);
-  refresh();
+  const chest = () => {
+    popup([heading("h2", node.title), rest, el("div", { className: "jobs" }, ...jobs),
+      group(button(T.budgetDone, () => step(() => spend(story, st, [...picks].sort((a, b) => a - b))), "go"))], { wide: true });
+    refresh();
+  };
+  // People who don't play games get a short explanation the first time.
+  const how = () => popup([heading("h2", T.budgetTitle), list(T.budgetHow), group(button(T.gotIt, chest, "go"))]);
+  const first = node.chapter === +Object.keys(story.chapters)[0];
+  show(sceneText(node), [group(button(T.openBudget, first ? how : chest, "go"))]);
 }
 
-function resultParts({ id, choice, more, picks, react, change }) {
-  const node = story.nodes[id], c = picks ? null : node.choices[choice];
-  const said = picks ? node.react?.[react] : c.react;
-  const text = node.pour
-    ? node.projects.flatMap((p, i) => poured(p, jugsIn(picks, i)).out.map(para))
-    : picks ? picks.length ? [list(picks.map(i => [el("strong", {}, node.projects[i].label), ...node.projects[i].out.map(para)]))] : [para(T.budgetNone)]
-    : [...(story.cover ? [] : [small(c.label)]), ...c.out.map(para), ...more.flatMap(k => (c.outIf[k].text || []).map(para))];
-  return [...text, ...(said ? [quote(said.who, said.say)] : []), ...changes(change)];
-}
-
+// What a choice led to opens over the scene it came from.
 function drawResult(node) {
-  const title = story.cover && !st.result.picks ? node.choices[st.result.choice].label : node.title;
-  show([heading("h2", title), ...resultParts({ ...st.result, id: st.id })], [onward(st.result.next)]);
+  const { choice, more: extra, picks, react, change, next } = st.result;
+  const c = picks ? null : node.choices[choice], said = picks ? node.react?.[react] : c.react;
+  const text = node.pour ? node.projects.flatMap((p, i) => poured(p, jugsIn(picks, i)).out.map(para))
+    : picks ? picks.length ? [list(picks.map(i => [el("strong", {}, node.projects[i].label), ...node.projects[i].out.map(para)]))] : [para(T.budgetNone)]
+    : [...c.out.map(para), ...extra.flatMap(k => (c.outIf[k].text || []).map(para))];
+  show(sceneText(node), [], node.kind);
+  popup([heading("h2", c ? c.label : node.title), ...text, ...(said ? [quote(said.who, said.say)] : []), ...changes(change), onward(next)], { locked: true, wide: !!picks && !node.pour });
 }
 
 function drawRecap(node) {
@@ -565,15 +544,15 @@ function drawRecap(node) {
     return said ? [quote(v.who, said.text)] : [];
   });
   const happened = [...extras(node, true), ...(node.text || []).map(para), ...extras(node, false)];
-  const shown = happened.length > 5 ? 4 : happened.length;
+  const shown = Math.min(happened.length, 2);
   show([small(T.recap, "kind"), heading("h2", node.title), ...happened.slice(0, shown),
-    el("h3", {}, T.yearGoals), list(goals, "rows"),
+    list(goals, "rows"),
     ...(net.length ? changes(net) : [small(T.noChange)]),
-    // The detail is there for anyone who wants it.
-    ...(shown < happened.length ? [fold(T.alsoHappened, ...happened.slice(shown))] : []),
-    ...(net.length ? [fold(T.changes, list(rows, "rows"))] : []),
-    ...(views.length ? [fold(T.seen, ...views)] : []),
-  ], [onward(node.next)]);
+  ], [more([
+    ...(shown < happened.length ? [[T.alsoHappened, ...happened.slice(shown)]] : []),
+    ...(net.length ? [[T.changes, list(rows, "rows")]] : []),
+    ...(views.length ? [[T.seen, ...views]] : []),
+  ]), onward(node.next)]);
 }
 
 function drawEnding(node) {
@@ -585,9 +564,8 @@ function drawEnding(node) {
   const again = button(T.again, drawTitle);
   show([el("p", { className: "verdict" }, won ? T.win : node.honour ? T.loseHonour : T.lose), ...sceneText(node),
     ...(won ? [] : [para(t("lasted", { n: st.chapter, total }))]),
-    el("h3", {}, T.man), ...story.portraits.find(p => passes(st, p.if)).text.map(para),
     small(t(left ? "endings" : "allEndings", { n: all.indexOf(st.id) + 1, total: all.length, left })),
-  ], [group(...(!won && st.level === "easy" ? [button(T.restartChapter, () => step(() => { st = restartChapter(story, st); }), "go")] : []), again)], won || node.honour ? "" : "crisis");
+  ], [more([[T.man, ...story.portraits.find(p => passes(st, p.if)).text.map(para)]]), group(...(!won && st.level === "easy" ? [button(T.restartChapter, () => step(() => { st = restartChapter(story, st); }), "go")] : []), again)], won || node.honour ? "" : "crisis");
 }
 
 const PATTERN = `<svg aria-hidden="true"><defs><pattern id="stars" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -636,6 +614,7 @@ async function useLanguage(code) {
   document.documentElement.dir = T.dir;
   document.title = story.title;
   st ? draw() : drawTitle();
+  document.fonts?.ready.then(() => fitPage());
 }
 
 async function start() {

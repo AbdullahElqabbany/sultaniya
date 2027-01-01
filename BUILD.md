@@ -38,29 +38,29 @@ Five short chapters. Text is short, clear and never says the same thing twice. E
 
 ## Screens
 
-1. **Title.** The name, New game on easy or hard, and Continue if there's a save.
-2. **Goals card.** At the start of each chapter: its number and name, and the goals for that year. The first one also gives the goal of the whole game.
-3. **Budget.** Limited money and men for the season. The player picks which projects get them before trouble comes. A short explanation for people who don't play games is open in the first chapter and folded after that.
-4. **Scene.** Title, text, then the people you can ask, then the choices. There is time to ask one person per scene.
-5. **Result.** After a choice: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong". It leads straight into the next scene, above it on the same screen. Before a history page, a recap, a new chapter or an ending it has its own page.
-6. **Crisis.** Looks different from a normal scene.
-7. **History.** A slightly different look, with its `sources` as links.
-8. **Recap.** Kept short: what came of the decisions, which goals were met, and each score's total change. At most five paragraphs show. Folded parts hold the detail: the rest of what happened, the scenes behind each change, and how the city, the scholars and the caliph see you now.
-9. **Ending.** Win or lose, why, what kind of man you were, which ending it is and how many you haven't seen.
+The owner's rule: simplicity. One short text and one thing to do per screen, and **no scrolling**, on a phone or a monitor. The page holds only the story. Everything else opens in a window over it, one at a time.
 
-The top row always shows the chapter number, a progress bar with one part per chapter, the visible scores, and the money and men left.
+1. **Title.** The name, New game on easy or hard, and Continue if there's a save.
+2. **Goals.** At the start of each chapter: its name and the goals for that year. The first one also gives the goal of the whole game. Later, tapping the chapter in the top row shows the goals again.
+3. **Scene.** Title, text, and two buttons: Ask for advice, and Decide. Advice opens the people you can ask, one per scene. Decide opens the choices.
+4. **What happened.** After a choice, in a window over the same scene: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong".
+5. **Budget.** The chest opens in a window: each job with its price. The first time, a short explanation comes before it.
+6. **Crisis.** Like a scene, with a red line beside it.
+7. **History.** Its sources open in a window.
+8. **Recap.** Two short paragraphs, the goals, and the change in each score. The rest opens in windows.
+9. **Ending.** Win or lose, why, which ending it is and how many you haven't seen. What kind of person you were opens in a window.
+
+The top row shows the chapter, the money and men left, the language, and one thin line of visible scores.
+
+A text that is too long for the screen first gets smaller, down to 18px, and then turns like a book with a Next button. Write short enough that this is rare.
 
 ## Look
 
-The shapes follow ayatulquran.com, with this game's own warm colors.
-
-- The story sits on a page with a printed frame: a strong line outside and a fine one inside. A crisis has a red frame. A history page has one light line.
-- Buttons are floating white pills with a soft shadow and no border. The main button, such as Continue, is a dark filled pill.
-- What people say sits in a tinted passage with round corners.
-- Amiri for the story at 21px, Readex for everything else. Lines are about 65 characters wide.
-- On wide screens (900px and up) the questions and choices sit in a second column and stay in view. On phones they go under the page.
+- A light picture of the place behind the top of the page. No frames or boxes around the story.
+- Buttons are floating pills with a soft shadow and no border. The main button is a dark filled pill.
+- Amiri for the story, Readex for everything else. One column, about 65 characters wide.
 - Warm paper background with dark ink, and a dark mode that follows the system setting.
-- Full width buttons, easy to tap. They work with the keyboard, and text meets normal contrast rules.
+- Buttons work with the keyboard and are easy to tap, and text meets normal contrast rules.
 - No pictures of people.
 - The layout works left to right and right to left. Use logical CSS (`margin-inline-start`, `text-align: start`), never `left` or `right`. Arabic uses Arabic numerals (١٢٣), set by `numbers` in `ui.json`.
 
@@ -144,13 +144,13 @@ The language button is at the top of every screen. It shows once a story has two
 
 Make a new file such as `girls.en.json` in the same format, and add `"girls": ["en"]` to `stories` in `ui.json`. It opens at `?story=girls`, with its own save and its own endings.
 
-### The simple look, for the water station
+### Extra fields for the water station
 
-The owner wants this one simple above all: one short text and one thing to do per screen, and no scrolling on a phone. `station.js` draws its pictures. These fields are only for this look:
+`station.js` draws its pictures. These fields are only used by that story:
 
 | Field | Meaning |
 | --- | --- |
-| `cover` | On the story: the title's picture, such as `["court", "dusk"]`. It also turns the simple look on |
+| `cover` | On the story: the title's picture, such as `["court", "dusk"]` |
 | `words` | On the story: menu lines that replace the ones in `ui.json` |
 | `place`, `sky` | On a scene: the light picture behind it. A picture must not give away what happens |
 | `thing` | On an `ask` entry: the belonging the player taps to ask that person |

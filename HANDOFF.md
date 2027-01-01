@@ -25,7 +25,7 @@ The Arabic story was written again from scratch, from notes on what happens, aft
 
 A tester who played in English said the game is fine, so change the English only for real mistakes.
 
-The result of a choice now leads into the next scene on the same screen, and short link lines join the scenes. After one crisis, a normal scene or a budget comes before the next. In simulated games this moved the win rates by about a point on easy and up to three on hard.
+The result of a choice opens in a window over the scene, and short link lines join the scenes. After one crisis, a normal scene or a budget comes before the next. In simulated games this moved the win rates by about a point on easy and up to three on hard.
 
 1. **Hear what a native reader says about the new Arabic**, and fix those lines first.
 2. **Ask the owner about three scenes** where the outcome may teach the wrong lesson. They are in the private notes outside this repo, which give away the story. Ask only after the owner has played.
@@ -43,12 +43,12 @@ After each step, run `node test.js`, look at the page, push to main, and send th
 - Family is a visible score like the others, in the spirit of Yes, Your Grace. At zero it loses the game.
 - After a loss, easy can restart the chapter. Hard starts from the beginning.
 - People can be hurt, jailed or killed, but never in graphic detail.
-- The look and feel follow ayatulquran.com and the scholars map (asaneed.net/map): the shapes, the frames and the quick response, with the game's own colors.
-- On wide screens the story is on the left and the decisions are on the right. Arabic is the other way round.
+- The look started from ayatulquran.com and was then made much simpler. See "Screens" in `BUILD.md`.
 - The Arabic page must be fully in Arabic, short and direct, the way a native speaker would say it.
 - Every named person is introduced the first time the player meets them, and has a title or relation at the first mention on each screen. A title never gives something away early.
 - Sharing out money and men, and asking for advice, are explained for people who do not play games.
-- These are video games, so they don't need a scholar's check, and nothing in them should say so.
+- The owner checks every changed religious line personally, so send the scene ids. Nothing in the games may say that they are early versions or need a check.
+- No scrolling, and no text all around: the page holds the story, and decisions, advice, the chest and results open in windows.
 
 One thing was never cleared up: the owner mentioned "a vision board" and "New Year's goals". The game now shows "Goals for this year" at the start of each chapter, which may be what they meant.
 
