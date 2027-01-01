@@ -24,7 +24,7 @@ function conditions(x) {
   if (!x || typeof x !== "object") return [];
   return [...(typeof x.if === "string" ? [x.if] : []), ...Object.values(x).flatMap(conditions)];
 }
-const effects = n => [...(n.enter || []), ...(n.ask || []), ...(n.choices || []), ...(n.choices || []).flatMap(c => c.outIf || []), ...(n.projects || [])];
+const effects = n => [...(n.enter || []), ...(n.ask || []), ...(n.choices || []), ...(n.choices || []).flatMap(c => c.outIf || []), ...(n.projects || []).flatMap(p => [p, p.some, p.none]).filter(Boolean)];
 
 function checkStory(s) {
   const ids = Object.keys(s.nodes), N = s.nodes, chapters = Object.keys(s.chapters);
@@ -46,6 +46,7 @@ function checkStory(s) {
   const isText = x => typeof x === "string" && x.trim() !== "", isParas = x => Array.isArray(x) && x.length > 0 && x.every(isText);
   check("every text is a list of paragraphs, every name is plain text", each(n => [
     ...(n.route ? [] : [isText(n.title)]), !!n.route || isParas(n.text) || (!n.text?.length && n.extra?.length > 0) || n.kind === "recap",
+    ...(n.pour ? n.projects.flatMap(p => [p.want > 0, isParas(p.some?.out), isParas(p.none?.out), !p.cost]) : []),
     ...(n.extra || []).map(x => isParas(x.text)),
     ...(n.ask || []).map(a => isText(a.who) && isParas(a.say)),
     ...(n.choices || []).flatMap(c => [isText(c.label), isParas(c.out), isText(c.react?.who), isParas(c.react?.say), ...(c.outIf || []).filter(o => o.text).map(o => isParas(o.text))]),
@@ -60,7 +61,7 @@ function checkStory(s) {
   check("every choice changes something", each(n => (n.choices || []).some(c => !Object.values(c.fx || {}).some(Boolean))));
   const gain = e => s.visible.some(v => e.fx?.[v] > 0), loss = e => s.visible.some(v => e.fx?.[v] < 0) || e.fx?.money < 0 || e.fx?.men < 0;
   check("every gain costs something", each(n => (n.choices || []).some(c => gain(c) && !loss(c) && !c.cost)));
-  check("every project has a price and a result", each(n => (n.projects || []).some(p => !p.cost || !p.out?.length || !p.about)));
+  check("every project has a price and a result", each(n => (n.projects || []).some(p => !(n.pour ? p.want : p.cost) || !p.out?.length || !p.about)));
   check("asking never changes a visible score", each(n => (n.ask || []).some(a => s.visible.some(v => a.fx?.[v]))));
   check("lists end with one that always passes", each(n => (n.route && !hasFallback(n.route)) || (n.kind === "plan" && !hasFallback(n.react || []))
     || (n.kind === "recap" && (!n.views?.length || n.views.some(v => !hasFallback(v.say))))).concat(hasFallback(s.portraits) ? [] : ["portraits"]));
@@ -114,6 +115,13 @@ function makePlayers(s) {
   const choose = value => st => best(afford(st), i => value(after(st, c => R.pick(s, c, i)), st, s.nodes[st.id].choices[i]));
   const spendBy = value => st => {
     const P = s.nodes[st.id].projects, picks = [], left = { money: st.money, men: st.men };
+    // Pouring: fill the best pots first, and sometimes stop early, so every result comes up.
+    if (s.nodes[st.id].pour) {
+      const order = P.map((p, i) => [value(p), i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+      let water = Math.floor(st.men * (Math.random() < .5 ? 1 : Math.random()));
+      for (const [, i] of order) for (let n = Math.random() < .25 ? 1 + Math.floor(Math.random() * P[i].want) : P[i].want; n > 0 && water > 0; n--, water--) picks.push(i);
+      return picks;
+    }
     for (;;) {
       const can = P.map((_, i) => i).filter(i => !picks.includes(i) && R.canAfford(left, P[i].cost) && value(P[i]) > 0);
       if (!can.length) return picks;
@@ -163,7 +171,7 @@ function play(s, level, name, player) {
       // Every step goes through a save and back, the way the page does it.
       st = JSON.parse(JSON.stringify(st));
       let next = n.next;
-      if (n.kind === "plan") { R.spend(s, st, player.spend(st)); next = st.result.next; read += sum(st.result.picks.map(k => words(n.projects[k].out))); }
+      if (n.kind === "plan") { R.spend(s, st, player.spend(st)); next = st.result.next; read += sum(n.pour ? n.projects.map(p => words(p.out)) : st.result.picks.map(k => words(n.projects[k].out))); }
       else if (n.choices) {
         const ask = (n.ask || []).map((a, k) => k).filter(k => R.passes(st, n.ask[k].if));
         if (ask.length) { const k = any(ask); R.askPerson(s, st, k); read += words(n.ask[k].say); }

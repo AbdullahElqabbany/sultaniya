@@ -46,6 +46,8 @@ ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
 #scores .low { color: var(--low); font-weight: 600; }
 #scores .low b { background: var(--low); }
 @media (min-width: 560px) { #scores { grid-template-columns: repeat(6, 1fr); } }
+#scores:not(:has(:nth-child(5))) { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { #scores:not(:has(:nth-child(5))) { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 559px) { #top { flex-wrap: wrap; justify-content: space-between; gap: 8px; } #top span, #lang { padding-inline: 11px; } #progress { order: 1; flex-basis: 100%; } }
 /* The title screen shows only the language button. */
 #bar.plain #top > :not(#lang), #bar.plain #scores { display: none; }
@@ -62,6 +64,33 @@ ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
 .art svg, #behind svg { display: block; width: 100%; height: 100%; }
 #behind { position: fixed; inset: auto 0 0; height: 60vh; z-index: -1; color: var(--frame); opacity: .2; --hole: var(--land); pointer-events: none; }
 @media (max-width: 899px) { .art { height: 110px; } }
+/* The water station: one light picture behind a short text, and one thing to do. */
+:root[data-story="station"] { --land: #faf5ea; --page: #faf5ea; --accent: #1c6270; --tint: #e0eeec; --frame: #5b9097; --go: #17464f; --hole: #faf5ea; }
+@media (prefers-color-scheme: dark) { :root[data-story="station"] { --land: #131a1d; --paper: #20292d; --page: #131a1d; --ink: #e9e4d6; --soft: #a9b5b3; --accent: #7fc4cd; --tint: #213539; --line: #37464a; --frame: #4d858c; --go: #7fc4cd; --hole: #131a1d; } }
+[data-story="station"] .page { margin: 0; padding: .4em 8px 0; border: 0; box-shadow: none; background: none; }
+[data-story="station"] .page.crisis { padding-inline-start: 14px; border-inline-start: 4px solid var(--low); }
+:lang(ar)[data-story="station"] .page { font-size: 21px; line-height: 1.65; }
+[data-story="station"] #behind { inset: 0; height: 100dvh; opacity: .3; }
+[data-story="station"] #behind::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, var(--land) 62%); }
+[data-story="station"] #behind svg { height: 62%; }
+[data-story="station"] #bar { background: none; position: static; }
+[data-story="station"] #progress, [data-story="station"] .pouring #purse { display: none; }
+[data-story="station"] #top { flex-wrap: nowrap; justify-content: space-between; margin-bottom: 10px; }
+[data-story="station"] #scores { grid-template-columns: repeat(3, 1fr); padding: 0 4px; background: none; box-shadow: none; }
+[data-story="station"] .lead { margin: 6px 8px 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+[data-story="station"] .group { margin: 16px 0 0; }
+.things, .pots { display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
+.things button, .pots button { flex: 1 1 0; max-width: 130px; min-width: 0; margin: 0; padding: 6px 2px; background: none; box-shadow: none; text-align: center; font-size: 15px; line-height: 1.25; }
+.things svg { display: block; width: 52px; height: 52px; margin: 0 auto 4px; }
+.things button.ask { box-shadow: none; }
+.pots svg { display: block; width: 100%; max-width: 76px; margin: 0 auto 6px; }
+.pots button:disabled { box-shadow: none; color: inherit; }
+.dots { display: flex; justify-content: center; gap: 5px; margin-top: 6px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dots .on { background: var(--accent); }
+.store { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; font-weight: 500; }
+.store svg { width: 54px; }
+.store button { width: auto; min-height: 40px; margin: 0; padding: 7px 16px; font-size: 15px; }
 .page.crisis { --frame: var(--low); }
 .page.history { border-color: var(--line); box-shadow: none; }
 .kind { color: var(--accent); font-weight: 500; }
@@ -76,7 +105,7 @@ ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
 .rows { list-style: none; padding: 0; }
 .rows li { border-top: 1px solid var(--line); padding: .3em 0; }
 .rows .small { margin: 0; }
-.rows strong { font: 500 16px/1.5 var(--ui); }
+.rows strong, .lead li strong, .page li strong { font: 500 16px/1.5 var(--ui); }
 
 button { display: block; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 12px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { button:hover:enabled { background: var(--tint); } button.go:hover { background: var(--go); } }
@@ -112,6 +141,9 @@ summary { cursor: pointer; }
   .art { margin: -1.3em -1.6em .7em; }
   .side { position: sticky; top: 104px; max-height: calc(100vh - 112px); overflow-y: auto; padding-bottom: 8px; }
   main.scene .side .group:first-child { margin-top: 4px; }
+  [data-story="station"] main.scene, [data-story="station"] #bar .wrap { display: block; max-width: 37rem; }
+  [data-story="station"] .side { position: static; max-height: none; overflow: visible; }
+  [data-story="station"] main.scene .side .group:first-child { margin-top: 16px; }
 }
 
 .title { padding-top: 5vh; }
@@ -194,7 +226,7 @@ function startChapter(story, st, chapter, id) {
   st.step = 0;
   st.log = [];
   st.card = true;
-  st.money += money.base + Math.floor(st.scores[money.from] / 2) + story.levels[st.level].money;
+  if (money) st.money += money.base + Math.floor(st.scores[money.from] / 2) + story.levels[st.level].money;
   st.men = men.base + Math.floor(st.scores[men.from] / 2);
   st.snap = { ...copyState(st), id };
 }
@@ -275,20 +307,31 @@ function pick(story, st, i) {
   st.result = { choice: i, more, change, next: choice.next || node.next };
 }
 
+// On a "pour" scene each pick is one jug of water, so a pot can come up several times.
+const poured = (pot, jugs) => jugs >= pot.want ? pot : jugs ? pot.some : pot.none;
+const jugsIn = (picks, i) => picks.filter(k => k === i).length;
 function spend(story, st, picks) {
   const node = story.nodes[st.id];
-  const change = track(story, st, () => picks.forEach(i => {
-    pay(st, node.projects[i].cost);
-    apply(story, st, node.projects[i]);
-  }));
+  const change = track(story, st, () => {
+    if (node.pour) {
+      pay(st, { men: picks.length });
+      return node.projects.forEach((p, i) => apply(story, st, poured(p, jugsIn(picks, i))));
+    }
+    picks.forEach(i => {
+      pay(st, node.projects[i].cost);
+      apply(story, st, node.projects[i]);
+    });
+  });
   st.result = { picks, react: (node.react || []).findIndex(r => passes(st, r.if)), change, next: node.next };
 }
 </script>
 
+<script src="station.js"></script>
 <script>
 const NAME = (new URLSearchParams(location.search).get("story") || "story").replace(/[^\w-]/g, "");
 const SAVE = `tarsus-2-${NAME}-save`, SEEN = `tarsus-2-${NAME}-endings`, LANG = "tarsus-lang";
 const $ = id => document.getElementById(id);
+document.documentElement.dataset.story = NAME;
 const page = $("page");
 let scenes = {}, ui, T, lang, story, st, drawnAt = 0;
 
@@ -310,7 +353,7 @@ const heading = (tag, text) => el(tag, { tabIndex: -1 }, text);
 // Keeps the sign in front of the number in both directions.
 const signed = n => el("bdi", { dir: "ltr" }, (n > 0 ? "+" : "−") + figure(Math.abs(n)));
 const label = key => story.labels[key] || T[key];
-const supplies = s => ["money", "men"].filter(k => k in s).map(k => `${T[k]} ${figure(s[k])}`).join(" · ");
+const supplies = s => ["money", "men"].filter(k => k in s && story.season[k]).map(k => `${label(k)} ${figure(s[k])}`).join(" · ");
 const priceOf = cost => cost?.money || cost?.men ? t("needs", { what: supplies(cost) }) : "";
 const changes = change => change.length ? [el("div", { className: "change" }, ...change.map(([k, n]) => el("span", { className: n < 0 ? "down" : "" }, label(k) + " ", signed(n))))] : [];
 const quote = (who, say) => el("div", { className: "said", tabIndex: -1 }, small(who), ...say.map(para));
@@ -333,6 +376,7 @@ const onward = next => group(button(T.continue, () => step(() => { st.last = nul
 function decide(act) {
   st.last = null;
   act();
+  if (story.cover) return;  // One short thing per screen.
   const last = { ...st.result, id: st.id }, ahead = { ...copyState(st), snap: st.snap };
   go(story, ahead, last.next);
   if (ahead.chapter !== st.chapter || ![undefined, "crisis", "plan"].includes(story.nodes[ahead.id].kind)) return;
@@ -342,7 +386,7 @@ function decide(act) {
 
 function drawBar(money = st.money, men = st.men) {
   const total = Object.keys(story.chapters).length, low = story.levels[st.level].warnAt;
-  $("bar").className = "";
+  $("bar").className = st.result || st.card || !story.nodes[st.id].pour ? "" : "pouring";
   $("chapter").textContent = t("chapterOf", { n: st.chapter, total });
   $("purse").textContent = supplies({ money, men });
   $("progress").setAttribute("aria-label", t("progress", { n: Math.round((st.chapter - 1 + st.progress) / total * 100) }));
@@ -368,7 +412,8 @@ function show(parts, side, kind = "", focus) {
   page.replaceChildren(el("div", {}, ...lead, article), el("div", { className: "side" }, ...side));
   const art = st ? place(scenes[st.id]) : "";
   if (art) article.prepend(Object.assign(el("div", { className: "art" }), { innerHTML: art }));
-  $("behind").innerHTML = art;
+  const scene = st && story.nodes[st.id].place ? [story.nodes[st.id].place, story.nodes[st.id].sky] : story.cover;
+  $("behind").innerHTML = scene ? scenery(...scene) : art;
   drawnAt = performance.now();
   if (focus) {
     focus.focus({ preventScroll: true });
@@ -403,12 +448,18 @@ function draw(asked) {
     return b;
   });
   const used = st.used[st.id], askable = used === undefined ? (node.ask || []).filter(q => passes(st, q.if)) : [];
+  const askButton = q => {
+    const b = button(q.who, () => { askPerson(story, st, node.ask.indexOf(q)); store(SAVE, st); draw(true); }, "ask");
+    if (things[q.thing]) b.insertAdjacentHTML("afterbegin", things[q.thing]);
+    return b;
+  };
   const reply = used === undefined ? [] : [quote(node.ask[used].who, node.ask[used].say)];
   show([...body, ...reply], [
-    ...(askable.length ? [group(small(T.ask, "asking"), small(T.askHow), ...askable.map(q =>
-      button(q.who, () => { askPerson(story, st, node.ask.indexOf(q)); store(SAVE, st); draw(true); }, "ask")))] : []),
-    open.length ? group(small(T.choose), ...open) : onward(node.next),
-    ...(node.chapter && open.length ? [goalsNote()] : []),
+    ...(askable.length ? [askable[0].thing
+      ? group(small(T.ask, "asking"), el("div", { className: "things" }, ...askable.map(askButton)))
+      : group(small(T.ask, "asking"), small(T.askHow), ...askable.map(askButton))] : []),
+    open.length ? group(...(story.cover ? [] : [small(T.choose)]), ...open) : onward(node.next),
+    ...(node.chapter && open.length && !story.cover ? [goalsNote()] : []),
   ], node.kind, asked && reply[0]);
 }
 
@@ -428,7 +479,38 @@ function drawCard() {
   ], [group(button(T.begin, () => step(() => { st.card = false; }), "go"))]);
 }
 
+// The player taps people's pots to pour, one jug at a time. Nothing is final until they say so.
+function drawPour(node) {
+  const picks = [], full = st.men, left = el("span", { role: "status" }), big = el("span");
+  const undo = button(T.undo, () => { picks.pop(); refresh(); });
+  const pots = node.projects.map((p, i) => button("", () => {
+    picks.push(i);
+    refresh();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) pots[i].querySelector("svg").animate([{ transform: "none" }, { transform: "scale(1.09)" }, { transform: "none" }], 220);
+  }));
+  function refresh() {
+    const rest = full - picks.length;
+    drawBar(st.money, rest);
+    big.innerHTML = jar("#8d6a4c", rest / Math.max(full, 1));
+    left.textContent = t("jugsLeft", { n: rest });
+    undo.style.visibility = picks.length ? "" : "hidden";
+    pots.forEach((b, i) => {
+      const { label, want, pot } = node.projects[i], n = jugsIn(picks, i);
+      b.disabled = n >= want || !rest;
+      b.setAttribute("aria-label", `${label}. ${t("pourCount", { n, want })}`);
+      b.innerHTML = jar(pot, n / want);
+      b.append(label, el("span", { className: "dots" }, ...Array.from({ length: want }, (_, k) => el("i", { className: k < n ? "on" : "" }))));
+    });
+  }
+  show(sceneText(node), [
+    group(el("div", { className: "store" }, big, left, undo), el("div", { className: "pots" }, ...pots)),
+    group(button(T.pourDone, () => step(() => decide(() => spend(story, st, picks))), "go")),
+  ]);
+  refresh();
+}
+
 function drawPlan(node) {
+  if (node.pour) return drawPour(node);
   const picks = new Set();
   const left = k => st[k] - [...picks].reduce((sum, i) => sum + (node.projects[i].cost?.[k] || 0), 0);
   const rest = small("", "left");
@@ -455,14 +537,16 @@ function drawPlan(node) {
 function resultParts({ id, choice, more, picks, react, change }) {
   const node = story.nodes[id], c = picks ? null : node.choices[choice];
   const said = picks ? node.react?.[react] : c.react;
-  const text = picks
-    ? picks.length ? [list(picks.map(i => [el("strong", {}, node.projects[i].label), ...node.projects[i].out.map(para)]))] : [para(T.budgetNone)]
-    : [small(c.label), ...c.out.map(para), ...more.flatMap(k => (c.outIf[k].text || []).map(para))];
+  const text = node.pour
+    ? node.projects.flatMap((p, i) => poured(p, jugsIn(picks, i)).out.map(para))
+    : picks ? picks.length ? [list(picks.map(i => [el("strong", {}, node.projects[i].label), ...node.projects[i].out.map(para)]))] : [para(T.budgetNone)]
+    : [...(story.cover ? [] : [small(c.label)]), ...c.out.map(para), ...more.flatMap(k => (c.outIf[k].text || []).map(para))];
   return [...text, ...(said ? [quote(said.who, said.say)] : []), ...changes(change)];
 }
 
 function drawResult(node) {
-  show([heading("h2", node.title), ...resultParts({ ...st.result, id: st.id })], [onward(st.result.next)]);
+  const title = story.cover && !st.result.picks ? node.choices[st.result.choice].label : node.title;
+  show([heading("h2", title), ...resultParts({ ...st.result, id: st.id })], [onward(st.result.next)]);
 }
 
 function drawRecap(node) {
@@ -534,7 +618,7 @@ function drawTitle() {
   $("bar").className = "plain";
   show([heading("h1", story.title)], [group(...(saved ? [button(T.continueGame, () => { st = saved; draw(); }, "go")] : []), start("easy"), start("hard"))]);
   page.className = "title";
-  page.querySelector(".page").insertAdjacentHTML("afterbegin", PATTERN);
+  page.querySelector(".page").insertAdjacentHTML("afterbegin", story.cover ? "" : PATTERN);
 }
 
 const storyFile = code => `${NAME}.${code}.json`;
@@ -547,7 +631,7 @@ async function getJson(url) {
 async function useLanguage(code) {
   story = await getJson(storyFile(code));
   lang = code;
-  T = ui.text[code];
+  T = { ...ui.text[code], ...story.words };
   document.documentElement.lang = code;
   document.documentElement.dir = T.dir;
   document.title = story.title;

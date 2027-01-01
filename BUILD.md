@@ -144,6 +144,20 @@ The language button is at the top of every screen. It shows once a story has two
 
 Make a new file such as `girls.en.json` in the same format, and add `"girls": ["en"]` to `stories` in `ui.json`. It opens at `?story=girls`, with its own save and its own endings.
 
+### The simple look, for the water station
+
+The owner wants this one simple above all: one short text and one thing to do per screen, and no scrolling on a phone. `station.js` draws its pictures. These fields are only for this look:
+
+| Field | Meaning |
+| --- | --- |
+| `cover` | On the story: the title's picture, such as `["court", "dusk"]`. It also turns the simple look on |
+| `words` | On the story: menu lines that replace the ones in `ui.json` |
+| `place`, `sky` | On a scene: the light picture behind it. A picture must not give away what happens |
+| `thing` | On an `ask` entry: the belonging the player taps to ask that person |
+| `pour` | On a `plan` scene: the player fills people's pots jug by jug. Each project has `pot` (its colour) and `want` (jugs) in place of `cost`. Its own effects and `out` are for a full pot, `some` is for part of it, and `none` is for an empty one. Jugs come out of `men`, which this story calls water |
+
+Leave `money` out of `season` and the story has only one supply.
+
 ## Test before you publish
 
 1. Run `node test.js`. It plays thousands of games on easy and hard. Nobody gets stuck. Picking the worst choices loses by the end of chapter two. Pleasing only one group loses. Balancing everyone can win.

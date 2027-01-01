@@ -26,7 +26,7 @@
       "yearGoals": "Goals for this year",
       "money": "Money",
       "men": "Men",
-"budgetTitle": "Sharing out your money and men",
+      "budgetTitle": "Sharing out your money and men",
       "budgetHow": [
         "At the start of each year, you decide where your money goes and where your men work. There isn't enough for everything, so pick what matters most to your city.",
         "Under each job you'll see what it needs. 1 doesn't mean one coin or one man. It's one part of what you have.",
@@ -63,7 +63,11 @@
       "restartChapter": "Restart this chapter",
       "again": "Start a new game",
       "scoreOutOf": "{label}: {n} out of {max}",
-      "progress": "Progress through the game: {n} percent"
+      "progress": "Progress through the game: {n} percent",
+      "pourCount": "Jugs: {n} of {want}",
+      "pourDone": "Hand out the water",
+      "undo": "Undo",
+      "jugsLeft": "Water left: {n}"
     },
     "ar": {
       "langName": "العربية",
@@ -85,7 +89,7 @@
       "yearGoals": "أهداف هذه السنة",
       "money": "المال",
       "men": "الرجال",
-"budgetTitle": "كيف توزّع مالك ورجالك؟",
+      "budgetTitle": "كيف توزّع مالك ورجالك؟",
       "budgetHow": [
         "في أول كل سنة تقرر فيمَ تنفق المال وأين يعمل الرجال. وما عندك لا يكفي لكل شيء، فابدأ بالأهم.",
         "تحت كل عمل ترى ما يحتاج إليه. والرقم ١ لا يعني دينارًا واحدًا أو رجلًا واحدًا، بل جزءًا مما عندك.",
@@ -122,7 +126,11 @@
       "restartChapter": "أعد هذا الفصل",
       "again": "ابدأ لعبة جديدة",
       "scoreOutOf": "{label}: {n} من {max}",
-      "progress": "تقدّمك في اللعبة: {n} بالمئة"
+      "progress": "تقدّمك في اللعبة: {n} بالمئة",
+      "pourCount": "الدلاء: {n} من {want}",
+      "pourDone": "وزّعي الماء",
+      "undo": "تراجعي",
+      "jugsLeft": "بقي من الماء: {n}"
     }
   }
 }
