@@ -17,6 +17,10 @@ The owner agreed to these win rates. They are for simulated players who guess wh
 
 They were set against similar games. About half of the players who got going in Yes, Your Grace finished it (Steam achievements). In Slay the Spire 2, 16% of runs on the lowest difficulty are wins (the developer's May 2026 newsletter).
 
+The Water Keeper (`station.en.json`, `station.ar.json`) is live too. It was written in both languages from the same facts, and the Arabic author never saw the English. Edit each file directly, and change a fact in both. In `test.js`, a careful player who slips wins about 62% on easy and 21% on hard. No real player has tried it yet.
+
+Scenes with religious content in The Water Keeper, for the owner to check. None of them quotes a verse or a hadith. First: c4_recap, c5_terms_d, c5_terms_i. Then: c1_rope, c1_noon, c1_night, c1_dawn, c1_pour, c1_history, c2_paper, c3_tale, c3_search, c3_pour, c4_price, c4_girl, c4_history, c5_pour, c5_book, c5_grave, c5_recap, c6_pour, c6_petition, c6_history, win_quiet. The source links in c1_history (UNESCO) and c6_history (HAL) couldn't be opened from the work machine.
+
 ## To do next, in this order
 
 The English wording was refined by another LLM and merged, with six lines fixed afterwards.

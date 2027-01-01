@@ -92,6 +92,7 @@ function checkStory(s) {
 const TEXT = ["title", "name", "text", "say", "who", "label", "about", "out", "goal"];
 const shape = (x, key) => TEXT.includes(key) && !x?.[0]?.if && !x?.[0]?.text ? "text"
   : key === "labels" ? Object.keys(x)
+  : key === "words" ? key // each language replaces the menu lines it needs to
   : Array.isArray(x) ? x.map(y => shape(y))
   : x && typeof x === "object" ? Object.fromEntries(Object.keys(x).sort().map(k => [k, shape(x[k], k)]))
   : x;
@@ -139,12 +140,15 @@ function makePlayers(s) {
     spend: spendBy(p => (p.fx?.[k] > 0 ? 10 * p.fx[k] : 0) + Math.random()),
   });
   const total = st => sum(s.visible.map(v => st.scores[v]));
-  const balance = { choose: choose(standing), spend: spendBy(() => Math.random()) };
+  // Pouring: a thoughtful player tries a few ways to share the water, and keeps the best one.
+  const tries = spendBy(() => Math.random());
+  const share = st => s.nodes[st.id].pour ? best(Array.from({ length: 12 }, () => tries(st)), p => standing(after(st, c => R.spend(s, c, p)))) : tries(st);
+  const balance = { choose: choose(standing), spend: share };
   return {
     "random": randomly,
     "worst choice": { choose: choose(c => -total(c) + 0.1 * sum(hidden.map(w => c.scores[w.score]))), spend: () => [] },
     ...Object.fromEntries(s.visible.map(v => ["pleases " + v, please(v)])),
-    "careful, with slips": { choose: st => Math.random() < 0.3 ? randomly.choose(st) : balance.choose(st), spend: balance.spend },
+    "careful, with slips": { choose: st => Math.random() < 0.3 ? randomly.choose(st) : balance.choose(st), spend: st => Math.random() < 0.3 ? tries(st) : share(st) },
     "balances everyone": balance,
     "balances, never sins": { choose: choose(c => standing(c) - 50 * sum(hidden.map(w => c.scores[w.score]))), spend: balance.spend },
   };

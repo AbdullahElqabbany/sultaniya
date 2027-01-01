@@ -1,0 +1,5846 @@
+{
+  "title": "The Water Keeper",
+  "start": "c1_rope",
+  "cover": [
+    "court",
+    "dusk"
+  ],
+  "goal": [
+    "Keep Athla, your family's water station, open and free until you're grown up."
+  ],
+  "visible": [
+    "family",
+    "guests",
+    "station"
+  ],
+  "labels": {
+    "family": "Family",
+    "guests": "Trust",
+    "station": "Station",
+    "men": "Water"
+  },
+  "words": {
+    "easyAbout": "You start stronger. If you lose, you go back to the start of the chapter.",
+    "hardAbout": "You start weaker. If you lose, you go back to the very beginning.",
+    "howYouLose": "You lose Athla if any of these runs out: {scores}.",
+    "pourDone": "Hand it out",
+    "win": "The gate is open",
+    "lose": "You lost Athla",
+    "lasted": "You kept it until chapter {n} of {total}.",
+    "man": "The woman you became"
+  },
+  "levels": {
+    "easy": {
+      "scores": {
+        "family": 6,
+        "guests": 6,
+        "station": 6,
+        "secrets": 0,
+        "worn": 0
+      },
+      "warnAt": 3
+    },
+    "hard": {
+      "scores": {
+        "family": 6,
+        "guests": 5,
+        "station": 5,
+        "secrets": 0,
+        "worn": 0
+      },
+      "warnAt": 2
+    }
+  },
+  "season": {
+    "men": {
+      "base": 1,
+      "from": "station"
+    }
+  },
+  "watch": [
+    {
+      "score": "family",
+      "warn": "crisis_family",
+      "lose": "lose_family"
+    },
+    {
+      "score": "guests",
+      "warn": "crisis_guests",
+      "lose": "lose_guests"
+    },
+    {
+      "score": "station",
+      "warn": "crisis_station",
+      "lose": "lose_station"
+    },
+    {
+      "score": "secrets",
+      "warn": "warn_secrets",
+      "lose": "lose_secrets",
+      "warnAt": 4,
+      "loseAt": 7
+    },
+    {
+      "score": "worn",
+      "warn": "warn_worn",
+      "lose": "lose_worn",
+      "warnAt": 3,
+      "loseAt": 6
+    }
+  ],
+  "chapters": {
+    "1": {
+      "name": "The knotted rope, 843",
+      "goals": [
+        {
+          "text": "Keep one jug back for the winter.",
+          "if": "men>=1",
+          "met": {
+            "fx": {
+              "station": 1
+            }
+          },
+          "missed": {
+            "fx": {
+              "station": -2
+            }
+          }
+        }
+      ]
+    },
+    "2": {
+      "name": "The shut gate, 845",
+      "goals": [
+        {
+          "text": "Leave nobody outside in the dark.",
+          "if": "!su_sent, !fire_dark",
+          "met": {
+            "fx": {
+              "guests": 1
+            }
+          },
+          "missed": {
+            "fx": {
+              "guests": -2
+            }
+          }
+        }
+      ]
+    },
+    "3": {
+      "name": "Eighteen, 846",
+      "goals": [
+        {
+          "text": "Give the pilgrims going home enough water.",
+          "if": "home_pilgrims",
+          "met": {
+            "fx": {
+              "guests": 1
+            }
+          },
+          "missed": {
+            "fx": {
+              "guests": -2
+            }
+          }
+        }
+      ]
+    },
+    "4": {
+      "name": "Four dry stations, 847",
+      "goals": [
+        {
+          "text": "Save the ones who can't stand.",
+          "if": "fallen_drank",
+          "met": {
+            "fx": {
+              "family": 1
+            }
+          },
+          "missed": {
+            "fx": {
+              "family": -2
+            }
+          }
+        }
+      ]
+    },
+    "5": {
+      "name": "Signed, 849",
+      "goals": [
+        {
+          "text": "Make sure there's bread next winter.",
+          "if": "barley",
+          "met": {
+            "fx": {
+              "family": 1
+            }
+          },
+          "missed": {
+            "fx": {
+              "family": -2
+            }
+          }
+        }
+      ]
+    },
+    "6": {
+      "name": "Who holds the rope, 851",
+      "goals": [
+        {
+          "text": "Turn no pilgrim away, whoever gives orders.",
+          "if": "foot_drank",
+          "met": {
+            "fx": {
+              "guests": 1
+            }
+          },
+          "missed": {
+            "fx": {
+              "guests": -2
+            }
+          }
+        }
+      ]
+    }
+  },
+  "portraits": [
+    {
+      "if": "secrets>=5",
+      "text": [
+        "You were kind to people, and hardly anyone knew you. You'd arranged it that way, one small secret at a time."
+      ]
+    },
+    {
+      "if": "worn>=4",
+      "text": [
+        "You held the whole place up with two hands. There were plenty of other hands around. You never asked."
+      ]
+    },
+    {
+      "if": "chapter<=2",
+      "text": [
+        "You were quick and young, and you'd only just found out what you wanted."
+      ]
+    },
+    {
+      "if": "pet_stone",
+      "text": [
+        "You told the truth late and out loud, on the one night when it cost the most."
+      ]
+    },
+    {
+      "if": "rope_shared",
+      "text": [
+        "You finally got what you'd wanted for years, and broke it in half to share."
+      ]
+    },
+    {
+      "if": "pet_keeper, rope_me",
+      "text": [
+        "You learned to say “I” in front of people. It took you eight years."
+      ]
+    },
+    {
+      "if": "family<=3",
+      "text": [
+        "Strangers loved you from Kufa to Makkah. At home, they'd have liked to meet that girl."
+      ]
+    },
+    {
+      "if": "count_true | truth_told",
+      "text": [
+        "You told the truth when it was hard. Other people paid for part of it, and you knew that."
+      ]
+    },
+    {
+      "if": "nasr_word | nasr_pays",
+      "text": [
+        "You could count and you could bargain. People were a little afraid of you, and brought you all their problems."
+      ]
+    },
+    {
+      "text": [
+        "You gave everyone a bit less than they asked for, and looked each of them in the eye."
+      ]
+    }
+  ],
+  "nodes": {
+    "c1_rope": {
+      "chapter": 1,
+      "place": "cistern",
+      "sky": "dawn",
+      "title": "The knotted rope",
+      "text": [
+        "You're Rayya, and you're fifteen. Your family runs Athla, a water station on the road to Makkah. The water is free.",
+        "Every dawn you lower a knotted rope into the cistern, a tank of rainwater. The wet knots show how deep it is. “Seven,” says Father. You count five. He can't see them any more."
+      ],
+      "ask": [
+        {
+          "who": "Anas, your little brother",
+          "thing": "rope",
+          "say": [
+            "He's five and deaf, and talks with his hands. He signs: Father looks at the rope the way I look at mouths."
+          ],
+          "set": [
+            "asked_anas1"
+          ]
+        },
+        {
+          "who": "Your grandmother",
+          "thing": "spindle",
+          "say": [
+            "She sits spinning in her doorway. “He's salted the bread twice this month. His father hid things too.” She won't say which things."
+          ],
+          "set": [
+            "asked_gran1"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Say it aloud: “It's five, Father.”",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "eyes_open"
+          ],
+          "out": [
+            "The whole yard hears. Father laughs, a moment too late. From today, everyone pretends not to watch him walk."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“Then you'd better hold the rope.”"
+            ]
+          }
+        },
+        {
+          "label": "Tell Mother",
+          "fx": {
+            "family": 1,
+            "station": -1
+          },
+          "set": [
+            "eyes_kufa"
+          ],
+          "out": [
+            "She already knew. She writes to Kufa, the city she comes from, to ask about an eye doctor. Father finds out, and stays away from the house all day."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Being protected is lonelier than he thinks.”"
+            ]
+          }
+        },
+        {
+          "label": "Say nothing, and count it yourself",
+          "fx": {
+            "station": 2,
+            "family": -1,
+            "secrets": 1,
+            "worn": 1
+          },
+          "set": [
+            "eyes_alone"
+          ],
+          "out": [
+            "Tomorrow you'll get up before him, and every day after that. It's a small secret, and it fits you worryingly well."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "She says “Mm”, and spins a little faster."
+            ]
+          }
+        }
+      ],
+      "next": "c1_noon"
+    },
+    "c1_noon": {
+      "chapter": 1,
+      "place": "court",
+      "sky": "day",
+      "title": "Forty dirhams",
+      "text": [
+        "Abu Nasr sells water to pilgrims along the road. It's a dry year, and one camel-load costs forty dirhams. Those are silver coins.",
+        "He wants to fill his waterskins here, and he'll pay you in flour. Your flour is nearly gone. “How much water can we spare?” Mother asks you."
+      ],
+      "extra": [
+        {
+          "if": "eyes_open",
+          "first": true,
+          "text": [
+            "Father has gone to meet today's pilgrims, one hand on the wall."
+          ]
+        },
+        {
+          "if": "eyes_kufa",
+          "first": true,
+          "text": [
+            "Father isn't speaking to Mother. He's gone out to wait by the road."
+          ]
+        },
+        {
+          "if": "eyes_alone",
+          "first": true,
+          "text": [
+            "Father has gone to meet today's pilgrims. He suspects nothing."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Lubna, your sister",
+          "thing": "basket",
+          "say": [
+            "She's ten, and collects stories from travellers. “He filled up at the last station too. He paid the keeper to look away.”"
+          ],
+          "set": [
+            "asked_lubna1"
+          ]
+        },
+        {
+          "who": "Your mother",
+          "thing": "lamp",
+          "say": [
+            "“Water is free here. That's our rule. But there's bread for five weeks, and hungry people break rules.”"
+          ],
+          "set": [
+            "asked_mother1"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "“No. Our water isn't for sale.”",
+          "fx": {
+            "station": 2,
+            "family": -1
+          },
+          "set": [
+            "told_five"
+          ],
+          "out": [
+            "He shrugs and rides on. The bread is thin that night. Your older brother Mus'ab counts the pieces out loud, slowly."
+          ],
+          "react": {
+            "who": "Abu Nasr",
+            "say": [
+              "“Free water and no bread: tell me how that tastes.”"
+            ]
+          }
+        },
+        {
+          "label": "“Yes. Fill them.”",
+          "fx": {
+            "family": 2,
+            "guests": -1,
+            "men": -1,
+            "secrets": 1
+          },
+          "set": [
+            "sold_water"
+          ],
+          "out": [
+            "By dusk, pilgrims along the road are paying him for your water. At home everyone eats the bread, and nobody says the word “sold”."
+          ],
+          "react": {
+            "who": "Abu Nasr",
+            "say": [
+              "“I never forget a helpful house.”"
+            ]
+          }
+        },
+        {
+          "label": "“Who did you bribe last time?”",
+          "if": "asked_lubna1",
+          "fx": {
+            "family": 1,
+            "guests": -2
+          },
+          "set": [
+            "nasr_pays"
+          ],
+          "out": [
+            "He goes quiet. He leaves a sack of flour, and takes no water. Then he tells the whole road that a girl threatened him."
+          ],
+          "react": {
+            "who": "Abu Nasr",
+            "say": [
+              "“If that's fifteen, I don't want to meet thirty.”"
+            ]
+          }
+        },
+        {
+          "label": "“Yes, if you give it away free.”",
+          "fx": {
+            "guests": 2,
+            "family": -1,
+            "men": -1
+          },
+          "set": [
+            "nasr_oath"
+          ],
+          "out": [
+            "Then there's no flour, he says. But he gives you his word: free, all day. At sunset the day is over, and he starts charging."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Next time, we ask him until when.”"
+            ]
+          }
+        }
+      ],
+      "next": "c1_pour"
+    },
+    "c1_pour": {
+      "chapter": 1,
+      "kind": "plan",
+      "pour": true,
+      "place": "court",
+      "sky": "dusk",
+      "title": "Everyone at once",
+      "text": [
+        "Hundreds of pilgrims arrive at dusk. So does your best friend Thurayya, with sixty goats. Her clan lives in tents nearby, and its well has gone bad.",
+        "“Guests, then animals, then us,” says Father. Mother hands you the jar. Fill each pot, half fill it, or pass it by. There isn't enough."
+      ],
+      "extra": [
+        {
+          "if": "sold_water",
+          "first": true,
+          "text": [
+            "Some pilgrims arrive having already paid Abu Nasr for your water."
+          ]
+        },
+        {
+          "if": "nasr_oath, !sold_water",
+          "first": true,
+          "text": [
+            "Abu Nasr's skins went out full, so there's less water left."
+          ]
+        },
+        {
+          "if": "told_five | nasr_pays, !sold_water, !nasr_oath",
+          "first": true,
+          "text": [
+            "Abu Nasr has gone, and all the water is still here."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "label": "The pilgrims",
+          "about": "Hundreds of people on their way to Makkah.",
+          "pot": "#b5623c",
+          "want": 3,
+          "fx": {
+            "guests": 2
+          },
+          "set": [
+            "caravan_drank"
+          ],
+          "out": [
+            "The pilgrims drink, and one of them starts to sing."
+          ],
+          "some": {
+            "fx": {
+              "guests": -1
+            },
+            "set": [
+              "caravan_short"
+            ],
+            "out": [
+              "Half the pilgrims walk on in the dark, still thirsty."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "caravan_dry"
+            ],
+            "out": [
+              "The pilgrims look at their empty skins, and then at you."
+            ]
+          }
+        },
+        {
+          "label": "Thurayya's goats",
+          "about": "Her clan lives on their milk.",
+          "pot": "#7d8f69",
+          "want": 2,
+          "fx": {
+            "station": 1,
+            "guests": 1
+          },
+          "set": [
+            "flock_drank"
+          ],
+          "out": [
+            "The goats drink, and Thurayya's father sends men to clean your water channel."
+          ],
+          "some": {
+            "fx": {},
+            "set": [
+              "flock_short"
+            ],
+            "out": [
+              "Only the goats with kids drink. “It's fine,” says Thurayya. It isn't."
+            ]
+          },
+          "none": {
+            "fx": {
+              "station": -1,
+              "guests": -1
+            },
+            "set": [
+              "flock_dry"
+            ],
+            "out": [
+              "Thurayya turns her goats round before you have to say it."
+            ]
+          }
+        },
+        {
+          "label": "Your family",
+          "about": "Seven of you, and tomorrow's bread.",
+          "pot": "#8a6fa8",
+          "want": 1,
+          "fx": {
+            "family": 1
+          },
+          "set": [
+            "home_drank"
+          ],
+          "out": [
+            "Your family drinks, washes and bakes. Mother hums."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "Your family shares one cup."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -2,
+              "worn": 1
+            },
+            "set": [
+              "home_dry"
+            ],
+            "out": [
+              "Your sister Lubna tells you she's thirsty. She tells you until midnight."
+            ]
+          }
+        }
+      ],
+      "react": [
+        {
+          "if": "caravan_dry",
+          "who": "Your father",
+          "say": [
+            "“Why is it so quiet out there?”"
+          ]
+        },
+        {
+          "if": "flock_dry",
+          "who": "Your friend Thurayya",
+          "say": [
+            "“My goats say peace be upon your pilgrims.”"
+          ]
+        },
+        {
+          "if": "home_dry",
+          "who": "Your mother",
+          "say": [
+            "“Guests, then animals, then us: who made that rule?”"
+          ]
+        },
+        {
+          "who": "Your father",
+          "say": [
+            "“Everyone's a little angry, so you poured well.”"
+          ]
+        }
+      ],
+      "next": "c1_night"
+    },
+    "c1_night": {
+      "chapter": 1,
+      "place": "roof",
+      "sky": "night",
+      "title": "On the roof",
+      "text": [
+        "Thurayya, the clan chief's daughter, lies on your roof eating your dates. “Our camels are thirsty too,” she says. “My father's sending men to take water tonight. Don't tell.”",
+        "Below, your grandmother empties a cup over the mound by the tamarisk tree, in four small pours. She does it every evening. She won't say why."
+      ],
+      "extra": [
+        {
+          "if": "flock_drank",
+          "first": true,
+          "text": [
+            "Thurayya's goats are full and asleep."
+          ]
+        },
+        {
+          "if": "flock_short | flock_dry, !flock_drank",
+          "first": true,
+          "text": [
+            "You didn't think Thurayya would come tonight. She doesn't mention the goats."
+          ]
+        },
+        {
+          "if": "caravan_drank | home_drank",
+          "text": [
+            "Somewhere below you, somebody is humming."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Leave the small gate open for them",
+          "fx": {
+            "guests": 2,
+            "station": -1,
+            "secrets": 1
+          },
+          "set": [
+            "night_gate"
+          ],
+          "out": [
+            "The camels come without bells, and nobody looks at you. At dawn you rake the mud smooth, before Father gets up."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“If you ever need something stolen, ask me.”"
+            ]
+          }
+        },
+        {
+          "label": "Invite her father to come by day",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "asked_day"
+          ],
+          "out": [
+            "So forty camels drink first in the morning, while the pilgrims wait. Mus'ab, your older brother, has to calm everyone down. He isn't calm."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“So you told him that I told you.”"
+            ]
+          }
+        },
+        {
+          "label": "Tell Father",
+          "fx": {
+            "family": 1,
+            "guests": -1
+          },
+          "set": [
+            "told_father"
+          ],
+          "out": [
+            "He waits by the gate with a lamp, to welcome them as guests. They see the light and turn back. Nobody drinks."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "She climbs down without finishing the dates."
+            ]
+          }
+        }
+      ],
+      "next": "c1_dawn"
+    },
+    "c1_dawn": {
+      "chapter": 1,
+      "place": "road",
+      "sky": "dawn",
+      "title": "Two sandals",
+      "text": [
+        "The pilgrims are leaving. Your older brother Mus'ab is leaving with them, in secret, his sandals in his hand. Athla is meant to be his one day.",
+        "“I don't want it,” he whispers. “Don't tell them until noon.” You don't say what you've just noticed. You do want it."
+      ],
+      "extra": [
+        {
+          "if": "night_gate",
+          "first": true,
+          "text": [
+            "You haven't slept. There's still mud on your feet."
+          ]
+        },
+        {
+          "if": "asked_day, !night_gate",
+          "first": true,
+          "text": [
+            "The yard still smells of forty camels."
+          ]
+        },
+        {
+          "if": "told_father, !night_gate, !asked_day",
+          "first": true,
+          "text": [
+            "Nobody took any water last night. Nobody thanked you either."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Keep quiet until noon",
+          "fx": {
+            "family": -1,
+            "secrets": 1
+          },
+          "set": [
+            "brother_gone",
+            "brother_quiet"
+          ],
+          "out": [
+            "He hugs you with one arm and goes. At noon you tell them. Father sits by the gate until dark, facing the wrong way."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Did he take a blanket?”"
+            ]
+          }
+        },
+        {
+          "label": "Make him say goodbye first",
+          "fx": {
+            "family": 1,
+            "station": -1
+          },
+          "set": [
+            "brother_gone",
+            "brother_blessed"
+          ],
+          "out": [
+            "You pull him home by the sleeve. Mother cries, and Father blesses him. Then he's gone, and there are two hands fewer to clean the cistern."
+          ],
+          "react": {
+            "who": "Your brother Mus'ab",
+            "say": [
+              "“I hate you, and thank you.”"
+            ]
+          }
+        },
+        {
+          "label": "Wake Father",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "brother_kept"
+          ],
+          "out": [
+            "“Who'll read the rope?” is all Father says. Mus'ab puts his bundle down. After that he works hard, and hardly speaks."
+          ],
+          "react": {
+            "who": "Your brother Mus'ab",
+            "say": [
+              "“I asked you for one morning.”"
+            ]
+          }
+        }
+      ],
+      "next": "c1_history"
+    },
+    "c1_history": {
+      "chapter": 1,
+      "kind": "history",
+      "title": "What really happened, 843",
+      "text": [
+        "True: this road was real. Zubayda, whose husband ruled the empire as caliph, paid for many of its cisterns. In 843 a camel-load of water on it did cost forty dirhams. A pound of bread cost one.",
+        "Made up: Athla, and everyone in it."
+      ],
+      "sources": [
+        {
+          "name": "Al-Tabari, History, the year 228 (Arabic)",
+          "url": "https://raw.githubusercontent.com/OpenITI/0325AH/master/data/0310Tabari/0310Tabari.Tarikh/0310Tabari.Tarikh.Shamela0009783BK1-ara1.mARkdown"
+        },
+        {
+          "name": "Ibn Jubayr, Travels, on Zubayda's cisterns (Arabic)",
+          "url": "https://raw.githubusercontent.com/OpenITI/0625AH/master/data/0614IbnJubayr/0614IbnJubayr.Rihla/0614IbnJubayr.Rihla.Shamela0010883-ara1"
+        },
+        {
+          "name": "UNESCO, the Hajj road Darb Zubayda in Saudi Arabia",
+          "url": "https://whc.unesco.org/en/tentativelists/6577/"
+        }
+      ],
+      "next": "c1_recap"
+    },
+    "c1_recap": {
+      "chapter": 1,
+      "kind": "recap",
+      "title": "The first winter",
+      "text": [
+        "The rain comes late, but it comes. Most mornings it's you who takes the rope down from its hook."
+      ],
+      "extra": [
+        {
+          "if": "brother_quiet",
+          "text": [
+            "Nobody has heard from Mus'ab. Mother still asks about the blanket."
+          ]
+        },
+        {
+          "if": "brother_blessed, !brother_quiet",
+          "text": [
+            "A trader brings a dried fig from Mus'ab, squashed flat. Father won't let anyone eat it."
+          ]
+        },
+        {
+          "if": "brother_kept, !brother_quiet, !brother_blessed",
+          "text": [
+            "Mus'ab has mended the whole roof. His sandals stand by the door, pointing out."
+          ]
+        },
+        {
+          "if": "told_father",
+          "text": [
+            "It's weeks before Thurayya visits again. She brings no jokes."
+          ]
+        },
+        {
+          "if": "caravan_dry, !told_father",
+          "text": [
+            "A thirsty pilgrim has scratched a word on your gate. You tell Father it's a name."
+          ]
+        },
+        {
+          "if": "home_dry, !told_father, !caravan_dry",
+          "text": [
+            "Lubna has started hiding a cup of water under her bed."
+          ]
+        },
+        {
+          "if": "night_gate, !told_father, !caravan_dry, !home_dry",
+          "text": [
+            "One spring morning a baby goat is tied to your gate. There's no message."
+          ]
+        },
+        {
+          "if": "asked_day, !told_father, !caravan_dry, !home_dry, !night_gate",
+          "text": [
+            "Thurayya's camels come by day now, and wait their turn. Mostly."
+          ]
+        }
+      ],
+      "next": "c2_fire",
+      "views": [
+        {
+          "who": "At home",
+          "say": [
+            {
+              "if": "cf_told",
+              "text": [
+                "The trunk's empty. Mother asks how you are, and waits."
+              ]
+            },
+            {
+              "if": "cf_day",
+              "text": [
+                "They still talk about the day you burned the lentils."
+              ]
+            },
+            {
+              "if": "cf_month",
+              "text": [
+                "Mother's back from Kufa, with new shoes for everyone."
+              ]
+            },
+            {
+              "if": "ws_told",
+              "text": [
+                "Mother knows one thing more. She's waiting for the others."
+              ]
+            },
+            {
+              "if": "ws_hush",
+              "text": [
+                "Lubna smiles at you very politely."
+              ]
+            },
+            {
+              "if": "ws_burn",
+              "text": [
+                "There's a bit of burnt cloth left in the lamp."
+              ]
+            },
+            {
+              "if": "ww_rest",
+              "text": [
+                "Somebody else held the rope for a week. Nobody drowned."
+              ]
+            },
+            {
+              "if": "ww_nap",
+              "text": [
+                "Anas guards your naps, and tells no one."
+              ]
+            },
+            {
+              "if": "ww_fine",
+              "text": [
+                "“I'm fine” has become a family joke."
+              ]
+            },
+            {
+              "if": "family>=7",
+              "text": [
+                "They laugh at supper."
+              ]
+            },
+            {
+              "if": "family>=4",
+              "text": [
+                "They're tired, and mostly kind."
+              ]
+            },
+            {
+              "text": [
+                "They've stopped telling you things."
+              ]
+            }
+          ]
+        },
+        {
+          "who": "On the road",
+          "say": [
+            {
+              "if": "cg_bread",
+              "text": [
+                "The stones on the hill are a bread oven now."
+              ]
+            },
+            {
+              "if": "cg_stand",
+              "text": [
+                "They talk about the girl who stood there and answered everyone."
+              ]
+            },
+            {
+              "if": "cg_night",
+              "text": [
+                "The stones are gone. Everybody knows who moved them."
+              ]
+            },
+            {
+              "if": "cs_shut",
+              "text": [
+                "“They made us wait outside. The water's clean, though.”"
+              ]
+            },
+            {
+              "if": "cs_night",
+              "text": [
+                "“That whole family has the same scraped knuckles.”"
+              ]
+            },
+            {
+              "if": "cs_ask",
+              "text": [
+                "Thurayya's clan mentions the mending every single day."
+              ]
+            },
+            {
+              "if": "guests>=7",
+              "text": [
+                "“There's a girl there who pours.”"
+              ]
+            },
+            {
+              "if": "guests>=4",
+              "text": [
+                "“It depends which day you come.”"
+              ]
+            },
+            {
+              "text": [
+                "“Fill up before Athla.”"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "c2_fire": {
+      "chapter": 2,
+      "place": "road",
+      "sky": "dust",
+      "title": "Light or dark",
+      "enter": [
+        {
+          "clear": [
+            "cf_told",
+            "cf_day",
+            "cf_month",
+            "cg_bread",
+            "cg_stand",
+            "cg_night",
+            "cs_shut",
+            "cs_night",
+            "cs_ask",
+            "ws_told",
+            "ws_hush",
+            "ws_burn",
+            "ww_rest",
+            "ww_nap",
+            "ww_fine"
+          ]
+        },
+        {
+          "fx": {
+            "guests": -1
+          }
+        }
+      ],
+      "text": [
+        "You're seventeen. Robbers from the Sulaym tribe are out on the road, so nobody trusts anybody. Thurayya's clan has moved inside your walls.",
+        "Tonight a dust storm is blowing, and a caravan of pilgrims is late. A fire on your roof would guide them here. It would guide robbers too."
+      ],
+      "extra": [
+        {
+          "if": "brother_kept",
+          "first": true,
+          "text": [
+            "Mus'ab is still here, twenty now, and still looking at the road."
+          ]
+        },
+        {
+          "if": "brother_gone, !brother_kept",
+          "first": true,
+          "text": [
+            "Your brother Mus'ab has been gone for two years."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Anas, your little brother",
+          "thing": "rope",
+          "say": [
+            "He can't hear, but he can feel. He lays his cheek on the ground and signs: many, slow, heavy. Camels, not horses."
+          ],
+          "set": [
+            "asked_anas2"
+          ]
+        },
+        {
+          "who": "Your friend Thurayya",
+          "thing": "saddle",
+          "say": [
+            "“If robbers come, they take the horses first and the girls second,” she says, and she isn't joking. “Keep it dark.”"
+          ],
+          "set": [
+            "asked_thurayya2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Light the fire",
+          "fx": {
+            "guests": 2,
+            "family": -1
+          },
+          "set": [
+            "fire_lit"
+          ],
+          "out": [
+            "An hour later, three hundred camels walk out of the dust. No robbers come tonight. You had no way of knowing that."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“You were right, and don't ever do it again.”"
+            ]
+          }
+        },
+        {
+          "label": "Trust Anas. Light the biggest fire you can",
+          "if": "asked_anas2",
+          "fx": {
+            "guests": 1,
+            "family": 1,
+            "station": -1
+          },
+          "set": [
+            "fire_anas"
+          ],
+          "out": [
+            "The men stare at him. You burn the new gate beam to feed the fire. Then you hear bells, and everyone turns round to look at Anas."
+          ],
+          "react": {
+            "who": "Your brother Anas",
+            "say": [
+              "He hides behind you, but he's smiling."
+            ]
+          }
+        },
+        {
+          "label": "Keep it dark",
+          "fx": {
+            "family": 2,
+            "guests": -2
+          },
+          "set": [
+            "fire_dark"
+          ],
+          "out": [
+            "The children sleep. The pilgrims pass half a mile away. In the morning you bury an old man they'd had to leave behind."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“I heard a bell, and told myself I didn't.”"
+            ]
+          }
+        },
+        {
+          "label": "Carry a fire to the hill, alone",
+          "fx": {
+            "guests": 2,
+            "family": -1,
+            "worn": 1
+          },
+          "set": [
+            "fire_hill"
+          ],
+          "out": [
+            "You count to stay awake. At four thousand and six, the first pilgrim walks into you in the dust and says sorry."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "She shakes you, hugs you, and shakes you again."
+            ]
+          }
+        }
+      ],
+      "next": "c2_knock"
+    },
+    "c2_knock": {
+      "chapter": 2,
+      "place": "court",
+      "sky": "night",
+      "title": "Three knocks",
+      "text": [
+        "Three soft knocks. It's a woman with a baby and a little girl. “I'm Su'da, of the Sulaym,” she says. “The army is hunting us. I'm trying to reach my sister.”",
+        "The Sulaym are the robbers' tribe. Men of theirs killed Thurayya's cousin this spring, and Thurayya's clan is asleep behind you."
+      ],
+      "extra": [
+        {
+          "if": "fire_lit | fire_anas",
+          "first": true,
+          "text": [
+            "The yard is full of pilgrims, and your fire's still burning."
+          ]
+        },
+        {
+          "if": "fire_dark, !fire_lit, !fire_anas",
+          "first": true,
+          "text": [
+            "You can't sleep. You keep thinking you hear a bell."
+          ]
+        },
+        {
+          "if": "fire_hill, !fire_lit, !fire_anas, !fire_dark",
+          "first": true,
+          "text": [
+            "You've only just lain down. Your hair smells of smoke."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Your friend Thurayya",
+          "thing": "saddle",
+          "say": [
+            "She's behind you, with a knife. The baby coughs. “My cousin was twenty,” she says. She doesn't say no."
+          ],
+          "set": [
+            "asked_thurayya_knock"
+          ]
+        },
+        {
+          "who": "Your father",
+          "thing": "staff",
+          "say": [
+            "“Nobody here is asked who they are before they drink. It's our rule,” he says. “It's never been this hard to keep.”"
+          ],
+          "set": [
+            "asked_father2"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Let her in, and tell everyone",
+          "fx": {
+            "family": 1,
+            "guests": -2
+          },
+          "set": [
+            "su_open"
+          ],
+          "out": [
+            "There's shouting. In the end she sits by the far wall with her children, and a wide empty space round them."
+          ],
+          "react": {
+            "who": "Thurayya's father",
+            "say": [
+              "“If she sleeps inside tomorrow, we sleep outside.”"
+            ]
+          }
+        },
+        {
+          "label": "Let her in, and call her a cousin",
+          "fx": {
+            "guests": 2,
+            "family": -1,
+            "secrets": 1
+          },
+          "set": [
+            "su_hidden"
+          ],
+          "out": [
+            "You tell her to cough instead of talking, because of her accent. Mother has to invent a whole cousin. She's frighteningly good at it."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“I've never lied to a guest in this house before.”"
+            ]
+          }
+        },
+        {
+          "label": "Let Thurayya decide",
+          "if": "asked_thurayya_knock",
+          "fx": {
+            "guests": 2,
+            "family": -1
+          },
+          "set": [
+            "su_thurayya"
+          ],
+          "out": [
+            "She opens the gate herself. Then she walks the baby up and down until it sleeps. Mother says you asked too much of her."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“I'm not angry with the baby, only with everyone else.”"
+            ]
+          }
+        },
+        {
+          "label": "Give her bread, and send her on",
+          "fx": {
+            "station": 2,
+            "family": -1,
+            "guests": -1
+          },
+          "set": [
+            "su_sent"
+          ],
+          "out": [
+            "A small hand takes the bread. In the morning there are two lines of footprints going north. One of them is very small."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“At least you gave them bread,” he says, twice."
+            ]
+          }
+        }
+      ],
+      "next": "c2_pour"
+    },
+    "c2_pour": {
+      "chapter": 2,
+      "kind": "plan",
+      "pour": true,
+      "place": "court",
+      "sky": "day",
+      "title": "Horses at the trough",
+      "text": [
+        "Soldiers fill the yard, with a tired captain. Three prisoners from the Sulaym tribe walk behind them, tied together.",
+        "“Horses first,” says the captain. “Without them I can't catch robbers. The prisoners get nothing.” Thurayya's clan has had no water since yesterday either, and they're watching you."
+      ],
+      "extra": [
+        {
+          "if": "brother_gone",
+          "first": true,
+          "text": [
+            "Hooves at dawn. One rider is your brother Mus'ab! Mother drops the bread."
+          ]
+        },
+        {
+          "if": "brother_kept, !brother_gone",
+          "first": true,
+          "text": [
+            "Hooves at dawn. Mus'ab opens the gate and stares at the horses."
+          ]
+        },
+        {
+          "if": "su_hidden",
+          "text": [
+            "Su'da is behind the flour sacks, with her hand over the baby's mouth."
+          ]
+        },
+        {
+          "if": "su_open | su_thurayya, !su_hidden",
+          "text": [
+            "Nobody tells the captain about Su'da. One prisoner has seen her, and keeps quiet."
+          ]
+        },
+        {
+          "if": "su_sent, !su_hidden, !su_open, !su_thurayya",
+          "text": [
+            "You wonder which of the prisoners has a little girl."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "label": "The horses",
+          "about": "Without them the captain can't catch robbers.",
+          "pot": "#b5623c",
+          "want": 2,
+          "fx": {
+            "station": 2
+          },
+          "set": [
+            "horses_drank"
+          ],
+          "out": [
+            "The horses drink for an hour. The captain thanks you, and means it."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "The horses get half. The captain writes something in a small book."
+            ]
+          },
+          "none": {
+            "fx": {
+              "station": -2
+            },
+            "set": [
+              "horses_dry"
+            ],
+            "out": [
+              "The captain looks at the dry trough, and writes for a long time."
+            ]
+          }
+        },
+        {
+          "label": "Thurayya's clan",
+          "about": "Forty mothers and children, inside your walls.",
+          "pot": "#7d8f69",
+          "want": 2,
+          "fx": {
+            "guests": 1
+          },
+          "set": [
+            "clan_drank"
+          ],
+          "out": [
+            "The clan's children drink with their whole faces."
+          ],
+          "some": {
+            "fx": {
+              "guests": -1
+            },
+            "out": [
+              "The clan's mothers pass their cups on, and say they aren't thirsty."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "clan_dry"
+            ],
+            "out": [
+              "Nobody in the clan complains. Thurayya doesn't look at you."
+            ]
+          }
+        },
+        {
+          "label": "The prisoners",
+          "about": "Three men from the robbers' tribe.",
+          "pot": "#9b8b7a",
+          "want": 1,
+          "fx": {
+            "family": 1,
+            "guests": -1
+          },
+          "set": [
+            "rope_drank"
+          ],
+          "out": [
+            "The prisoners drink. Father nods. Thurayya's uncles don't."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "The prisoners share a mouthful."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -1
+            },
+            "set": [
+              "rope_dry"
+            ],
+            "out": [
+              "The prisoners don't ask. You'll remember their faces."
+            ]
+          }
+        },
+        {
+          "label": "Your family",
+          "about": "You haven't drunk since yesterday.",
+          "pot": "#8a6fa8",
+          "want": 1,
+          "fx": {
+            "family": 1
+          },
+          "set": [
+            "home2"
+          ],
+          "out": [
+            "Your family drinks fast, looking round, like thieves."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "Your family shares one cup."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -1,
+              "worn": 1
+            },
+            "set": [
+              "home2_dry"
+            ],
+            "out": [
+              "Father says he isn't thirsty. He's lying."
+            ]
+          }
+        }
+      ],
+      "react": [
+        {
+          "if": "rope_dry",
+          "who": "Your sister Lubna",
+          "say": [
+            "“Why didn't those men get any?” she asks, very loudly."
+          ]
+        },
+        {
+          "if": "rope_drank",
+          "who": "Your friend Thurayya",
+          "say": [
+            "“I know it's your rule, and today I hate it.”"
+          ]
+        },
+        {
+          "who": "The captain",
+          "say": [
+            "“I've seen worse stations, but not many.”"
+          ]
+        }
+      ],
+      "next": "c2_paper"
+    },
+    "c2_paper": {
+      "chapter": 2,
+      "place": "room",
+      "sky": "night",
+      "title": "Two of everything",
+      "text": [
+        "The captain has ridden on, and Mus'ab isn't with him.",
+        "Your sister Lubna has found an old paper under the flour. “Built at Athla: two cisterns,” she reads. Your grandfather signed it. He was the first keeper. You've only ever seen one cistern."
+      ],
+      "extra": [
+        {
+          "if": "brother_kept, horses_drank",
+          "first": true,
+          "text": [
+            "The captain offered Mus'ab a horse. He looked at Father, and stayed."
+          ]
+        },
+        {
+          "if": "rope_drank, !brother_kept | !horses_drank",
+          "first": true,
+          "text": [
+            "Thurayya's uncles have gone home without saying goodbye."
+          ]
+        },
+        {
+          "if": "clan_dry, !brother_kept | !horses_drank, !rope_drank",
+          "first": true,
+          "text": [
+            "Thurayya's clan packed up before dawn."
+          ]
+        },
+        {
+          "if": "horses_drank, !brother_kept | !horses_drank, !rope_drank, !clan_dry",
+          "first": true,
+          "text": [
+            "Two soldiers have stayed behind to guard your road."
+          ]
+        },
+        {
+          "if": "clan_drank | home2, !brother_kept | !horses_drank, !rope_drank, !clan_dry, !horses_drank",
+          "first": true,
+          "text": [
+            "Thurayya's clan has gone home, waving."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Show it to your grandmother at supper",
+          "fx": {
+            "station": 1,
+            "family": -2
+          },
+          "set": [
+            "deed_asked"
+          ],
+          "out": [
+            "She stops chewing. “My father said the sand took the other one,” says Father. Nobody finishes eating. Nobody talks the next day either."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "“Ask me when I'm ready to be asked.”"
+            ]
+          }
+        },
+        {
+          "label": "Hide it. Tell Lubna to forget it",
+          "fx": {
+            "family": 2,
+            "station": -1,
+            "secrets": 2
+          },
+          "set": [
+            "deed_hidden"
+          ],
+          "out": [
+            "Lubna promises, with one hand on the basket where she keeps her stories. She's watching your face, to see how it's done."
+          ],
+          "react": {
+            "who": "Your sister Lubna",
+            "say": [
+              "“Should I keep a list of our secrets?”"
+            ]
+          }
+        },
+        {
+          "label": "Go and look for the second one",
+          "fx": {
+            "station": 2,
+            "family": -1,
+            "worn": 1
+          },
+          "set": [
+            "deed_found"
+          ],
+          "out": [
+            "You start by the tamarisk, because nothing else stays green. You hit cut stone. Then your grandmother is standing behind you, shaking."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "“Dig anywhere in the world, but not there.”"
+            ]
+          }
+        }
+      ],
+      "next": "c2_recap"
+    },
+    "c2_recap": {
+      "chapter": 2,
+      "kind": "recap",
+      "title": "The gate is open again",
+      "text": [
+        "The army has beaten the Sulaym. People sleep outside again."
+      ],
+      "extra": [
+        {
+          "if": "deed_asked",
+          "text": [
+            "Your grandmother eats alone in her doorway now."
+          ]
+        },
+        {
+          "if": "deed_hidden, !deed_asked",
+          "text": [
+            "The paper is back under the flour. You think of it at every meal."
+          ]
+        },
+        {
+          "if": "deed_found, !deed_asked, !deed_hidden",
+          "text": [
+            "You keep looking at the tamarisk. What is it drinking?"
+          ]
+        },
+        {
+          "if": "clan_dry",
+          "text": [
+            "Two children in Thurayya's clan were ill all autumn."
+          ]
+        },
+        {
+          "if": "su_sent, !clan_dry",
+          "text": [
+            "You never hear what happened to Su'da and her little girl."
+          ]
+        },
+        {
+          "if": "su_hidden, !clan_dry, !su_sent",
+          "text": [
+            "Su'da reached her sister. Lubna still asks after “our cousin”, with a straight face."
+          ]
+        },
+        {
+          "if": "su_open | su_thurayya, !clan_dry, !su_sent, !su_hidden",
+          "text": [
+            "Su'da left on your donkey. It came home alone, so she must have arrived."
+          ]
+        }
+      ],
+      "next": "c3_asked",
+      "views": [
+        {
+          "who": "At home",
+          "say": [
+            {
+              "if": "cf_told",
+              "text": [
+                "The trunk's empty. Mother asks how you are, and waits."
+              ]
+            },
+            {
+              "if": "cf_day",
+              "text": [
+                "They still talk about the day you burned the lentils."
+              ]
+            },
+            {
+              "if": "cf_month",
+              "text": [
+                "Mother's back from Kufa, with new shoes for everyone."
+              ]
+            },
+            {
+              "if": "ws_told",
+              "text": [
+                "Mother knows one thing more. She's waiting for the others."
+              ]
+            },
+            {
+              "if": "ws_hush",
+              "text": [
+                "Lubna smiles at you very politely."
+              ]
+            },
+            {
+              "if": "ws_burn",
+              "text": [
+                "There's a bit of burnt cloth left in the lamp."
+              ]
+            },
+            {
+              "if": "ww_rest",
+              "text": [
+                "Somebody else held the rope for a week. Nobody drowned."
+              ]
+            },
+            {
+              "if": "ww_nap",
+              "text": [
+                "Anas guards your naps, and tells no one."
+              ]
+            },
+            {
+              "if": "ww_fine",
+              "text": [
+                "“I'm fine” has become a family joke."
+              ]
+            },
+            {
+              "if": "family>=7",
+              "text": [
+                "Somebody's always singing."
+              ]
+            },
+            {
+              "if": "family>=4",
+              "text": [
+                "Everyone closes doors very carefully."
+              ]
+            },
+            {
+              "text": [
+                "Supper is very quiet."
+              ]
+            }
+          ]
+        },
+        {
+          "who": "On the road",
+          "say": [
+            {
+              "if": "cg_bread",
+              "text": [
+                "The stones on the hill are a bread oven now."
+              ]
+            },
+            {
+              "if": "cg_stand",
+              "text": [
+                "They talk about the girl who stood there and answered everyone."
+              ]
+            },
+            {
+              "if": "cg_night",
+              "text": [
+                "The stones are gone. Everybody knows who moved them."
+              ]
+            },
+            {
+              "if": "cs_shut",
+              "text": [
+                "“They made us wait outside. The water's clean, though.”"
+              ]
+            },
+            {
+              "if": "cs_night",
+              "text": [
+                "“That whole family has the same scraped knuckles.”"
+              ]
+            },
+            {
+              "if": "cs_ask",
+              "text": [
+                "Thurayya's clan mentions the mending every single day."
+              ]
+            },
+            {
+              "if": "guests>=7",
+              "text": [
+                "“It's the safest wall on the road.”"
+              ]
+            },
+            {
+              "if": "guests>=4",
+              "text": [
+                "“They mean well.”"
+              ]
+            },
+            {
+              "text": [
+                "“Knock loudly.”"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "c3_asked": {
+      "chapter": 3,
+      "place": "room",
+      "sky": "night",
+      "title": "Nobody answers but you",
+      "text": [
+        "You're eighteen, and two families have asked about marriage. “Nobody answers for you but you,” says Mother.",
+        "Dirar, Thurayya's brother, digs wells and hardly speaks. Idris, from Kufa, measures wells for the office that runs the road. He once climbed into your cistern fully dressed, to check your number. You were right."
+      ],
+      "extra": [
+        {
+          "if": "eyes_kufa",
+          "first": true,
+          "text": [
+            "Mother once wrote to Kufa for an eye doctor. Kufa sent a suitor."
+          ]
+        },
+        {
+          "if": "deed_hidden, !eyes_kufa",
+          "first": true,
+          "text": [
+            "Mother puts the lamp down on the flour, right above the hidden paper."
+          ]
+        },
+        {
+          "if": "deed_asked | deed_found, !eyes_kufa, !deed_hidden",
+          "first": true,
+          "text": [
+            "Your grandmother still hasn't said a word about the second cistern."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Your grandmother",
+          "thing": "spindle",
+          "say": [
+            "“They're all lovely when they're right,” she says. “Ask what he does when he's wrong.”"
+          ],
+          "set": [
+            "asked_gran3"
+          ]
+        },
+        {
+          "who": "Your friend Thurayya",
+          "thing": "saddle",
+          "say": [
+            "“I'd love you for a sister. But everything you are is in this yard,” she says. “My brother knows that too.”"
+          ],
+          "set": [
+            "asked_thurayya3"
+          ]
+        },
+        {
+          "who": "Your father",
+          "thing": "staff",
+          "say": [
+            "“I'd miss you,” he says, straight out. “That isn't a reason. I just don't want you to have to guess.”"
+          ],
+          "set": [
+            "asked_father3"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Let Dirar visit",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "hear_dirar"
+          ],
+          "out": [
+            "Your whole family sits and watches him. He's brought you a stone with a seashell in it. “There was sea here,” he says. That's the speech."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“I only wanted you to have a street, and neighbours.”"
+            ]
+          }
+        },
+        {
+          "label": "Let Idris write to you",
+          "fx": {
+            "family": 1,
+            "guests": -1
+          },
+          "set": [
+            "hear_idris"
+          ],
+          "out": [
+            "His letter has two jokes, and one question he can't answer. Mother reads it first. You write back four pages, and Thurayya's clan hears about it."
+          ],
+          "react": {
+            "who": "Thurayya's grandmother",
+            "say": [
+              "“So, a man made of paper.”"
+            ]
+          }
+        },
+        {
+          "label": "Tell both families: not this year",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "hear_none"
+          ],
+          "out": [
+            "You spend the month on the water channel. It's never run better. Both families are very polite. Mother tries to be."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Is that no, or is it not yet?”"
+            ]
+          }
+        }
+      ],
+      "next": "c3_tale",
+      "enter": [
+        {
+          "clear": [
+            "cf_told",
+            "cf_day",
+            "cf_month",
+            "cg_bread",
+            "cg_stand",
+            "cg_night",
+            "cs_shut",
+            "cs_night",
+            "cs_ask",
+            "ws_told",
+            "ws_hush",
+            "ws_burn",
+            "ww_rest",
+            "ww_nap",
+            "ww_fine"
+          ]
+        }
+      ]
+    },
+    "c3_tale": {
+      "chapter": 3,
+      "place": "roof",
+      "sky": "night",
+      "title": "What the flood took",
+      "text": [
+        "Your grandmother sits down. “There were two cisterns,” she says. “Four men of Thurayya's clan were ordered to sleep in one, as guards. A flood came, and the wall fell on them. Your grandfather signed that it was their own fault, and got Athla for it.”",
+        "“They're still under that mound. Promise you won't tell.”"
+      ],
+      "extra": [
+        {
+          "if": "hear_dirar",
+          "first": true,
+          "text": [
+            "“Dirar has his grandfather's name, you know,” says a voice behind you."
+          ]
+        },
+        {
+          "if": "hear_idris, !hear_dirar",
+          "first": true,
+          "text": [
+            "Idris's letter is still in your sleeve."
+          ]
+        },
+        {
+          "if": "hear_none, !hear_dirar, !hear_idris",
+          "first": true,
+          "text": [
+            "You're on the roof, enjoying not being married."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Promise her",
+          "fx": {
+            "family": 2,
+            "guests": -1,
+            "secrets": 1
+          },
+          "set": [
+            "tale_promise"
+          ],
+          "out": [
+            "She holds your hand for a long time. Within a week, Thurayya asks what she's done to upset you."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "“You're a good girl,” she says, and sounds sorry."
+            ]
+          }
+        },
+        {
+          "label": "“I can't promise that.”",
+          "fx": {
+            "family": -1,
+            "worn": 1
+          },
+          "set": [
+            "tale_refused"
+          ],
+          "out": [
+            "You won't go and tell them. But if Thurayya ever asks, you won't lie. Your grandmother goes down the steps without taking your arm."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "“I thought you were like me.”"
+            ]
+          }
+        },
+        {
+          "label": "“Then you have to tell them.”",
+          "fx": {
+            "family": -2,
+            "guests": 1
+          },
+          "set": [
+            "tale_push"
+          ],
+          "out": [
+            "The next day she sets off for the tents with her stick. Halfway there she stops for a long time. Then she turns round."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "“Not today,” she says, “but I did get halfway.”"
+            ]
+          }
+        }
+      ],
+      "next": "c3_pour"
+    },
+    "c3_pour": {
+      "chapter": 3,
+      "kind": "plan",
+      "pour": true,
+      "place": "court",
+      "sky": "dusk",
+      "title": "Front gate, back wall",
+      "enter": [
+        {
+          "fx": {
+            "station": -1
+          }
+        }
+      ],
+      "text": [
+        "The army has beaten the Sulaym. Now it calls Thurayya's clan robbers too, and takes their men. Few come back. At dusk the same tired captain is at your gate.",
+        "Seven clansmen are hiding behind your tamarisk, and Thurayya's brother Dirar is one. The yard is full of pilgrims. Heat has cracked your cistern."
+      ],
+      "extra": [
+        {
+          "if": "tale_promise",
+          "first": true,
+          "text": [
+            "You still haven't told Thurayya why you've gone so quiet."
+          ]
+        },
+        {
+          "if": "tale_refused | tale_push, !tale_promise",
+          "first": true,
+          "text": [
+            "Your grandmother hasn't come out of her room for days."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "label": "The soldiers",
+          "about": "Forty riders and a tired captain.",
+          "pot": "#b5623c",
+          "want": 2,
+          "fx": {
+            "station": 1
+          },
+          "set": [
+            "riders_drank"
+          ],
+          "out": [
+            "The soldiers get sleepy and polite. Lubna beats two of them at riddles."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "The soldiers drink a little, and stay wide awake."
+            ]
+          },
+          "none": {
+            "fx": {
+              "station": -2
+            },
+            "set": [
+              "riders_dry"
+            ],
+            "out": [
+              "The soldiers search your store for water, and break the door."
+            ]
+          }
+        },
+        {
+          "label": "The hidden men",
+          "about": "Seven men who need three days' water.",
+          "pot": "#7d8f69",
+          "want": 2,
+          "fx": {
+            "guests": 2
+          },
+          "set": [
+            "hidden_drank"
+          ],
+          "out": [
+            "You carry the jar out like kitchen slops. The hidden men take it."
+          ],
+          "some": {
+            "fx": {
+              "guests": 1
+            },
+            "set": [
+              "hidden_short"
+            ],
+            "out": [
+              "The hidden men get enough for one day. They need three."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "hidden_dry"
+            ],
+            "out": [
+              "You can hear the hidden men breathing. They can hear you not coming."
+            ]
+          }
+        },
+        {
+          "label": "The pilgrims",
+          "about": "On their way home from Makkah.",
+          "pot": "#9b8b7a",
+          "want": 2,
+          "fx": {
+            "guests": 1
+          },
+          "set": [
+            "home_pilgrims"
+          ],
+          "out": [
+            "The pilgrims drink. An old woman kisses your forehead and calls you blessed."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "The pilgrims share it out, and somebody's uncle makes a speech."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -1
+            },
+            "out": [
+              "The pilgrims start making up a very rude poem about Athla."
+            ]
+          }
+        },
+        {
+          "label": "Your family",
+          "about": "You haven't drunk since morning.",
+          "pot": "#8a6fa8",
+          "want": 1,
+          "fx": {
+            "family": 1
+          },
+          "set": [
+            "home3"
+          ],
+          "out": [
+            "At home, for once, Mother makes you drink first."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "Your family shares one cup."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -1,
+              "worn": 1
+            },
+            "out": [
+              "Your family goes without. Nobody notices that you have too."
+            ]
+          }
+        }
+      ],
+      "react": [
+        {
+          "if": "hidden_dry",
+          "who": "Your brother Anas",
+          "say": [
+            "He's deaf, and his hands are shouting: the tree, the tree."
+          ]
+        },
+        {
+          "if": "hidden_drank",
+          "who": "Your brother Anas",
+          "say": [
+            "He signs it very small, against his chest: good."
+          ]
+        },
+        {
+          "who": "Your mother",
+          "say": [
+            "“Whatever it is you're doing, do it slowly.”"
+          ]
+        }
+      ],
+      "next": "c3_search"
+    },
+    "c3_search": {
+      "chapter": 3,
+      "place": "court",
+      "sky": "night",
+      "title": "Wet ground",
+      "text": [
+        "At night the captain walks round your wall with a torch, and stops. It hasn't rained for months, and the ground under the tamarisk is wet.",
+        "The men have crept forty steps away. One rolling stone and they're caught. “Who's been drinking here?” he asks. “Think before you answer. Hiding them would cost you Athla.”"
+      ],
+      "extra": [
+        {
+          "if": "riders_dry",
+          "first": true,
+          "text": [
+            "The captain hasn't forgiven you for the empty trough."
+          ]
+        },
+        {
+          "if": "hidden_dry, !riders_dry",
+          "first": true,
+          "text": [
+            "You gave the hidden men nothing, so they've emptied the goats' bucket."
+          ]
+        },
+        {
+          "if": "hidden_drank, !riders_dry, !hidden_dry",
+          "first": true,
+          "text": [
+            "The hidden men have full waterskins now. Full ones slosh."
+          ]
+        },
+        {
+          "if": "riders_drank, !riders_dry, !hidden_dry, !hidden_drank",
+          "first": true,
+          "text": [
+            "The captain is in a good mood. Somehow that's worse."
+          ]
+        },
+        {
+          "if": "home_pilgrims | home3, !riders_dry, !hidden_dry, !hidden_drank, !riders_drank",
+          "first": true,
+          "text": [
+            "In the yard, the pilgrims are still talking."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "“Our goats.”",
+          "fx": {
+            "guests": 1,
+            "station": -1,
+            "secrets": 1
+          },
+          "set": [
+            "dirar_free",
+            "lied_goats"
+          ],
+          "out": [
+            "There isn't one hoofprint in the mud. “Tidy goats,” he says at last. He can't prove anything. He writes in his book that your family can't be trusted."
+          ],
+          "react": {
+            "who": "The captain",
+            "say": [
+              "“Two years I've been chasing shepherds, and I'm tired.”"
+            ]
+          }
+        },
+        {
+          "label": "“My grandmother pours water there. Come and see.”",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "dirar_free",
+            "gran_shown"
+          ],
+          "out": [
+            "She comes out and makes her four small pours in the light of his torch. He believes you. It was the most private thing she had."
+          ],
+          "react": {
+            "who": "Your grandmother",
+            "say": [
+              "“At least my four were useful tonight.”"
+            ]
+          }
+        },
+        {
+          "label": "“Seven men. Over there.”",
+          "fx": {
+            "station": 2,
+            "guests": -2
+          },
+          "set": [
+            "dirar_taken"
+          ],
+          "out": [
+            "It's quick, and nobody dies. Dirar looks at you the way he looks at the ground, to see how deep it goes."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“You used to open the gate for us.”"
+            ]
+          }
+        }
+      ],
+      "next": "c3_recap"
+    },
+    "c3_recap": {
+      "chapter": 3,
+      "kind": "recap",
+      "title": "The quiet tents",
+      "text": [
+        "By autumn the tents have no young men left. Two of Thurayya's uncles are in prison in Madinah."
+      ],
+      "extra": [
+        {
+          "if": "lied_goats",
+          "text": [
+            "Somebody leaves a new rope on your gate. The knots are Dirar's."
+          ]
+        },
+        {
+          "if": "gran_shown, !lied_goats",
+          "text": [
+            "Your grandmother pours earlier now, and looks over her shoulder first."
+          ]
+        },
+        {
+          "if": "dirar_taken, !lied_goats, !gran_shown",
+          "text": [
+            "Dirar is in prison too. Thurayya takes him bread, and never asks you for flour."
+          ]
+        },
+        {
+          "if": "hidden_short, dirar_free",
+          "text": [
+            "One of the seven turned back for water, and was caught."
+          ]
+        },
+        {
+          "if": "tale_promise, !hidden_short | !dirar_free",
+          "text": [
+            "You've kept your promise. Thurayya has stopped asking what's wrong."
+          ]
+        },
+        {
+          "if": "hear_idris, !hidden_short | !dirar_free, !tale_promise",
+          "text": [
+            "Idris still writes. There wasn't one word about wells in his last letter."
+          ]
+        },
+        {
+          "if": "hear_dirar, !hidden_short | !dirar_free, !tale_promise, !hear_idris",
+          "text": [
+            "Last spring Dirar's family sent you a camel calf. It still follows you everywhere."
+          ]
+        },
+        {
+          "if": "hear_none | tale_refused | tale_push, !hidden_short | !dirar_free, !tale_promise, !hear_idris, !hear_dirar",
+          "text": [
+            "Nobody has mentioned marriage again. You keep checking whether you mind."
+          ]
+        }
+      ],
+      "next": "c4_pour",
+      "views": [
+        {
+          "who": "At home",
+          "say": [
+            {
+              "if": "cf_told",
+              "text": [
+                "The trunk's empty. Mother asks how you are, and waits."
+              ]
+            },
+            {
+              "if": "cf_day",
+              "text": [
+                "They still talk about the day you burned the lentils."
+              ]
+            },
+            {
+              "if": "cf_month",
+              "text": [
+                "Mother's back from Kufa, with new shoes for everyone."
+              ]
+            },
+            {
+              "if": "ws_told",
+              "text": [
+                "Mother knows one thing more. She's waiting for the others."
+              ]
+            },
+            {
+              "if": "ws_hush",
+              "text": [
+                "Lubna smiles at you very politely."
+              ]
+            },
+            {
+              "if": "ws_burn",
+              "text": [
+                "There's a bit of burnt cloth left in the lamp."
+              ]
+            },
+            {
+              "if": "ww_rest",
+              "text": [
+                "Somebody else held the rope for a week. Nobody drowned."
+              ]
+            },
+            {
+              "if": "ww_nap",
+              "text": [
+                "Anas guards your naps, and tells no one."
+              ]
+            },
+            {
+              "if": "ww_fine",
+              "text": [
+                "“I'm fine” has become a family joke."
+              ]
+            },
+            {
+              "if": "family>=7",
+              "text": [
+                "They're frightened, and they stick together."
+              ]
+            },
+            {
+              "if": "family>=4",
+              "text": [
+                "Everybody's keeping something back."
+              ]
+            },
+            {
+              "text": [
+                "Mother writes long letters to Kufa."
+              ]
+            }
+          ]
+        },
+        {
+          "who": "On the road",
+          "say": [
+            {
+              "if": "cg_bread",
+              "text": [
+                "The stones on the hill are a bread oven now."
+              ]
+            },
+            {
+              "if": "cg_stand",
+              "text": [
+                "They talk about the girl who stood there and answered everyone."
+              ]
+            },
+            {
+              "if": "cg_night",
+              "text": [
+                "The stones are gone. Everybody knows who moved them."
+              ]
+            },
+            {
+              "if": "cs_shut",
+              "text": [
+                "“They made us wait outside. The water's clean, though.”"
+              ]
+            },
+            {
+              "if": "cs_night",
+              "text": [
+                "“That whole family has the same scraped knuckles.”"
+              ]
+            },
+            {
+              "if": "cs_ask",
+              "text": [
+                "Thurayya's clan mentions the mending every single day."
+              ]
+            },
+            {
+              "if": "guests>=7",
+              "text": [
+                "“Nobody asks your name there.”"
+              ]
+            },
+            {
+              "if": "guests>=4",
+              "text": [
+                "“Soldiers go there.”"
+              ]
+            },
+            {
+              "text": [
+                "“Be careful what you say at Athla.”"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "c4_pour": {
+      "chapter": 4,
+      "kind": "plan",
+      "pour": true,
+      "place": "court",
+      "sky": "day",
+      "title": "The girl and the camel",
+      "enter": [
+        {
+          "clear": [
+            "cf_told",
+            "cf_day",
+            "cf_month",
+            "cg_bread",
+            "cg_stand",
+            "cg_night",
+            "cs_shut",
+            "cs_night",
+            "cs_ask",
+            "ws_told",
+            "ws_hush",
+            "ws_burn",
+            "ww_rest",
+            "ww_nap",
+            "ww_fine"
+          ]
+        },
+        {
+          "fx": {
+            "station": -1
+          }
+        }
+      ],
+      "text": [
+        "You're nineteen. It has hardly rained for two winters. A girl of about eleven walks in behind a camel with no rider. “Four stations are dry,” she says. “Everybody's coming here.”",
+        "By evening hundreds of pilgrims are in your yard. Some of them can't stand. One is Idris, who measures wells for the road office."
+      ],
+      "extra": [
+        {
+          "if": "dirar_taken",
+          "first": true,
+          "text": [
+            "Thurayya still takes bread to Dirar, her brother, in prison."
+          ]
+        },
+        {
+          "if": "dirar_free, !dirar_taken",
+          "first": true,
+          "text": [
+            "Thurayya's brother Dirar is still hiding in the hills."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "label": "Those still standing",
+          "about": "Hundreds of pilgrims, on their feet so far.",
+          "pot": "#b5623c",
+          "want": 3,
+          "fx": {
+            "guests": 2
+          },
+          "set": [
+            "stand_drank"
+          ],
+          "out": [
+            "The ones who can stand drink, then carry the others in."
+          ],
+          "some": {
+            "fx": {
+              "guests": -1
+            },
+            "out": [
+              "The ones who can stand keep passing their cups back."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "stand_dry"
+            ],
+            "out": [
+              "The ones who can stand sit down along the wall, very quietly."
+            ]
+          }
+        },
+        {
+          "label": "Those who fell",
+          "about": "They need it by the spoon, or they'll die.",
+          "pot": "#8a6fa8",
+          "want": 2,
+          "fx": {
+            "guests": 1,
+            "family": 1
+          },
+          "set": [
+            "fallen_drank"
+          ],
+          "out": [
+            "You feed the fallen with a spoon. Idris opens his eyes."
+          ],
+          "some": {
+            "fx": {
+              "family": -1
+            },
+            "set": [
+              "fallen_short"
+            ],
+            "out": [
+              "You have to choose who. Idris points to the woman beside him."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -2,
+              "guests": -1
+            },
+            "set": [
+              "fallen_dry"
+            ],
+            "out": [
+              "There's nothing for the fallen. Mother wets Idris's lips with her sleeve."
+            ]
+          }
+        },
+        {
+          "label": "The camels",
+          "about": "Without them nobody can travel on.",
+          "pot": "#7d8f69",
+          "want": 2,
+          "fx": {
+            "station": 2
+          },
+          "set": [
+            "camels_drank"
+          ],
+          "out": [
+            "Forty camels stand up. Two hundred people can travel on."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "A few camels get up. It's something."
+            ]
+          },
+          "none": {
+            "fx": {
+              "station": -2
+            },
+            "set": [
+              "camels_dry"
+            ],
+            "out": [
+              "The camels stay down, so nobody can leave."
+            ]
+          }
+        },
+        {
+          "label": "You",
+          "about": "You haven't had anything today.",
+          "pot": "#9b8b7a",
+          "want": 1,
+          "fx": {
+            "worn": -2
+          },
+          "set": [
+            "own_cup"
+          ],
+          "out": [
+            "You sit down and drink your cup slowly, in front of everybody."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "You take one mouthful."
+            ]
+          },
+          "none": {
+            "fx": {
+              "worn": 2
+            },
+            "set": [
+              "own_cup_dry"
+            ],
+            "out": [
+              "You've had nothing. You don't mention it. Lubna is watching your cup."
+            ]
+          }
+        }
+      ],
+      "react": [
+        {
+          "if": "own_cup_dry",
+          "who": "Your sister Lubna",
+          "say": [
+            "“I'm going to tell Mother about your cup.”"
+          ]
+        },
+        {
+          "if": "fallen_dry | stand_dry",
+          "who": "Your mother",
+          "say": [
+            "“There was no right way to pour that.”"
+          ]
+        },
+        {
+          "who": "Your mother",
+          "say": [
+            "“Sit down,” she says, and pulls you down beside her."
+          ]
+        }
+      ],
+      "next": "c4_price"
+    },
+    "c4_price": {
+      "chapter": 4,
+      "place": "court",
+      "sky": "dusk",
+      "title": "Four dinars a cup",
+      "text": [
+        "Then Abu Nasr, the water seller, arrives with thirty loaded camels. One cup costs four dinars. Those are gold coins.",
+        "“A saint would be at home, praying for them,” he says. “I'm a merchant, so there's water in your yard.” People start taking off their rings."
+      ],
+      "extra": [
+        {
+          "if": "stand_dry | fallen_dry",
+          "first": true,
+          "text": [
+            "Not everyone in your yard has had water."
+          ]
+        },
+        {
+          "if": "camels_drank, !stand_dry, !fallen_dry",
+          "first": true,
+          "text": [
+            "The strongest have already ridden on. Hundreds are still here."
+          ]
+        },
+        {
+          "if": "fallen_drank, !stand_dry, !fallen_dry, !camels_drank",
+          "first": true,
+          "text": [
+            "Idris is sitting up. He says you look terrible."
+          ]
+        },
+        {
+          "if": "stand_drank | own_cup, !stand_dry, !fallen_dry, !camels_drank, !fallen_drank",
+          "first": true,
+          "text": [
+            "Everyone has had a little. Nobody has had enough."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Let him sell, but outside the gate",
+          "fx": {
+            "station": 1,
+            "guests": -2
+          },
+          "set": [
+            "nasr_sells"
+          ],
+          "out": [
+            "Some people sell their rings. That leaves more in your jar for the rest. You pour all night, and hear every coin."
+          ],
+          "react": {
+            "who": "Abu Nasr",
+            "say": [
+              "“You see, between us we've watered everybody.”"
+            ]
+          }
+        },
+        {
+          "label": "Buy it all with next year's flour",
+          "fx": {
+            "guests": 2,
+            "station": -1,
+            "family": -1
+          },
+          "set": [
+            "nasr_debt"
+          ],
+          "out": [
+            "He's fair about it, and carries the jars in himself. Mother holds the lamp while you sign away the family's bread."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“I know eleven things to do with lentils.”"
+            ]
+          }
+        },
+        {
+          "label": "“I know which keepers you bribe.”",
+          "if": "asked_lubna1 | sold_water",
+          "fx": {
+            "guests": 2,
+            "family": -1,
+            "secrets": 1
+          },
+          "set": [
+            "nasr_word"
+          ],
+          "out": [
+            "He goes red, and gives you half his water to keep you quiet. “How long have you known that?” asks Father."
+          ],
+          "react": {
+            "who": "Abu Nasr",
+            "say": [
+              "“I knew you'd be trouble when you were fifteen.”"
+            ]
+          }
+        },
+        {
+          "label": "Step aside, and let the crowd take it",
+          "fx": {
+            "station": 1,
+            "guests": 1,
+            "family": -2
+          },
+          "set": [
+            "nasr_seized"
+          ],
+          "out": [
+            "It's over quickly. Afterwards he sits by the wall with a cut lip, and Father kneels down to wash it."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“Was he our guest, or wasn't he?”"
+            ]
+          }
+        }
+      ],
+      "next": "c4_tree"
+    },
+    "c4_tree": {
+      "chapter": 4,
+      "place": "cistern",
+      "sky": "dusk",
+      "title": "Something green",
+      "text": [
+        "The next evening the cistern is nearly empty, and more people are coming.",
+        "Your deaf brother Anas lies down by the tamarisk and signs: water, here. The buried cistern still fills. But the four dead men are there too, and Thurayya's clan still doesn't know it."
+      ],
+      "extra": [
+        {
+          "if": "nasr_sells",
+          "first": true,
+          "text": [
+            "Abu Nasr has left, a rich man."
+          ]
+        },
+        {
+          "if": "nasr_debt | nasr_word | nasr_seized, !nasr_sells",
+          "first": true,
+          "text": [
+            "Abu Nasr's water lasted one day."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Your grandmother",
+          "thing": "spindle",
+          "say": [
+            "She's standing in front of the tree. “I've kept them company for forty-four years,” she says. “I'm not stopping you. I'm only slow.”"
+          ],
+          "set": [
+            "asked_gran4"
+          ]
+        },
+        {
+          "who": "Anas, your little brother",
+          "thing": "rope",
+          "say": [
+            "He's watched your grandmother pour all his life. He signs: dig on this side and you won't touch them. But people will ask why."
+          ],
+          "set": [
+            "asked_anas4"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Dig tonight, and say nothing",
+          "fx": {
+            "guests": 2,
+            "station": 1,
+            "family": -1,
+            "secrets": 2
+          },
+          "set": [
+            "dug",
+            "dug_silent"
+          ],
+          "out": [
+            "By midnight there's water over your feet. Thurayya digs beside you, faster than anyone. Once her spade touches the mound, and you move it away."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“It's only sand, so why are you whispering?”"
+            ]
+          }
+        },
+        {
+          "label": "Tell Thurayya's clan first, then dig",
+          "fx": {
+            "station": 1,
+            "guests": 2,
+            "family": -2
+          },
+          "set": [
+            "dug",
+            "truth_told"
+          ],
+          "out": [
+            "One of the four was the husband of Umm Jabir, Thurayya's grandmother. At dawn she shows her clan where to dig, and where to stop."
+          ],
+          "react": {
+            "who": "Umm Jabir, Thurayya's grandmother",
+            "say": [
+              "“Forty-four years I've been angry with him, for nothing.”"
+            ]
+          }
+        },
+        {
+          "label": "Don't dig. Say there's no more water",
+          "fx": {
+            "family": 1,
+            "guests": -3
+          },
+          "set": [
+            "not_dug"
+          ],
+          "out": [
+            "“There's no more,” you tell the crowd, and you sound quite sure. They walk on in the dark. Most of them reach the next station."
+          ],
+          "react": {
+            "who": "Your brother Anas",
+            "say": [
+              "He signs it again, bigger, in case you hadn't understood."
+            ]
+          }
+        },
+        {
+          "label": "Send your grandmother to tell them",
+          "if": "tale_push",
+          "fx": {
+            "guests": 2,
+            "family": -1
+          },
+          "set": [
+            "dug",
+            "truth_told",
+            "gran_told"
+          ],
+          "out": [
+            "This time she gets all the way. She comes back with Umm Jabir, Thurayya's grandmother, whose husband is under there. They're both crying. “Dig,” says Umm Jabir."
+          ],
+          "react": {
+            "who": "Umm Jabir",
+            "say": [
+              "“She was my best friend, and she let me blame him.”"
+            ]
+          }
+        }
+      ],
+      "next": "c4_girl"
+    },
+    "c4_girl": {
+      "chapter": 4,
+      "place": "road",
+      "sky": "dawn",
+      "title": "The girl at the gate",
+      "text": [
+        "On the third morning the road is empty, and the dead are buried.",
+        "Buthayna, the girl who came first, is still at the gate, counting camels. Her parents aren't coming now. The last caravan for Kufa leaves today, and she may have an uncle there."
+      ],
+      "extra": [
+        {
+          "if": "truth_told",
+          "first": true,
+          "text": [
+            "Thurayya's clan has put a ring of stones round the mound."
+          ]
+        },
+        {
+          "if": "dug_silent, !truth_told",
+          "first": true,
+          "text": [
+            "The new channel is running. You can't look at Thurayya."
+          ]
+        },
+        {
+          "if": "not_dug, !truth_told, !dug_silent",
+          "first": true,
+          "text": [
+            "Anas won't walk past the tamarisk any more."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Keep her. She's one of us now",
+          "fx": {
+            "family": 1,
+            "station": -1
+          },
+          "set": [
+            "child",
+            "child_kept"
+          ],
+          "out": [
+            "For weeks she asks permission before she eats. You don't mention the uncle, who may be looking for her."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“That makes eight,” she says, already shortening a dress."
+            ]
+          }
+        },
+        {
+          "label": "Send her to find her uncle",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "child_sent"
+          ],
+          "out": [
+            "You teach her the name of every station on the way. She turns round once. You wave her on."
+          ],
+          "react": {
+            "who": "Your sister Lubna",
+            "say": [
+              "“You asked everyone except her.”"
+            ]
+          }
+        },
+        {
+          "label": "Ask her what she wants",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "child",
+            "child_asked"
+          ],
+          "out": [
+            "She wants to wait at the gate, in case they come. So you let her. Mother says it's cruel to let her hope."
+          ],
+          "react": {
+            "who": "Buthayna",
+            "say": [
+              "“How long is a person allowed to wait?”"
+            ]
+          }
+        }
+      ],
+      "next": "c4_history"
+    },
+    "c4_history": {
+      "chapter": 4,
+      "kind": "history",
+      "title": "What really happened, 847",
+      "text": [
+        "True: in 847 the pilgrims were struck by thirst over four stations on their way home. One drink cost several gold dinars, and many people died. In those years armies really did hunt the desert tribes.",
+        "Made up: Athla, and what happened there."
+      ],
+      "sources": [
+        {
+          "name": "Al-Tabari, History, the years 230 to 232 (Arabic)",
+          "url": "https://raw.githubusercontent.com/OpenITI/0325AH/master/data/0310Tabari/0310Tabari.Tarikh/0310Tabari.Tarikh.Shamela0009783BK1-ara1.mARkdown"
+        },
+        {
+          "name": "Ibn Rusta, al-A'laq al-nafisa, the road from Kufa to Makkah (Arabic)",
+          "url": "https://raw.githubusercontent.com/OpenITI/0300AH/master/data/0300IbnRusta/0300IbnRusta.AclaqNafisa/0300IbnRusta.AclaqNafisa.Masaha004394-ara1"
+        }
+      ],
+      "next": "c4_recap"
+    },
+    "c4_recap": {
+      "chapter": 4,
+      "kind": "recap",
+      "title": "After the thirst",
+      "text": [
+        "That winter it rains for nine days, as if nothing had happened."
+      ],
+      "extra": [
+        {
+          "if": "child_kept",
+          "text": [
+            "Buthayna doesn't ask before she eats any more. Yesterday she took the last date."
+          ]
+        },
+        {
+          "if": "child_sent, !child_kept",
+          "text": [
+            "A letter comes from Kufa: the uncle's been found. Buthayna asks who's counting the camels."
+          ]
+        },
+        {
+          "if": "child_asked, !child_kept, !child_sent",
+          "text": [
+            "Buthayna calls out the number of camels at the gate. She's never wrong."
+          ]
+        },
+        {
+          "if": "gran_told",
+          "text": [
+            "Your grandmother and Umm Jabir meet every Friday now, to argue about everything."
+          ]
+        },
+        {
+          "if": "truth_told, !gran_told",
+          "text": [
+            "Father has agreed to pay Thurayya's clan for the four deaths. It'll take eleven years."
+          ]
+        },
+        {
+          "if": "dug_silent, !gran_told, !truth_told",
+          "text": [
+            "Thurayya asks how you knew there was water there. You say that Anas found it."
+          ]
+        },
+        {
+          "if": "nasr_debt, !gran_told, !truth_told, !dug_silent",
+          "text": [
+            "You've had lentils eleven ways. You've had some of them twice."
+          ]
+        },
+        {
+          "if": "nasr_seized, !gran_told, !truth_told, !dug_silent, !nasr_debt",
+          "text": [
+            "Abu Nasr tells everyone in Kufa who stood aside that night. He uses your name."
+          ]
+        },
+        {
+          "if": "nasr_sells, !gran_told, !truth_told, !dug_silent, !nasr_debt, !nasr_seized",
+          "text": [
+            "People remember Abu Nasr's fire outside your gate, and aren't sure whose side you were on."
+          ]
+        },
+        {
+          "if": "nasr_word | camels_dry | stand_drank | fallen_drank, !gran_told, !truth_told, !dug_silent, !nasr_debt, !nasr_seized, !nasr_sells",
+          "text": [
+            "People on the road say nobody could have saved them all."
+          ]
+        }
+      ],
+      "next": "c5_ask",
+      "views": [
+        {
+          "who": "At home",
+          "say": [
+            {
+              "if": "cf_told",
+              "text": [
+                "The trunk's empty. Mother asks how you are, and waits."
+              ]
+            },
+            {
+              "if": "cf_day",
+              "text": [
+                "They still talk about the day you burned the lentils."
+              ]
+            },
+            {
+              "if": "cf_month",
+              "text": [
+                "Mother's back from Kufa, with new shoes for everyone."
+              ]
+            },
+            {
+              "if": "ws_told",
+              "text": [
+                "Mother knows one thing more. She's waiting for the others."
+              ]
+            },
+            {
+              "if": "ws_hush",
+              "text": [
+                "Lubna smiles at you very politely."
+              ]
+            },
+            {
+              "if": "ws_burn",
+              "text": [
+                "There's a bit of burnt cloth left in the lamp."
+              ]
+            },
+            {
+              "if": "ww_rest",
+              "text": [
+                "Somebody else held the rope for a week. Nobody drowned."
+              ]
+            },
+            {
+              "if": "ww_nap",
+              "text": [
+                "Anas guards your naps, and tells no one."
+              ]
+            },
+            {
+              "if": "ww_fine",
+              "text": [
+                "“I'm fine” has become a family joke."
+              ]
+            },
+            {
+              "if": "family>=7",
+              "text": [
+                "They talk it over while they wash up."
+              ]
+            },
+            {
+              "if": "family>=4",
+              "text": [
+                "Nobody talks about it."
+              ]
+            },
+            {
+              "text": [
+                "You eat standing up, alone."
+              ]
+            }
+          ]
+        },
+        {
+          "who": "On the road",
+          "say": [
+            {
+              "if": "cg_bread",
+              "text": [
+                "The stones on the hill are a bread oven now."
+              ]
+            },
+            {
+              "if": "cg_stand",
+              "text": [
+                "They talk about the girl who stood there and answered everyone."
+              ]
+            },
+            {
+              "if": "cg_night",
+              "text": [
+                "The stones are gone. Everybody knows who moved them."
+              ]
+            },
+            {
+              "if": "cs_shut",
+              "text": [
+                "“They made us wait outside. The water's clean, though.”"
+              ]
+            },
+            {
+              "if": "cs_night",
+              "text": [
+                "“That whole family has the same scraped knuckles.”"
+              ]
+            },
+            {
+              "if": "cs_ask",
+              "text": [
+                "Thurayya's clan mentions the mending every single day."
+              ]
+            },
+            {
+              "if": "guests>=7",
+              "text": [
+                "“They gave us all they had.”"
+              ]
+            },
+            {
+              "if": "guests>=4",
+              "text": [
+                "“They did what they could.”"
+              ]
+            },
+            {
+              "text": [
+                "“We don't blame them,” they say, often."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "c5_ask": {
+      "chapter": 5,
+      "place": "room",
+      "sky": "day",
+      "title": "Asked in daylight",
+      "text": [
+        "You're twenty-one, and this time they ask you themselves, with Father listening. Dirar, Thurayya's brother, has named a well after you. “I like it when you ask me things,” he says.",
+        "“I'd like to keep being wrong in front of you,” says Idris, the well measurer. He has a house in Kufa. Nobody's hurrying you."
+      ],
+      "extra": [
+        {
+          "if": "dirar_taken",
+          "first": true,
+          "text": [
+            "You sent Dirar to prison for two years. “You were saving Athla,” he says."
+          ]
+        },
+        {
+          "if": "dirar_free, truth_told, !dirar_taken",
+          "first": true,
+          "text": [
+            "Dirar came home last year. “You told us the truth,” he says."
+          ]
+        },
+        {
+          "if": "dirar_free, dug_silent, !dirar_taken, !dirar_free | !truth_told",
+          "first": true,
+          "text": [
+            "Dirar came home last year. You haven't told him about the mound."
+          ]
+        },
+        {
+          "if": "fallen_drank, !dirar_taken, !dirar_free | !truth_told, !dirar_free | !dug_silent",
+          "first": true,
+          "text": [
+            "Dirar's back from the hills. Idris tells everyone you saved him with a spoon."
+          ]
+        },
+        {
+          "if": "hear_none, !dirar_taken, !dirar_free | !truth_told, !dirar_free | !dug_silent, !fallen_drank",
+          "first": true,
+          "text": [
+            "Dirar's home from the hills. Last time, you told them both, “Not this year.”"
+          ]
+        },
+        {
+          "if": "!dirar_taken, !dirar_free | !truth_told, !dirar_free | !dug_silent, !fallen_drank, !hear_none",
+          "first": true,
+          "text": [
+            "Dirar came home from the hills last year, thin, with a limp."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Your friend Thurayya",
+          "thing": "saddle",
+          "say": [
+            "“Don't marry my brother to be kind, or Idris to get away,” she says. “And if you marry nobody, I'll have company.”"
+          ],
+          "set": [
+            "asked_thurayya5"
+          ]
+        },
+        {
+          "who": "Your grandmother",
+          "thing": "spindle",
+          "say": [
+            "“When they're wrong, Dirar mends something and Idris writes three pages,” she says. “You could live with either. Or neither.”"
+          ],
+          "set": [
+            "asked_gran5"
+          ]
+        },
+        {
+          "who": "Your mother",
+          "thing": "lamp",
+          "say": [
+            "“I married for love and got a desert,” she says. “I've regretted the desert. Never the other part.”"
+          ],
+          "set": [
+            "asked_mother5"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Say yes to Dirar",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "wed_dirar"
+          ],
+          "out": [
+            "Thurayya screams so loudly that the goats run off. Mother holds your face. You know she's thinking of Kufa."
+          ],
+          "react": {
+            "who": "Dirar",
+            "say": [
+              "“Good,” he says, and has to sit down."
+            ]
+          },
+          "next": "c5_terms_d"
+        },
+        {
+          "label": "Say yes to Idris",
+          "fx": {
+            "family": 1,
+            "guests": -1
+          },
+          "set": [
+            "wed_idris"
+          ],
+          "out": [
+            "He trips over the step on his way out. In the tents they're polite about it. They'd hoped for something else."
+          ],
+          "react": {
+            "who": "Idris",
+            "say": [
+              "“I had a speech ready, and it was terrible.”"
+            ]
+          },
+          "next": "c5_terms_i"
+        },
+        {
+          "label": "Say no to both",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "wed_none"
+          ],
+          "out": [
+            "There's nothing wrong with either of them. But when you picture yourself in ten years, nobody's missing. You can always look again."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“I didn't know a person could say that.”"
+            ]
+          },
+          "next": "c5_alone"
+        }
+      ],
+      "enter": [
+        {
+          "clear": [
+            "cf_told",
+            "cf_day",
+            "cf_month",
+            "cg_bread",
+            "cg_stand",
+            "cg_night",
+            "cs_shut",
+            "cs_night",
+            "cs_ask",
+            "ws_told",
+            "ws_hush",
+            "ws_burn",
+            "ww_rest",
+            "ww_nap",
+            "ww_fine"
+          ]
+        }
+      ]
+    },
+    "c5_terms_d": {
+      "chapter": 5,
+      "place": "court",
+      "sky": "dusk",
+      "title": "One condition",
+      "text": [
+        "The marriage contract is being written. You may ask for one condition in it, and Dirar promises to keep it.",
+        "He lives in a tent. You live at Athla. “Ask,” he says. “I dig wells. I'm used to hard ground.”"
+      ],
+      "choices": [
+        {
+          "label": "“I keep my work at the cistern.”",
+          "fx": {
+            "station": 1,
+            "guests": -1
+          },
+          "set": [
+            "kept_work"
+          ],
+          "out": [
+            "So he moves into your house, and his clan loses its best well digger. His aunts have a lot to say about it."
+          ],
+          "react": {
+            "who": "Dirar",
+            "say": [
+              "“I've read it twice, and it's nice and short.”"
+            ]
+          },
+          "next": "c5_pour"
+        },
+        {
+          "label": "“We live in the tents, close by.”",
+          "fx": {
+            "guests": 2,
+            "family": -1
+          },
+          "set": [
+            "in_tents"
+          ],
+          "out": [
+            "At night you hear goats now. Each dawn you walk back to count the knots. At home, Mother leaves your bed made."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“It's only a mile,” she says, every evening."
+            ]
+          },
+          "next": "c5_pour"
+        },
+        {
+          "label": "“Your clan drinks here as family.”",
+          "fx": {
+            "guests": 2,
+            "station": -2
+          },
+          "set": [
+            "clan_family"
+          ],
+          "out": [
+            "No more asking, and no more waiting in line. It also means four hundred animals, every day, for ever."
+          ],
+          "react": {
+            "who": "Umm Jabir, Thurayya's grandmother",
+            "say": [
+              "“I only came to bargain for half of that.”"
+            ]
+          },
+          "next": "c5_pour"
+        }
+      ]
+    },
+    "c5_terms_i": {
+      "chapter": 5,
+      "place": "court",
+      "sky": "dusk",
+      "title": "One condition",
+      "text": [
+        "The marriage contract is being written. You may ask for one condition in it, and Idris promises to keep it.",
+        "His work is in Kufa, and yours is here. “I've made a few plans,” he says. He's made seven. In one of them you both live on a camel."
+      ],
+      "choices": [
+        {
+          "label": "“I keep my work at the cistern.”",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "kept_work"
+          ],
+          "out": [
+            "He agrees at once, and will ride back and forth. Mother had already picked the street in Kufa where you'd live."
+          ],
+          "react": {
+            "who": "Idris",
+            "say": [
+              "“I'm better in letters anyway.”"
+            ]
+          },
+          "next": "c5_pour"
+        },
+        {
+          "label": "“We spend winters in Kufa, with Father.”",
+          "fx": {
+            "family": 2,
+            "station": -1
+          },
+          "set": [
+            "moved_out",
+            "doctor"
+          ],
+          "out": [
+            "In Kufa a doctor helps one of Father's eyes. For the first time in years, he sees you properly. Meanwhile, at Athla, the wall cracks."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“Oh,” he says, “you look like my mother.”"
+            ]
+          },
+          "next": "c5_pour"
+        },
+        {
+          "label": "“You never speak for me.”",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "own_voice"
+          ],
+          "out": [
+            "Idris asks for the pen, and writes it himself, twice as large. Soon people on the road come to you, and not to your father."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“Your mother never needed that in writing,” he says, hurt."
+            ]
+          },
+          "next": "c5_pour"
+        }
+      ]
+    },
+    "c5_alone": {
+      "chapter": 5,
+      "place": "cistern",
+      "sky": "dusk",
+      "title": "What you want instead",
+      "text": [
+        "That evening Father comes down the cistern steps, feeling for each one with his foot.",
+        "“You've told us what you don't want,” he says. “So what do you want?” You've done his work for six years. Your name isn't on any paper."
+      ],
+      "choices": [
+        {
+          "label": "“Write me down as your deputy.”",
+          "fx": {
+            "station": 2,
+            "family": -1
+          },
+          "set": [
+            "kept_work",
+            "a_deputy"
+          ],
+          "out": [
+            "Mother writes it that same night. Mus'ab reads it, and puts it back. Then he goes up to the roof alone."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“I should have done that years ago.”"
+            ]
+          },
+          "next": "c5_pour"
+        },
+        {
+          "label": "“I want to do this with Thurayya.”",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "a_friend"
+          ],
+          "out": [
+            "She comes at dawn, late, with her own rope and her own opinions. Mother wonders aloud whose house this is."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“So we don't get husbands, we get a cistern?”"
+            ]
+          },
+          "next": "c5_pour"
+        },
+        {
+          "label": "“A room of my own, and a door.”",
+          "fx": {
+            "station": -1,
+            "family": 1,
+            "worn": -2
+          },
+          "set": [
+            "a_room"
+          ],
+          "out": [
+            "You sleep until the sun is up, for the first time since you were fifteen. Nobody checks the knots that day."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Now I want one too.”"
+            ]
+          },
+          "next": "c5_pour"
+        }
+      ]
+    },
+    "c5_pour": {
+      "chapter": 5,
+      "kind": "plan",
+      "pour": true,
+      "place": "court",
+      "sky": "day",
+      "title": "The burning wind",
+      "enter": [
+        {
+          "fx": {
+            "family": -1,
+            "station": -1
+          }
+        }
+      ],
+      "text": [
+        "A burning wind has cracked your walls and killed the wheat in Iraq. There's hardly any bread to buy.",
+        "Thurayya's clan has planted millet. With water, it could feed you all next winter. But pilgrims are at the gate today. And your grandmother, very old now, wants a jug for her tamarisk."
+      ],
+      "extra": [
+        {
+          "if": "kept_work",
+          "first": true,
+          "text": [
+            "It's your first summer as the one people ask for."
+          ]
+        },
+        {
+          "if": "in_tents, !kept_work",
+          "first": true,
+          "text": [
+            "At dawn you walk over from the tents, smelling of goats."
+          ]
+        },
+        {
+          "if": "moved_out, !kept_work, !in_tents",
+          "first": true,
+          "text": [
+            "You're home from Kufa for the summer. The cistern smells the same."
+          ]
+        },
+        {
+          "if": "clan_family, !kept_work, !in_tents, !moved_out",
+          "first": true,
+          "text": [
+            "Four hundred of the clan's animals drink here every day now."
+          ]
+        },
+        {
+          "if": "own_voice, !kept_work, !in_tents, !moved_out, !clan_family",
+          "first": true,
+          "text": [
+            "People ask for you by name this summer."
+          ]
+        },
+        {
+          "if": "a_friend, !kept_work, !in_tents, !moved_out, !clan_family, !own_voice",
+          "first": true,
+          "text": [
+            "Thurayya is late again. You've started without her."
+          ]
+        },
+        {
+          "if": "a_room, !kept_work, !in_tents, !moved_out, !clan_family, !own_voice, !a_friend",
+          "first": true,
+          "text": [
+            "You've slept well all month. You'd forgotten what that's like."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "label": "The millet",
+          "about": "Next winter's bread, if it lives.",
+          "pot": "#7d8f69",
+          "want": 3,
+          "fx": {
+            "family": 2,
+            "station": 1
+          },
+          "set": [
+            "barley"
+          ],
+          "out": [
+            "The millet stands up again. The clan promises you a third of it."
+          ],
+          "some": {
+            "fx": {
+              "family": -1
+            },
+            "out": [
+              "Half the millet lives."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -2,
+              "guests": -1
+            },
+            "set": [
+              "barley_dry"
+            ],
+            "out": [
+              "By morning you can hear the dry millet rustle."
+            ]
+          }
+        },
+        {
+          "label": "The pilgrims",
+          "about": "Hungry and thirsty, on their way to Makkah.",
+          "pot": "#b5623c",
+          "want": 2,
+          "fx": {
+            "guests": 2
+          },
+          "set": [
+            "pil5"
+          ],
+          "out": [
+            "The pilgrims drink, and share their last dates with Anas."
+          ],
+          "some": {
+            "fx": {
+              "guests": -1
+            },
+            "out": [
+              "The pilgrims get half, and thank you for half."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "pil5_dry"
+            ],
+            "out": [
+              "“They told us Athla was different,” a pilgrim says."
+            ]
+          }
+        },
+        {
+          "label": "The tamarisk",
+          "about": "It doesn't need it. Your grandmother does.",
+          "pot": "#8a6fa8",
+          "want": 1,
+          "fx": {
+            "family": 1
+          },
+          "set": [
+            "tree5"
+          ],
+          "out": [
+            "The tamarisk didn't need it. Your grandmother did. She watches every drop."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "You bring your grandmother a cup, and she pours it out."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -1
+            },
+            "set": [
+              "tree5_dry"
+            ],
+            "out": [
+              "Your grandmother gives the tamarisk her own drinking water instead."
+            ]
+          }
+        }
+      ],
+      "react": [
+        {
+          "if": "tree5_dry",
+          "who": "Your grandmother",
+          "say": [
+            "“I wasn't thirsty anyway.”"
+          ]
+        },
+        {
+          "if": "barley_dry",
+          "who": "Your friend Thurayya",
+          "say": [
+            "“I suppose you can't see next winter from your roof.”"
+          ]
+        },
+        {
+          "who": "Your brother Mus'ab",
+          "say": [
+            "“I could never do this part, the choosing.”"
+          ]
+        }
+      ],
+      "next": "c5_book"
+    },
+    "c5_book": {
+      "chapter": 5,
+      "place": "court",
+      "sky": "day",
+      "title": "The inspector",
+      "text": [
+        "An inspector comes from the road office, which pays Athla to look after two cisterns. “I see one,” he says. Abu Nasr, the water seller, has complained. He wants your station.",
+        "Somebody has to sign the book, and the writing's too small for Father. If it's false, whoever signed takes the blame."
+      ],
+      "extra": [
+        {
+          "if": "dug, !wed_idris",
+          "text": [
+            "The inspector peers under the tamarisk. “That,” he says, “is a hole with water.”"
+          ]
+        },
+        {
+          "if": "pil5_dry",
+          "first": true,
+          "text": [
+            "Someone on the road has met the pilgrims you sent away."
+          ]
+        },
+        {
+          "if": "barley, !pil5_dry",
+          "first": true,
+          "text": [
+            "The millet is so green you can smell it from the yard."
+          ]
+        },
+        {
+          "if": "pil5 | tree5, !pil5_dry, !barley",
+          "first": true,
+          "text": [
+            "The last pilgrims have gone. For an hour it's quiet."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "Your husband Idris has reported one cistern, twice. Nobody at the office reads him."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Sign it: two cisterns",
+          "fx": {
+            "station": 2,
+            "guests": -1,
+            "secrets": 2
+          },
+          "set": [
+            "count_two"
+          ],
+          "out": [
+            "You've never seen your name in a book before. It looks good there, right under your grandfather's."
+          ],
+          "react": {
+            "who": "The inspector",
+            "say": [
+              "“You even have your grandfather's handwriting.”"
+            ]
+          }
+        },
+        {
+          "label": "Tell him everything",
+          "fx": {
+            "guests": 1,
+            "station": -2,
+            "secrets": -2
+          },
+          "set": [
+            "count_true"
+          ],
+          "out": [
+            "It takes an hour. Then he cuts Athla's pay by half, and writes that the family reported it themselves."
+          ],
+          "react": {
+            "who": "The inspector",
+            "say": [
+              "“Nobody has ever told me anything before.”"
+            ]
+          }
+        },
+        {
+          "label": "Ask Mus'ab to sign for two",
+          "fx": {
+            "station": 1,
+            "family": -2
+          },
+          "set": [
+            "count_brother"
+          ],
+          "out": [
+            "Your brother signs, because you asked. Now he's the one they'd blame. He makes jokes at supper, and nobody laughs."
+          ],
+          "react": {
+            "who": "Your brother Mus'ab",
+            "say": [
+              "“I didn't read it, so don't tell me.”"
+            ]
+          }
+        }
+      ],
+      "next": "c5_grave"
+    },
+    "c5_grave": {
+      "chapter": 5,
+      "place": "room",
+      "sky": "night",
+      "title": "Beside the four",
+      "text": [
+        "It's autumn. Your grandmother is seventy-six, and she won't get up again. “Bury me by the mound,” she says. “Next to the four.”",
+        "They're the clan's dead, not hers. She's the one who knew, and kept quiet. She's looking at you."
+      ],
+      "extra": [
+        {
+          "if": "gran_told",
+          "first": true,
+          "text": [
+            "Umm Jabir has moved in with your grandmother. They argue all day."
+          ]
+        },
+        {
+          "if": "truth_told, !gran_told",
+          "first": true,
+          "text": [
+            "Umm Jabir, Thurayya's grandmother, comes every day and sits by the door."
+          ]
+        },
+        {
+          "if": "count_true, !gran_told, !truth_told",
+          "first": true,
+          "text": [
+            "The inspector knows everything now. Thurayya's clan still doesn't."
+          ]
+        },
+        {
+          "if": "count_two | count_brother, !gran_told, !truth_told, !count_true",
+          "first": true,
+          "text": [
+            "The book is signed. Thurayya's clan still doesn't know."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Ask Umm Jabir, Thurayya's grandmother",
+          "fx": {
+            "guests": 1,
+            "family": -1
+          },
+          "set": [
+            "grave_asked",
+            "truth_told"
+          ],
+          "out": [
+            "“At the edge,” says Umm Jabir at last. “Near enough to hear us. Far enough to be sorry.” Your grandmother laughs. Four days later, she dies."
+          ],
+          "react": {
+            "who": "Umm Jabir",
+            "say": [
+              "“She always did take up too much room.”"
+            ]
+          },
+          "outIf": [
+            {
+              "if": "!truth_told",
+              "fx": {
+                "guests": -1
+              },
+              "text": [
+                "First you'd had to tell Umm Jabir how her husband died. She was silent for two days."
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Promise her, whatever the clan says",
+          "if": "truth_told",
+          "fx": {
+            "family": 1,
+            "guests": -2
+          },
+          "set": [
+            "grave_promised"
+          ],
+          "out": [
+            "She dies holding your hand. You bury her by the mound. Umm Jabir watches from the ridge, and stays away for a month."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“She'd have been pleased, and she'd have been wrong.”"
+            ]
+          }
+        },
+        {
+          "label": "Promise her, and hide the reason",
+          "if": "!truth_told",
+          "fx": {
+            "family": 1,
+            "guests": -1,
+            "secrets": 2
+          },
+          "set": [
+            "grave_hidden"
+          ],
+          "out": [
+            "She dies holding your hand. You bury her by the mound. “Why here?” asks Thurayya. You say that she loved the tree."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“She was always so kind to us.”"
+            ]
+          }
+        },
+        {
+          "label": "“No. That place is theirs.”",
+          "fx": {
+            "station": 1,
+            "family": -2
+          },
+          "set": [
+            "grave_hill"
+          ],
+          "out": [
+            "She nods. When she dies, you bury her up on the hill, above the tree. Father doesn't speak to you for two weeks."
+          ],
+          "react": {
+            "who": "Your grandmother, that evening",
+            "say": [
+              "“You're harder than I was, and that's good.”"
+            ]
+          }
+        }
+      ],
+      "next": "c5_recap"
+    },
+    "c5_recap": {
+      "chapter": 5,
+      "kind": "recap",
+      "title": "An empty doorway",
+      "text": [
+        "Every evening you take out her cup. Four small pours, as she did, and one for her."
+      ],
+      "extra": [
+        {
+          "if": "grave_asked",
+          "text": [
+            "Umm Jabir does the fifth one herself. She says you do it wrong."
+          ]
+        },
+        {
+          "if": "grave_promised, !grave_asked",
+          "text": [
+            "Umm Jabir has started speaking to you again, mostly about the weather."
+          ]
+        },
+        {
+          "if": "grave_hidden, !grave_asked, !grave_promised",
+          "text": [
+            "You look over your shoulder before you pour."
+          ]
+        },
+        {
+          "if": "grave_hill, !grave_asked, !grave_promised, !grave_hidden",
+          "text": [
+            "From her hill you can see the whole road. She'd have complained about the wind."
+          ]
+        },
+        {
+          "if": "barley",
+          "text": [
+            "The millet comes in. You have bread when half the road has none."
+          ]
+        },
+        {
+          "if": "count_brother, !barley",
+          "text": [
+            "Mus'ab wakes up whenever a horse stops at the gate."
+          ]
+        },
+        {
+          "if": "count_true, !barley, !count_brother",
+          "text": [
+            "You live on half the pay now. Mother says she's never slept so well."
+          ]
+        },
+        {
+          "if": "wed_dirar, !barley, !count_brother, !count_true",
+          "text": [
+            "Dirar has mended everything in the yard. He's started on it again."
+          ]
+        },
+        {
+          "if": "wed_idris, !barley, !count_brother, !count_true, !wed_dirar",
+          "text": [
+            "Idris has written you a poem about your cistern. It's terrible. You know it by heart."
+          ]
+        },
+        {
+          "if": "wed_none, !barley, !count_brother, !count_true, !wed_dirar, !wed_idris",
+          "text": [
+            "Nobody asks you about marriage now. They ask you about everything else."
+          ]
+        }
+      ],
+      "next": "c6_pour",
+      "views": [
+        {
+          "who": "At home",
+          "say": [
+            {
+              "if": "cf_told",
+              "text": [
+                "The trunk's empty. Mother asks how you are, and waits."
+              ]
+            },
+            {
+              "if": "cf_day",
+              "text": [
+                "They still talk about the day you burned the lentils."
+              ]
+            },
+            {
+              "if": "cf_month",
+              "text": [
+                "Mother's back from Kufa, with new shoes for everyone."
+              ]
+            },
+            {
+              "if": "ws_told",
+              "text": [
+                "Mother knows one thing more. She's waiting for the others."
+              ]
+            },
+            {
+              "if": "ws_hush",
+              "text": [
+                "Lubna smiles at you very politely."
+              ]
+            },
+            {
+              "if": "ws_burn",
+              "text": [
+                "There's a bit of burnt cloth left in the lamp."
+              ]
+            },
+            {
+              "if": "ww_rest",
+              "text": [
+                "Somebody else held the rope for a week. Nobody drowned."
+              ]
+            },
+            {
+              "if": "ww_nap",
+              "text": [
+                "Anas guards your naps, and tells no one."
+              ]
+            },
+            {
+              "if": "ww_fine",
+              "text": [
+                "“I'm fine” has become a family joke."
+              ]
+            },
+            {
+              "if": "family>=7",
+              "text": [
+                "Somebody still sets your grandmother's place at supper."
+              ]
+            },
+            {
+              "if": "family>=4",
+              "text": [
+                "They're sad in different rooms."
+              ]
+            },
+            {
+              "text": [
+                "Nobody asks where you've been."
+              ]
+            }
+          ]
+        },
+        {
+          "who": "On the road",
+          "say": [
+            {
+              "if": "cg_bread",
+              "text": [
+                "The stones on the hill are a bread oven now."
+              ]
+            },
+            {
+              "if": "cg_stand",
+              "text": [
+                "They talk about the girl who stood there and answered everyone."
+              ]
+            },
+            {
+              "if": "cg_night",
+              "text": [
+                "The stones are gone. Everybody knows who moved them."
+              ]
+            },
+            {
+              "if": "cs_shut",
+              "text": [
+                "“They made us wait outside. The water's clean, though.”"
+              ]
+            },
+            {
+              "if": "cs_night",
+              "text": [
+                "“That whole family has the same scraped knuckles.”"
+              ]
+            },
+            {
+              "if": "cs_ask",
+              "text": [
+                "Thurayya's clan mentions the mending every single day."
+              ]
+            },
+            {
+              "if": "guests>=7",
+              "text": [
+                "“Ask for Rayya.”"
+              ]
+            },
+            {
+              "if": "guests>=4",
+              "text": [
+                "“A bit of water, and good hearts.”"
+              ]
+            },
+            {
+              "text": [
+                "“Bring your own.”"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "c6_pour": {
+      "chapter": 6,
+      "kind": "plan",
+      "pour": true,
+      "place": "court",
+      "sky": "dawn",
+      "title": "Make way",
+      "enter": [
+        {
+          "clear": [
+            "cf_told",
+            "cf_day",
+            "cf_month",
+            "cg_bread",
+            "cg_stand",
+            "cg_night",
+            "cs_shut",
+            "cs_night",
+            "cs_ask",
+            "ws_told",
+            "ws_hush",
+            "ws_burn",
+            "ww_rest",
+            "ww_nap",
+            "ww_fine"
+          ]
+        },
+        {
+          "fx": {
+            "guests": -1
+          }
+        }
+      ],
+      "text": [
+        "You're twenty-three. The caliph rules the empire, and his mother has come with a thousand camels dressed in silk. Her officer shuts your gate. “Until we leave, this water is hers,” he says.",
+        "Outside it wait the ordinary pilgrims, on foot. So does Thurayya's herd, which hasn't drunk for two days."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "first": true,
+          "text": [
+            "Your husband Dirar is mending the gate when an officer rides through it."
+          ]
+        },
+        {
+          "if": "wed_idris, !wed_dirar",
+          "first": true,
+          "text": [
+            "Your husband Idris is on the wall, trying to count a thousand camels."
+          ]
+        },
+        {
+          "if": "child, !wed_dirar, !wed_idris",
+          "first": true,
+          "text": [
+            "“A thousand and four,” says Buthayna, who still counts every camel."
+          ]
+        },
+        {
+          "if": "nasr_debt | nasr_seized | nasr_sells | nasr_word, !wed_dirar, !wed_idris, !child",
+          "first": true,
+          "text": [
+            "An officer is chasing Abu Nasr, the water seller, out of your yard."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "label": "The silk camels",
+          "about": "The grandest caravan anyone can remember.",
+          "pot": "#b5623c",
+          "want": 3,
+          "fx": {
+            "station": 2
+          },
+          "set": [
+            "royal_drank"
+          ],
+          "out": [
+            "The silk camels drink. The officer spells your name right in his book."
+          ],
+          "some": {
+            "fx": {},
+            "set": [
+              "royal_short"
+            ],
+            "out": [
+              "The silk camels get half. The officer is gracious, and counts the jugs."
+            ]
+          },
+          "none": {
+            "fx": {
+              "station": -2
+            },
+            "set": [
+              "royal_dry"
+            ],
+            "out": [
+              "The silk camels get nothing. The officer promises Athla a new keeper."
+            ]
+          }
+        },
+        {
+          "label": "Pilgrims on foot",
+          "about": "A thousand people with sore feet.",
+          "pot": "#9b8b7a",
+          "want": 3,
+          "fx": {
+            "guests": 2
+          },
+          "set": [
+            "foot_drank"
+          ],
+          "out": [
+            "The pilgrims drink. One old man laughs when water touches his feet."
+          ],
+          "some": {
+            "fx": {
+              "guests": -1
+            },
+            "out": [
+              "The water runs out halfway down the line of pilgrims. You see where."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "foot_dry"
+            ],
+            "out": [
+              "The pilgrims look at the silk, and at you, and walk on."
+            ]
+          }
+        },
+        {
+          "label": "Thurayya's herd",
+          "about": "Everything the clan owns.",
+          "pot": "#7d8f69",
+          "want": 2,
+          "fx": {
+            "guests": 1,
+            "family": 1
+          },
+          "set": [
+            "herd_drank"
+          ],
+          "out": [
+            "One of Thurayya's goats drinks beside a camel in silk."
+          ],
+          "some": {
+            "fx": {
+              "guests": -1
+            },
+            "out": [
+              "Only the mothers in Thurayya's herd drink. She picks them by name."
+            ]
+          },
+          "none": {
+            "fx": {
+              "guests": -2
+            },
+            "set": [
+              "herd_dry"
+            ],
+            "out": [
+              "“Silk must be very thirsty,” says Thurayya, and leads the herd away."
+            ]
+          }
+        },
+        {
+          "label": "Your family",
+          "about": "You've been carrying jars since dawn.",
+          "pot": "#8a6fa8",
+          "want": 1,
+          "fx": {
+            "family": 1
+          },
+          "set": [
+            "home6"
+          ],
+          "out": [
+            "Your family eats on the kitchen floor, all together, door shut."
+          ],
+          "some": {
+            "fx": {},
+            "out": [
+              "Your family shares one cup."
+            ]
+          },
+          "none": {
+            "fx": {
+              "family": -2,
+              "worn": 1
+            },
+            "set": [
+              "home6_dry"
+            ],
+            "out": [
+              "Your family goes without. Father carries a cup to a guest, and sways."
+            ]
+          }
+        }
+      ],
+      "react": [
+        {
+          "if": "royal_dry",
+          "who": "Your brother Mus'ab",
+          "say": [
+            "“You said no to a palace!” he says, delighted."
+          ]
+        },
+        {
+          "if": "foot_dry",
+          "who": "Your brother Anas",
+          "say": [
+            "He signs: guests first. Then he points at the road."
+          ]
+        },
+        {
+          "who": "Your mother",
+          "say": [
+            "“Eight years I've hated that jar.”"
+          ]
+        }
+      ],
+      "next": "c6_petition"
+    },
+    "c6_petition": {
+      "chapter": 6,
+      "place": "court",
+      "sky": "night",
+      "title": "One request",
+      "text": [
+        "At night an old steward comes with a pen. Wherever his lady stops, she grants one wish. Only one.",
+        "“Keeper, what shall I write?” he asks Father. Father turns his face to you. “Ask my daughter.” Everyone in the yard stops what they're doing."
+      ],
+      "extra": [
+        {
+          "if": "royal_dry",
+          "first": true,
+          "text": [
+            "After today, you don't expect anyone from the palace to talk to you."
+          ]
+        },
+        {
+          "if": "herd_drank | home6, !royal_dry",
+          "first": true,
+          "text": [
+            "At least some of your own people have had water today."
+          ]
+        },
+        {
+          "if": "royal_drank, !royal_dry, !herd_drank, !home6",
+          "first": true,
+          "text": [
+            "The silk camels are asleep. The officer has even smiled."
+          ]
+        }
+      ],
+      "ask": [
+        {
+          "who": "Your friend Thurayya",
+          "thing": "saddle",
+          "say": [
+            "“The army took my uncles five years ago,” she says. “I won't ask you. But I did think of it.”"
+          ],
+          "set": [
+            "asked_thurayya6"
+          ]
+        },
+        {
+          "who": "Your brother Mus'ab",
+          "thing": "sandals",
+          "say": [
+            "“If you want this place, get it in writing,” he says. “If you think it's mine, say so.” He's waiting."
+          ],
+          "set": [
+            "asked_brother6"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "“My name, as keeper of Athla.”",
+          "fx": {
+            "station": 2,
+            "family": -1
+          },
+          "set": [
+            "pet_keeper"
+          ],
+          "out": [
+            "You have to say it again, louder. Mus'ab gets up and walks away. You'd never once told him you wanted it."
+          ],
+          "react": {
+            "who": "The steward",
+            "say": [
+              "“I've written stranger things, but never one so short.”"
+            ]
+          }
+        },
+        {
+          "label": "“Bring Thurayya's uncles home.”",
+          "fx": {
+            "guests": 2,
+            "station": -1
+          },
+          "set": [
+            "pet_men"
+          ],
+          "out": [
+            "“Are they family?” he asks. “They're neighbours,” you say. Mother looks at the crack in your wall, and says nothing."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "She can't speak, so she hits your arm, hard."
+            ]
+          }
+        },
+        {
+          "label": "“A palace doctor for Father's eyes.”",
+          "if": "!doctor",
+          "fx": {
+            "family": 2,
+            "guests": -1
+          },
+          "set": [
+            "pet_doctor"
+          ],
+          "out": [
+            "Father can't speak at all. By the wall, Thurayya turns her face away. She'd hoped for something, and she'd never have said so."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“You could have had anything.”"
+            ]
+          }
+        },
+        {
+          "label": "“A stone, with four names on it.”",
+          "if": "!truth_told",
+          "fx": {
+            "guests": 2,
+            "family": -2,
+            "secrets": -3
+          },
+          "set": [
+            "pet_stone",
+            "truth_told"
+          ],
+          "out": [
+            "You say all of it, in front of everyone: who signed, and who kept quiet. You too. “Write that it's true,” says Father."
+          ],
+          "react": {
+            "who": "Umm Jabir, Thurayya's grandmother",
+            "say": [
+              "“Read me my husband's name again.”"
+            ]
+          }
+        }
+      ],
+      "next": "c6_lubna"
+    },
+    "c6_lubna": {
+      "chapter": 6,
+      "place": "road",
+      "sky": "dawn",
+      "title": "Two sandals again",
+      "text": [
+        "The silk camels are leaving. Your sister Lubna is standing among them with the basket where she keeps her stories, in Mus'ab's old sandals. She's eighteen.",
+        "A woman scholar in the caravan has read her stories, and wants to teach her. “Don't tell them until noon,” says Lubna."
+      ],
+      "extra": [
+        {
+          "if": "pet_keeper",
+          "first": true,
+          "text": [
+            "You keep hearing yourself say it: my name, as keeper."
+          ]
+        },
+        {
+          "if": "pet_men, !pet_keeper",
+          "first": true,
+          "text": [
+            "Thurayya has been singing since midnight."
+          ]
+        },
+        {
+          "if": "pet_doctor, !pet_keeper, !pet_men",
+          "first": true,
+          "text": [
+            "Father is pretending not to be excited."
+          ]
+        },
+        {
+          "if": "pet_stone, !pet_keeper, !pet_men, !pet_doctor",
+          "first": true,
+          "text": [
+            "Nobody slept. Thurayya's clan sat by the mound all night."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "Kiss her, and keep quiet until noon",
+          "fx": {
+            "station": 1,
+            "family": -1
+          },
+          "set": [
+            "lubna_gone",
+            "lubna_quiet"
+          ],
+          "out": [
+            "The sun takes a very long time. At noon you tell them. Nobody cooks that day."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Did she take a blanket?”"
+            ]
+          },
+          "outIf": [
+            {
+              "if": "brother_quiet",
+              "text": [
+                "Mother looks at you exactly as she did eight years ago."
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Wake the house to say goodbye",
+          "fx": {
+            "family": 1,
+            "station": -1
+          },
+          "set": [
+            "lubna_gone",
+            "lubna_bye"
+          ],
+          "out": [
+            "The whole royal caravan waits for one family. Father holds Lubna's face in both hands. By evening the house sounds too big."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“I always wanted this for her, and I take it back.”"
+            ]
+          }
+        },
+        {
+          "label": "“Stay one more year. We need you.”",
+          "fx": {
+            "station": 1,
+            "family": -2
+          },
+          "set": [
+            "lubna_stays"
+          ],
+          "out": [
+            "She takes off the sandals. On the way in she tells you a story, about a girl who turned into a wall."
+          ],
+          "react": {
+            "who": "Your sister Lubna",
+            "say": [
+              "“One year, and write that down.”"
+            ]
+          }
+        }
+      ],
+      "next": "c6_rope"
+    },
+    "c6_rope": {
+      "chapter": 6,
+      "place": "cistern",
+      "sky": "dawn",
+      "title": "The other end of the rope",
+      "text": [
+        "Three days after the silk camels left, at dawn, the family is waiting on the cistern steps. Father's holding the rope.",
+        "“My father never said out loud how he got this place,” he says. “So let's say this out loud. Who has it?” Everyone looks at Mus'ab. Then everyone looks at you."
+      ],
+      "extra": [
+        {
+          "if": "lubna_gone",
+          "first": true,
+          "text": [
+            "Lubna's gone. Last night nobody told a story at supper."
+          ]
+        },
+        {
+          "if": "lubna_stays, !lubna_gone",
+          "first": true,
+          "text": [
+            "Lubna is still here. She isn't speaking to you."
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "“I have it.”",
+          "fx": {
+            "station": 2,
+            "family": -1
+          },
+          "set": [
+            "rope_me"
+          ],
+          "out": [
+            "You tell Mus'ab to his face: you've wanted it since that morning with the sandals. He stands there, counting back the years."
+          ],
+          "react": {
+            "who": "Your brother Mus'ab",
+            "say": [
+              "“You should have said, I'd have given it to you!”"
+            ]
+          }
+        },
+        {
+          "label": "Put it in Mus'ab's hands",
+          "fx": {
+            "family": 2,
+            "station": -1
+          },
+          "set": [
+            "rope_brother"
+          ],
+          "out": [
+            "He takes it as if it were asleep. It's the thing you want most, and you tell him so."
+          ],
+          "react": {
+            "who": "Your brother Mus'ab",
+            "say": [
+              "“You'll still tell me when I'm wrong?”"
+            ]
+          }
+        },
+        {
+          "label": "Give Thurayya the other end",
+          "fx": {
+            "guests": 2,
+            "family": -1
+          },
+          "set": [
+            "rope_shared"
+          ],
+          "out": [
+            "Four of her people lie buried beside it. If anyone has paid for this place, they have. Now it has two keepers. Father isn't sure that's allowed."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“Do I have to be nice to travellers now?”"
+            ]
+          }
+        }
+      ],
+      "next": "c6_history"
+    },
+    "c6_history": {
+      "chapter": 6,
+      "kind": "history",
+      "title": "What's left of it",
+      "text": [
+        "True: the caliph's mother did go on the Hajj in 851. Some marriage contracts from the 800s still exist, some with conditions that protect the wife. You can still visit cisterns along the road.",
+        "Not known: how many women kept wells. Hardly anyone wrote it down."
+      ],
+      "sources": [
+        {
+          "name": "Al-Tabari, History, the year 236 (Arabic)",
+          "url": "https://raw.githubusercontent.com/OpenITI/0325AH/master/data/0310Tabari/0310Tabari.Tarikh/0310Tabari.Tarikh.Shamela0009783BK1-ara1.mARkdown"
+        },
+        {
+          "name": "Dridi and Roiland, women's marriage contracts in medieval Islam, Hawwa 17 (French)",
+          "url": "https://shs.hal.science/halshs-02390890v1"
+        }
+      ],
+      "next": "c6_recap"
+    },
+    "c6_recap": {
+      "chapter": 6,
+      "kind": "recap",
+      "title": "The answer from the palace",
+      "text": [
+        "In winter a rider brings a small sealed packet from the palace."
+      ],
+      "extra": [
+        {
+          "if": "pet_keeper",
+          "text": [
+            "“Athla is kept by Rayya,” it says, whoever's holding the rope. Mother reads it aloud four times."
+          ]
+        },
+        {
+          "if": "pet_men, !pet_keeper",
+          "text": [
+            "It frees two prisoners. In spring, two thin men walk over the ridge."
+          ]
+        },
+        {
+          "if": "pet_doctor, !pet_keeper, !pet_men",
+          "text": [
+            "It's the name of a doctor. In spring, Father looks at you for a long time, with one eye."
+          ]
+        },
+        {
+          "if": "pet_stone, !pet_keeper, !pet_men, !pet_doctor",
+          "text": [
+            "It's money for a stone. Umm Jabir can't read, but her finger knows which name is his."
+          ]
+        },
+        {
+          "if": "rope_me",
+          "text": [
+            "You call out the number each dawn. You like how it sounds."
+          ]
+        },
+        {
+          "if": "rope_brother, !rope_me",
+          "text": [
+            "Mus'ab calls out the number each dawn. You lie in bed and check it."
+          ]
+        },
+        {
+          "if": "rope_shared, !rope_me, !rope_brother",
+          "text": [
+            "Thurayya has been on time once. She woke the whole house to say so."
+          ]
+        }
+      ],
+      "next": "c6_end",
+      "views": [
+        {
+          "who": "At home",
+          "say": [
+            {
+              "if": "cf_told",
+              "text": [
+                "The trunk's empty. Mother asks how you are, and waits."
+              ]
+            },
+            {
+              "if": "cf_day",
+              "text": [
+                "They still talk about the day you burned the lentils."
+              ]
+            },
+            {
+              "if": "cf_month",
+              "text": [
+                "Mother's back from Kufa, with new shoes for everyone."
+              ]
+            },
+            {
+              "if": "ws_told",
+              "text": [
+                "Mother knows one thing more. She's waiting for the others."
+              ]
+            },
+            {
+              "if": "ws_hush",
+              "text": [
+                "Lubna smiles at you very politely."
+              ]
+            },
+            {
+              "if": "ws_burn",
+              "text": [
+                "There's a bit of burnt cloth left in the lamp."
+              ]
+            },
+            {
+              "if": "ww_rest",
+              "text": [
+                "Somebody else held the rope for a week. Nobody drowned."
+              ]
+            },
+            {
+              "if": "ww_nap",
+              "text": [
+                "Anas guards your naps, and tells no one."
+              ]
+            },
+            {
+              "if": "ww_fine",
+              "text": [
+                "“I'm fine” has become a family joke."
+              ]
+            },
+            {
+              "if": "family>=7",
+              "text": [
+                "Supper goes on until the lamp runs out."
+              ]
+            },
+            {
+              "if": "family>=4",
+              "text": [
+                "They're fond of you, a little carefully."
+              ]
+            },
+            {
+              "text": [
+                "There are more cups than people."
+              ]
+            }
+          ]
+        },
+        {
+          "who": "On the road",
+          "say": [
+            {
+              "if": "cg_bread",
+              "text": [
+                "The stones on the hill are a bread oven now."
+              ]
+            },
+            {
+              "if": "cg_stand",
+              "text": [
+                "They talk about the girl who stood there and answered everyone."
+              ]
+            },
+            {
+              "if": "cg_night",
+              "text": [
+                "The stones are gone. Everybody knows who moved them."
+              ]
+            },
+            {
+              "if": "cs_shut",
+              "text": [
+                "“They made us wait outside. The water's clean, though.”"
+              ]
+            },
+            {
+              "if": "cs_night",
+              "text": [
+                "“That whole family has the same scraped knuckles.”"
+              ]
+            },
+            {
+              "if": "cs_ask",
+              "text": [
+                "Thurayya's clan mentions the mending every single day."
+              ]
+            },
+            {
+              "if": "guests>=7",
+              "text": [
+                "“Just hold on until Athla.”"
+              ]
+            },
+            {
+              "if": "guests>=4",
+              "text": [
+                "“It's small, and it does its best.”"
+              ]
+            },
+            {
+              "text": [
+                "“It used to be better.”"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "c6_end": {
+      "chapter": 6,
+      "route": [
+        {
+          "if": "!truth_told",
+          "to": "win_quiet"
+        },
+        {
+          "if": "rope_shared",
+          "to": "win_two"
+        },
+        {
+          "if": "rope_me, pet_keeper",
+          "to": "win_name"
+        },
+        {
+          "if": "rope_me",
+          "to": "win_rope"
+        },
+        {
+          "if": "lubna_gone",
+          "to": "win_road"
+        },
+        {
+          "to": "win_house"
+        }
+      ]
+    },
+    "crisis_family": {
+      "kind": "crisis",
+      "place": "room",
+      "sky": "night",
+      "title": "The trunk",
+      "text": [
+        "Mother is packing her trunk. “Guests, then animals, then us,” she says. “And then there's nothing left for us. And nobody tells me anything.”",
+        "She's going home to Kufa, her old city, with anyone who'll come. “Give me one reason to unpack.”"
+      ],
+      "choices": [
+        {
+          "label": "“There are things I haven't told you.”",
+          "fx": {
+            "family": 3,
+            "guests": -1,
+            "secrets": -2
+          },
+          "set": [
+            "cf_told"
+          ],
+          "out": [
+            "It takes hours. Nobody draws water, and the travellers at the gate stay thirsty. Somewhere in the middle, she starts taking the shirts out again."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“That wasn't so hard,” she says, crying."
+            ]
+          }
+        },
+        {
+          "label": "Shut the gate, and cook for the family",
+          "fx": {
+            "family": 3,
+            "guests": -2
+          },
+          "set": [
+            "cf_day"
+          ],
+          "out": [
+            "You burn the lentils. Father sings. Anas laughs in all the wrong places. Outside, people knock for a while, and then they go on."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“I heard them knocking, and I stayed where I was.”"
+            ]
+          }
+        },
+        {
+          "label": "Let her go for a month",
+          "fx": {
+            "family": 2,
+            "station": -1,
+            "worn": 1
+          },
+          "set": [
+            "cf_month"
+          ],
+          "out": [
+            "You sit on the trunk together to get it shut. She'll go when the road is quiet. Then half the house will stop working. Nobody knew how much she did."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Nobody ever told me I was allowed to go.”"
+            ]
+          }
+        }
+      ],
+      "next": "BACK"
+    },
+    "crisis_guests": {
+      "kind": "crisis",
+      "place": "road",
+      "sky": "day",
+      "title": "The stones on the hill",
+      "text": [
+        "On the last hill before Athla there's a pile of stones. “Don't stop here,” somebody has written on the top one. Your friend Thurayya's clan has added to it.",
+        "Too many people have gone away thirsty or angry. If nobody stops, the office that runs the road will give Athla to another family."
+      ],
+      "choices": [
+        {
+          "label": "Bake for everyone, with your own flour",
+          "fx": {
+            "guests": 3,
+            "family": -2
+          },
+          "set": [
+            "cg_bread"
+          ],
+          "out": [
+            "They take the hot bread carefully, as if it's a trick. An old man eats his. Then he starts moving stones."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“That was our whole month.”"
+            ]
+          }
+        },
+        {
+          "label": "Stand there and answer everyone",
+          "fx": {
+            "guests": 3,
+            "station": -1,
+            "worn": 1
+          },
+          "set": [
+            "cg_stand"
+          ],
+          "out": [
+            "You stand there until your voice goes. “Yes, that was us. No, I'm not proud of it.” One woman throws her cup at you."
+          ],
+          "react": {
+            "who": "Your brother Anas",
+            "say": [
+              "He heard none of it, but he saw their faces."
+            ]
+          }
+        },
+        {
+          "label": "Take the pile down in the dark",
+          "fx": {
+            "guests": 2,
+            "family": -1,
+            "secrets": 2
+          },
+          "set": [
+            "cg_night"
+          ],
+          "out": [
+            "It takes for ever. A shepherd from Thurayya's clan watches you the whole time. One of those stones was his."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“Why are your hands so full of dust?”"
+            ]
+          }
+        }
+      ],
+      "next": "BACK"
+    },
+    "crisis_station": {
+      "kind": "crisis",
+      "place": "cistern",
+      "sky": "dawn",
+      "title": "One knot in a night",
+      "text": [
+        "Since yesterday the water has dropped by a whole knot. There's a crack in the cistern wall as wide as your hand.",
+        "You've used the place hard and mended it too little. If the crack isn't closed today, Athla will be dry in a week."
+      ],
+      "choices": [
+        {
+          "label": "Make everyone wait, and mend it properly",
+          "fx": {
+            "station": 3,
+            "guests": -2
+          },
+          "set": [
+            "cs_shut"
+          ],
+          "out": [
+            "The new lime has to dry before it can hold water. Again and again, you tell thirsty people that they'll have to wait."
+          ],
+          "react": {
+            "who": "Your father",
+            "say": [
+              "“Not yet,” he says every hour, his hand on the wall."
+            ]
+          }
+        },
+        {
+          "label": "Wake the family, and mend it now",
+          "fx": {
+            "station": 3,
+            "family": -2,
+            "worn": 1
+          },
+          "set": [
+            "cs_night"
+          ],
+          "out": [
+            "You work by lamplight at the bottom of the steps, passing wet lime from hand to hand. It holds. Afterwards nobody can lift a cup."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Nobody tell the travellers that we can do this.”"
+            ]
+          }
+        },
+        {
+          "label": "Ask Thurayya's clan for help",
+          "fx": {
+            "station": 2,
+            "guests": -1,
+            "worn": -1
+          },
+          "set": [
+            "cs_ask"
+          ],
+          "out": [
+            "They come at once, and the crack is closed. It cost them time they needed for their own animals."
+          ],
+          "react": {
+            "who": "Your friend Thurayya",
+            "say": [
+              "“Somebody write down the date, because Rayya asked for help.”"
+            ]
+          }
+        }
+      ],
+      "next": "BACK"
+    },
+    "warn_secrets": {
+      "kind": "crisis",
+      "place": "room",
+      "sky": "night",
+      "title": "A list",
+      "text": [
+        "There's a scrap of cloth on your bed, in your sister Lubna's handwriting. “Things You Haven't Told Mother.” The list is numbered, and it's correct.",
+        "At the bottom: “They'll find out all of it on the same day. That's how it goes in stories.”"
+      ],
+      "choices": [
+        {
+          "label": "Tell Mother one of them tonight",
+          "fx": {
+            "secrets": -3,
+            "family": -1
+          },
+          "set": [
+            "ws_told"
+          ],
+          "out": [
+            "You pick one from the middle. She puts down her sewing. “Is that the only one?” she asks. You say no."
+          ],
+          "react": {
+            "who": "Your mother",
+            "say": [
+              "“Thank you, and I'm very angry, and thank you.”"
+            ]
+          }
+        },
+        {
+          "label": "Tell Lubna to keep quiet",
+          "fx": {
+            "secrets": 1,
+            "family": 1,
+            "guests": -1
+          },
+          "set": [
+            "ws_hush"
+          ],
+          "out": [
+            "“Of course,” she says. At supper she passes you the bread with such a calm, friendly face that you feel cold."
+          ],
+          "react": {
+            "who": "Your sister Lubna",
+            "say": [
+              "“So that makes one more.”"
+            ]
+          }
+        },
+        {
+          "label": "Burn it, and promise yourself to do better",
+          "fx": {
+            "secrets": -1,
+            "worn": 1
+          },
+          "set": [
+            "ws_burn"
+          ],
+          "out": [
+            "It burns quickly. But you still have to remember who knows what, all day long, like carrying a tray of full cups."
+          ],
+          "react": {
+            "who": "Your sister Lubna",
+            "say": [
+              "“I can write it again, I know it by heart.”"
+            ]
+          }
+        }
+      ],
+      "next": "BACK"
+    },
+    "warn_worn": {
+      "kind": "crisis",
+      "place": "cistern",
+      "sky": "dawn",
+      "title": "Asleep on your feet",
+      "text": [
+        "You wake up standing, on the top step of the cistern. Your little brother Anas is holding on to you with his whole weight.",
+        "He's deaf, so he signs: you never sit. You never sleep. Nobody else knows the numbers. If you fall in, who'll tell us how deep it is?"
+      ],
+      "choices": [
+        {
+          "label": "Give someone else the rope for a week",
+          "fx": {
+            "worn": -3,
+            "station": -1
+          },
+          "set": [
+            "ww_rest"
+          ],
+          "out": [
+            "Through the wall you can hear them getting it wrong. You lie there with your fists closed. On the third day they open."
+          ],
+          "react": {
+            "who": "Your brother Anas",
+            "say": [
+              "He signs: four and a half, go back to sleep."
+            ]
+          }
+        },
+        {
+          "label": "Sleep in secret, behind the store",
+          "fx": {
+            "worn": -2,
+            "secrets": 1
+          },
+          "set": [
+            "ww_nap"
+          ],
+          "out": [
+            "You tell everyone that you're checking the wall. Anas stands guard at the corner, with the face of an old man."
+          ],
+          "react": {
+            "who": "Your brother Anas",
+            "say": [
+              "He signs: why is this a secret?"
+            ]
+          }
+        },
+        {
+          "label": "Tell him you're fine",
+          "fx": {
+            "worn": 1,
+            "family": -1
+          },
+          "set": [
+            "ww_fine"
+          ],
+          "out": [
+            "He looks at your hands as if they'd said something rude. The next morning he's on the top step before you."
+          ],
+          "react": {
+            "who": "Your brother Anas",
+            "say": [
+              "He doesn't sign anything at all."
+            ]
+          }
+        }
+      ],
+      "next": "BACK"
+    },
+    "lose_family": {
+      "kind": "ending",
+      "result": "lose",
+      "place": "court",
+      "sky": "dawn",
+      "title": "The lamp is out",
+      "text": [
+        "Mother went to Kufa for a month, and took Anas. The month went on. Then Father followed, because the house was too quiet. One by one, so did the rest.",
+        "You kept Athla going without them for ten weeks, and you did it very well. Then the office that runs the road sent another family. You could tell them which step is loose. Nobody has asked."
+      ]
+    },
+    "lose_guests": {
+      "kind": "ending",
+      "result": "lose",
+      "place": "road",
+      "sky": "dust",
+      "title": "Nobody stops here",
+      "text": [
+        "There wasn't a fight. The caravans filled their skins one station earlier, and went past. Thurayya's clan moved its tents. Then the office that runs the road gave Athla to Abu Nasr, the water seller.",
+        "On your way out you stop to drink from your own cistern. A man you don't know holds out his hand for a coin."
+      ]
+    },
+    "lose_station": {
+      "kind": "ending",
+      "result": "lose",
+      "place": "cistern",
+      "sky": "dust",
+      "title": "No knots",
+      "text": [
+        "You lower the rope, and it comes up dry. You lower it again. Anas looks at you. Then he starts winding it up, neatly, the way you taught him. Nobody can say which cup was the one too many.",
+        "On the road north, you have to ask other people for water. At the next station the keeper has a daughter. She looks at her jar before she says yes."
+      ]
+    },
+    "lose_secrets": {
+      "kind": "ending",
+      "result": "lose",
+      "place": "court",
+      "sky": "dusk",
+      "title": "All on the same day",
+      "text": [
+        "It came out the way Lubna said it would, all on one day. Most of it wasn't so terrible. You'd hidden it to be kind.",
+        "But now, when you call “five knots”, people look at the rope to check. The office that runs the road has picked a keeper it can believe. At supper your family talks to you carefully, as if you were a guest."
+      ]
+    },
+    "lose_worn": {
+      "kind": "ending",
+      "result": "lose",
+      "place": "room",
+      "sky": "day",
+      "title": "Nobody knew the numbers",
+      "text": [
+        "At noon you fall down in the middle of a sentence. The fever lasts nineteen days. You'd never shown anyone how much to hold back in summer. They were kind to everybody, and the cistern ran dry.",
+        "Mother holds the cup for you. “You could have asked,” she says. “What did you think we were for?”"
+      ]
+    },
+    "win_quiet": {
+      "kind": "ending",
+      "result": "win",
+      "place": "court",
+      "sky": "night",
+      "title": "The fifth pour",
+      "text": [
+        "Athla is safe, and the gate is open. Nobody has told Thurayya's clan who's under the tamarisk.",
+        "After dark you take the cup out. A little girl from the clan is watching from the wall, counting. “Why five?” she asks. You tell her it's an old habit."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "text": [
+            "At home your husband Dirar takes the cup from you and washes it. He's never asked."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "At home your husband Idris is drawing a plan of Athla. You've asked him to leave the mound blank."
+          ]
+        },
+        {
+          "if": "wed_none",
+          "text": [
+            "At home they ask what took you so long. You say the stars were nice."
+          ]
+        }
+      ]
+    },
+    "win_two": {
+      "kind": "ending",
+      "result": "win",
+      "place": "court",
+      "sky": "dusk",
+      "title": "Two keepers",
+      "text": [
+        "Every dawn there are two of you on the steps, arguing. The road office has written three times to ask which of you is the keeper. “Yes,” you write back.",
+        "This winter you're rebuilding the second cistern together. Then there'll be two, just as the old paper said."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "text": [
+            "Dirar is one keeper's husband and the other one's brother. He spends a lot of time down the well."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "Your husband Idris has written four pages about which of you is right. It's neither."
+          ]
+        },
+        {
+          "if": "wed_none",
+          "text": [
+            "Last week someone asked to marry you. You told him what time you get up."
+          ]
+        }
+      ]
+    },
+    "win_name": {
+      "kind": "ending",
+      "result": "win",
+      "place": "cistern",
+      "sky": "dawn",
+      "title": "Rayya, daughter of Sulayman",
+      "text": [
+        "Your name's over the gate, in Mother's handwriting. Ask for the keeper, and five people point at you.",
+        "Your grandfather got this place with a lie, your father by being his son. You got it by asking, in front of everyone it would hurt. You lower the rope. Five and a half."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "text": [
+            "“Five and a half,” says your husband Dirar, who's only looked at the ground."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "Your husband Idris climbs in fully dressed, to check. You were right."
+          ]
+        },
+        {
+          "if": "wed_none",
+          "text": [
+            "Someone new has asked to marry you. You said you'd think about it. You're thinking."
+          ]
+        },
+        {
+          "if": "count_two | count_brother",
+          "first": true,
+          "text": [
+            "The road office thinks you have two cisterns. You're building the second."
+          ]
+        }
+      ]
+    },
+    "win_rope": {
+      "kind": "ending",
+      "result": "win",
+      "place": "cistern",
+      "sky": "dawn",
+      "title": "The one who calls the number",
+      "text": [
+        "In the road office's book, your father is still the keeper. You had one wish, and you gave it to somebody else.",
+        "Sometimes a traveller asks for the man in charge. You hand him a cup, and wait until he's worked it out. “Six knots,” you call at dawn. “We heard!” somebody shouts from the kitchen."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "text": [
+            "Your husband Dirar had already said six. He'd only looked at the ground."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "Your husband Idris has written to the road office about its mistake. It's his ninth letter."
+          ]
+        },
+        {
+          "if": "wed_none",
+          "text": [
+            "Someone asked to marry you last week. You handed him a cup too."
+          ]
+        }
+      ]
+    },
+    "win_road": {
+      "kind": "ending",
+      "result": "win",
+      "place": "road",
+      "sky": "dawn",
+      "title": "The other end of the road",
+      "text": [
+        "You let go of the rope, and the sun came up anyway. Now you travel with the caravans, from station to station, with a knotted rope and a bag of tools. You show people how to mend their cisterns.",
+        "Every summer you come over the last hill and see one green tree. You're thirsty. You get in line."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "text": [
+            "Your husband Dirar gets in line behind you. He's already guessed the number."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "Your husband Idris is behind you in the line, correcting his map."
+          ]
+        },
+        {
+          "if": "wed_none",
+          "text": [
+            "“Back of the line,” calls Mus'ab. He sounds exactly like Father."
+          ]
+        }
+      ]
+    },
+    "win_house": {
+      "kind": "ending",
+      "result": "win",
+      "place": "court",
+      "sky": "dusk",
+      "title": "It's us",
+      "text": [
+        "Mus'ab holds the rope now. Some mornings, when he calls out the number, you have to put down whatever you're carrying. It's the right number. He got it without you.",
+        "At supper the guests have had their water, and so have the animals. Mother sets out the cups. “Now us,” she says."
+      ],
+      "extra": [
+        {
+          "if": "wed_dirar",
+          "text": [
+            "Your husband Dirar fills yours first, right up to the brim."
+          ]
+        },
+        {
+          "if": "wed_idris",
+          "text": [
+            "Your husband Idris starts a speech, and Mother hands him the bread."
+          ]
+        },
+        {
+          "if": "wed_none",
+          "text": [
+            "You count the cups, out of habit. There's one for everybody."
+          ]
+        }
+      ]
+    }
+  }
+}

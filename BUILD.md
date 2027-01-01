@@ -153,7 +153,7 @@ Make a new file such as `girls.en.json` in the same format, and add `"girls": ["
 | Field | Meaning |
 | --- | --- |
 | `cover` | On the story: the title's picture, such as `["court", "dusk"]` |
-| `words` | On the story: menu lines that replace the ones in `ui.json` |
+| `words` | On the story: menu lines that replace the ones in `ui.json`. Each language replaces only the ones it needs to, such as the Arabic lines that speak to a girl |
 | `place`, `sky` | On a scene: the light picture behind it. A picture must not give away what happens |
 | `thing` | On an `ask` entry: the belonging the player taps to ask that person |
 | `pour` | On a `plan` scene: the player fills people's pots jug by jug. Each project has `pot` (its colour) and `want` (jugs) in place of `cost`. Its own effects and `out` are for a full pot, `some` is for part of it, and `none` is for an empty one. Jugs come out of `men`, which this story calls water |
