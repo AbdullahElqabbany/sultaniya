@@ -1005,7 +1005,7 @@
         }
       ],
       "text": [
-        "Al-Ma'mun came that summer. Nobody knows who governed Tarsus between 813 and 844. That's where you come in.",
+        "Al-Ma'mun came that summer. The histories we checked don't say who governed Tarsus that year. That's where you come in.",
         "We made up the truce, the shepherds and the question about the scholars."
       ],
       "sources": [
@@ -2934,7 +2934,7 @@
       ],
       "text": [
         "This was the mihna. Ahmad ibn Hanbal refused to say the Quran is created. They sent him towards the camp at Tarsus, but al-Ma'mun died before he could see him. Ahmad still refused after being flogged under al-Mu'tasim.",
-        "The caliph's argument is real. We invented your meeting with him, the test in Tarsus and the steward."
+        "The argument you heard is real, but al-Tabari reports it from the caliph's deputy, questioning scholars in Baghdad. We invented your meeting with the caliph, the test in Tarsus and the steward."
       ],
       "sources": [
         {
@@ -2944,6 +2944,10 @@
         {
           "name": "Al-Ma'mun",
           "url": "https://en.wikipedia.org/wiki/Al-Ma%27mun"
+        },
+        {
+          "name": "Al-Tabari, History, vol. 32",
+          "url": "https://archive.org/details/tabarivolume32"
         }
       ],
       "next": "c3_recap"
@@ -4010,7 +4014,7 @@
         }
       ],
       "text": [
-        "Theophilos took Zibatra in 837, and al-Mu'tasim destroyed Amorium in 838. Captives who couldn't keep up were killed, and about 6,000 more were executed after some tried to escape.",
+        "Theophilos took Zibatra in 837, and al-Mu'tasim destroyed Amorium in 838. Captives who couldn't keep up were killed. Al-Tabari says about 6,000 more were executed after some captives killed soldiers and fled.",
         "The plot involving al-Abbas was real. We made up the forged page and your visitor."
       ],
       "sources": [
@@ -4021,6 +4025,10 @@
         {
           "name": "Al-Abbas ibn al-Ma'mun",
           "url": "https://en.wikipedia.org/wiki/Al-Abbas_ibn_al-Ma%27mun"
+        },
+        {
+          "name": "Al-Tabari, History, vol. 33",
+          "url": "https://archive.org/details/tabarivolume33"
         }
       ],
       "next": "c4_recap"
