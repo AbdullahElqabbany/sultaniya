@@ -33,7 +33,7 @@ Easy starts with higher scores and warns earlier. Hitting zero loses on both. Af
 
 ## Length
 
-Five short chapters. Each one has a goals card, a budget, three or four decisions, a history page and a recap. A full game is about 18 decisions and under 3,000 words of reading.
+Five short chapters. Text is short, clear and never says the same thing twice. Each chapter has a goals card, a budget, three or four decisions, a history page and a recap. A full game is about 18 decisions and under 3,000 words of reading.
 
 ## Screens
 

@@ -2,8 +2,7 @@
   "title": "Tarsus",
   "start": "c1_friday",
   "goal": [
-    "Stay governor of Tarsus for fifteen years.",
-    "Six things hold you up: the treasury, the garrison, the people, the scholars, the caliph and your own family. They all want something, and there's never enough. If one of them gives up on you, it's over."
+    "Stay governor of Tarsus for fifteen years."
   ],
   "visible": [
     "treasury",
