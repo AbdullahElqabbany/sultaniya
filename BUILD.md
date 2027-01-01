@@ -152,3 +152,10 @@ Make a new file such as `girls.en.json` in the same format, and add `"girls": ["
 ## Publish
 
 GitHub Pages serves the main branch of this repo, so a push to main is live in a minute or two. The repo is public, and anyone who opens it can read the story files.
+
+## Home page and other stories
+
+- The main link opens `stories.html`. Add a story by adding a line to `STORIES` there. Tarsus opens at `index.html?story=story`.
+- `places.js` draws the faint pictures of places. `scenes.json` gives each Tarsus scene its place. When you add a scene, add it there too. A picture must not give away what happens. No people or animals, ever.
+- `milk/` is its own game, with its own rules and story file. Check it with `node milk/test.js`. The no-spoiler rules cover it too.
+- `analytics.js` counts starts and finishes by age group. It sends nothing until `CODE` is set.
