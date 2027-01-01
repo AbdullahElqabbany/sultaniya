@@ -546,7 +546,7 @@
         {
           "who": "Fadl",
           "say": [
-            "“Careful with money, I see. So was the last governor, at first.”"
+            "“A careful list. The last governor was careful too, at first.”"
           ]
         }
       ],
@@ -1549,7 +1549,7 @@
             "gate_closed"
           ],
           "out": [
-            "For a while you can still hear them on the other side."
+            "The noise on the other side goes on for a while."
           ],
           "outIf": [
             {
@@ -2934,7 +2934,7 @@
       ],
       "text": [
         "This was the mihna. Ahmad ibn Hanbal refused to say the Quran is created. They sent him towards the camp at Tarsus, but al-Ma'mun died before he could see him. Ahmad still refused after being flogged under al-Mu'tasim.",
-        "The caliph did make that argument. We invented your meeting with him, the test in Tarsus and the steward."
+        "The caliph's argument is real. We invented your meeting with him, the test in Tarsus and the steward."
       ],
       "sources": [
         {
@@ -3025,7 +3025,7 @@
         {
           "if": "gates_shut",
           "text": [
-            "Tarsus had a quiet night. Nobody noticed."
+            "Nothing happened in Tarsus that night, and nobody noticed."
           ]
         },
         {
@@ -6003,7 +6003,7 @@
             "cr_pulpit"
           ],
           "out": [
-            "Your voice carries well that day."
+            "You're in fine voice that day."
           ],
           "react": {
             "who": "Maryam",
@@ -6519,7 +6519,7 @@
       "title": "Somebody talks",
       "text": [
         "All along the road generals are dying in chains. The one who came to your door wrote everything down. He wanted people to remember who'd been brave.",
-        "Somebody told them you'd joined the plot to kill the caliph. Nobody came home from jail. They come for you before Fajr. They're gentle with Maryam. When Abu Salih hears that evening, he asks how many others."
+        "You joined the plot to kill the caliph, and somebody talked. Nobody in any jail went home. They come for you before Fajr. They're gentle with Maryam. When Abu Salih hears that evening, he asks how many others."
       ]
     },
     "win_gate": {
