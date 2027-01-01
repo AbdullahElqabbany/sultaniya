@@ -284,8 +284,7 @@ function parents(open) {
   const p = story.parents;
   return el("details", { open }, el("summary", {}, p.title),
     small(L.talk), el("ul", {}, ...p.talk.map(t => el("li", {}, t))),
-    small(L.from), el("ul", {}, ...p.facts.filter(t => passes(st, t.if)).map(t => el("li", {}, t.text || t)), ...p.sources.map(s => el("li", {}, s.text + " ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))),
-    small(p.note));
+    small(L.from), el("ul", {}, ...p.facts.filter(t => passes(st, t.if)).map(t => el("li", {}, t.text || t)), ...p.sources.map(s => el("li", {}, s.text + " ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))));
 }
 
 function drawTitle() {
