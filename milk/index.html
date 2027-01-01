@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Milk Stall</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b5623c' d='M8 3h8v3c4 3 5 6 5 9 0 4-3 6-9 6s-9-2-9-6c0-3 1-6 5-9z'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Amiri; font-display: swap; src: url(../fonts/amiri-latin-400-normal.woff2); }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(../fonts/readex-latin.woff2); }
+:root { --land: #f6f0e3; --paper: #fffdf8; --ink: #2b2118; --soft: #6b5a45; --accent: #84501f; --line: #dccdb2; --shade: 0 1px 5px #2b211826; --go: #2b2118; --ongo: #fff; }
+@media (prefers-color-scheme: dark) { :root { --land: #1a1612; --paper: #2d261e; --ink: #ece2d1; --soft: #b9a98f; --accent: #dfad6d; --line: #4a3e2d; --shade: 0 1px 5px #0007; --go: #dfad6d; --ongo: #1f1810; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--land); color: var(--ink); font: 400 17px/1.5 Readex, system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 72rem; margin: 0 auto; padding: 10px 12px; font-size: 15px; }
+header span, header a { padding: 6px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--shade); color: inherit; text-decoration: none; white-space: nowrap; }
+main { max-width: 72rem; margin: 0 auto; padding: 0 12px 2.5rem; }
+#scene { position: relative; aspect-ratio: 10 / 7; border-radius: 18px; overflow: hidden; container-type: inline-size; }
+#scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thing { position: absolute; transform: translateX(-50%); padding: 0; border: 0; background: none; color: #fff6e6; font: 500 max(13px, 2.3cqw)/1.25 Readex, system-ui, sans-serif; text-align: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.thing svg { display: block; width: 100%; margin: 0 auto 4px; overflow: visible; }
+.thing[data-key="theirs"] svg { width: 57%; }
+button.thing { cursor: pointer; }
+button.thing:enabled svg { filter: drop-shadow(0 0 7px #ffe9b8); }
+button.thing:hover:enabled svg { transform: translateY(-3px); }
+#talk { padding: 16px 4px 0; }
+h1, h2, p, ul { margin: 0; }
+h1, h2 { font: 400 1.7em/1.25 Amiri, Georgia, serif; margin-bottom: .35em; }
+h1 { font-size: 2.8em; }
+h1:focus, h2:focus { outline: none; }
+#talk p { font: 400 21px/1.5 Amiri, Georgia, serif; margin-bottom: .6em; }
+#talk .small, .small { font: 400 15px/1.5 Readex, system-ui, sans-serif; color: var(--soft); }
+.coin { display: inline-block; padding: 5px 13px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); font-weight: 500; color: var(--accent); }
+.go, .pick { display: block; width: 100%; min-height: 48px; margin: 10px 0 0; padding: 11px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; }
+.go { background: var(--go); color: var(--ongo); text-align: center; font-weight: 500; }
+.go:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+details { margin-top: 24px; padding: 12px 18px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); font-size: 15px; }
+summary { cursor: pointer; font-weight: 500; }
+details ul { padding-inline-start: 1.1em; margin: .7em 0; }
+a { color: var(--accent); }
+@media (max-width: 500px) { #scene { aspect-ratio: 10 / 8; } }
+@media (min-width: 860px) {
+  main { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 26px; align-items: start; }
+  #scene { position: sticky; top: 12px; }
+  #talk { padding-top: 4px; }
+}
+</style>
+</head>
+<body>
+<header><a href="../stories.html">All stories</a><span id="day" hidden></span><span id="coins" hidden></span></header>
+<main><div id="scene"></div><div id="talk" aria-live="polite"><p>…</p></div></main>
+
+<!-- Game rules: no page access and no story text, so test.js can run them on their own. -->
+<script id="rules">
+const num = (st, key) => key === "cheated" ? Object.keys(st.flags).filter(f => f.startsWith("wrong_")).length : st[key];
+function passes(st, cond) {
+  return !cond || cond.split(",").every(part => {
+    const s = part.trim(), m = s.match(/^(\w+)(>=|<|=)(\d+)$/);
+    if (!m) return s[0] === "!" ? !st.flags[s.slice(1)] : !!st.flags[s];
+    const have = num(st, m[1]), want = +m[3];
+    return m[2] === ">=" ? have >= want : m[2] === "<" ? have < want : have === want;
+  });
+}
+const eventOf = (story, st) => story.parts[st.p].events[st.i];
+function enter(story, st) {
+  const part = story.parts[st.p];
+  st.i = 0;
+  st.fedTonight = false;
+  if (part.milk !== undefined) { st.good = part.milk; st.mixed = 0; }
+}
+// Skips events that don't apply, moving to the next part when this one is over.
+function settle(story, st) {
+  for (;;) {
+    if (st.i >= story.parts[st.p].events.length) { st.p++; enter(story, st); }
+    if (passes(st, eventOf(story, st).if)) return;
+    st.i++;
+  }
+}
+function newGame(story) {
+  const st = { p: 0, i: 0, good: 0, mixed: 0, coins: 0, fed: 0, fedTonight: false, flags: {}, glass: [], out: null };
+  enter(story, st);
+  settle(story, st);
+  return st;
+}
+function apply(st, e) {
+  const before = st.coins;
+  st.coins = Math.max(0, st.coins + (e.fx?.coins || 0));
+  for (const f of e.clear || []) delete st.flags[f];
+  for (const f of e.set || []) st.flags[f] = true;
+  if (e.repay) {
+    st.coins = Math.max(0, st.coins - 2 * num(st, "cheated"));
+    for (const f of Object.keys(st.flags)) if (f.startsWith("wrong_")) delete st.flags[f];
+  }
+  return st.coins - before;
+}
+// An event's own effects apply on leaving it, so a reload can't apply them twice.
+function next(story, st) {
+  const e = eventOf(story, st);
+  if (!e.choices) apply(st, e);
+  st.out = null;
+  st.glass = [];
+  st.i++;
+  settle(story, st);
+}
+function choose(story, st, k) {
+  st.out = { kind: "choice", k, coins: apply(st, eventOf(story, st).choices[k]) };
+}
+function pour(story, st, kind) {
+  if (st[kind] < 1 || st.glass.length >= eventOf(story, st).want) return false;
+  st[kind]--;
+  st.glass.push(kind);
+  return true;
+}
+function pourBack(st) { st[st.glass.pop()]++; }
+// how: "tell" charges only for what is in the pot. "quiet" charges for all of it.
+function handOver(story, st, how) {
+  const e = eventOf(story, st), n = st.glass.length;
+  if (!n) { st.out = { kind: "none", coins: 0 }; return; }
+  const short = n < e.want, coins = short && how === "tell" ? Math.round(e.pay * n / e.want) : e.pay;
+  st.coins += coins;
+  st.flags["sold_" + e.id] = true;
+  if (st.glass.includes("mixed") || short && how !== "tell") st.flags["wrong_" + e.id] = true;
+  st.out = { kind: "sold", short: short ? how : "", coins };
+}
+function addWater(st) { if (st.good < 1) return false; st.good--; st.mixed += 2; return true; }
+function feed(st) { if (st.good < 1 || st.fedTonight) return false; st.good--; st.fed++; st.fedTonight = true; return true; }
+</script>
+
+<script src="../analytics.js"></script>
+<script>
+const L = {
+  continue: "Continue", again: "Play again", start: "Open the stall", resume: "Keep playing", sure: "Start again from day 1?",
+  milk: "Milk", mixed: "Watered", water: "Water", cup: "Hamza's cup", lamp: "Lamp", cups: n => n === 1 ? "1 cup" : n + " cups",
+  pourHelp: (n, w) => `Tap a jug to pour. ${n} of ${w} in the pot.`, hand: "Hand it over", back: "Pour one back", none: "Say there's no milk left",
+  shortAsk: (n, w) => `That's ${n}, not ${w}.`, tell: "Tell them, and only charge for what's there", quiet: "Say nothing, and charge for all of it",
+  told: "You say that this is all you can pour. You only charge for what's in the pot.", quieted: "You hand over the pot and say nothing about it.",
+  nightHelp: "Tap the water jar to mix a cup of water into a cup of milk. Tap Hamza's cup to give him some. When you're done, blow out the lamp.",
+  noUndo: "You can't take the water back out.", fed: "Hamza drinks it all and falls asleep with a white moustache.", sleep: "Blow out the lamp",
+  coins: n => n === 1 ? "1 coin" : n + " coins", talk: "To talk about together", from: "Where it comes from", loadError: "The story didn't load. Check your connection and reload the page.",
+};
+const SAVE = "milk-1-save", $ = id => document.getElementById(id);
+let story, st, note = "", asking = false;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = v => { try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch { /* play on without saving */ } };
+const recall = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && story.parts[s.p]?.events[s.i] ? s : null; } catch { return null; } };
+function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+const para = s => el("p", {}, ...s.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
+const small = s => el("p", { className: "small" }, s);
+const button = (text, act, cls = "pick") => el("button", { type: "button", className: cls, onclick: act }, text);
+const step = (act, moved) => () => { act(); note = ""; asking = false; store(st); draw(moved); };
+
+// ---- Drawing. No people or animals, only places and things. ----
+const pot = (color, fill = 0, milk = "#fffdf5") => `<svg aria-hidden="true" viewBox="0 0 100 120"><defs><clipPath id="c${color.slice(1)}"><path d="M33 22C10 42 6 62 10 84Q16 112 50 112T90 84C94 62 90 42 67 22z"/></clipPath></defs>
+  <path fill="${color}" d="M30 10H70Q74 18 67 24C90 42 96 62 91 86Q84 116 50 116T9 86C4 62 10 42 33 24Q26 18 30 10z"/>
+  ${fill ? `<g clip-path="url(#c${color.slice(1)})"><rect x="0" y="${112 - 80 * fill}" width="100" height="90" fill="${milk}" opacity=".92"/></g>` : ""}
+  <path fill="#0002" d="M70 30C90 46 94 64 90 86Q84 112 56 116Q80 104 80 74Q80 46 62 26z"/><ellipse cx="50" cy="11" rx="20" ry="5" fill="#0005"/><path stroke="#fff5" stroke-width="3" fill="none" d="M14 58Q50 70 86 58"/></svg>`;
+const cupArt = `<svg aria-hidden="true" viewBox="0 0 100 120"><path fill="#a8744a" d="M22 62H78L70 112Q50 118 30 112z"/><ellipse cx="50" cy="62" rx="28" ry="7" fill="#5f3b22"/></svg>`;
+const lampArt = `<svg aria-hidden="true" viewBox="0 0 100 120"><circle cx="76" cy="58" r="40" fill="#ffd27a" opacity=".3"/><path fill="#ffcf5e" d="M78 36Q92 58 78 72Q64 58 78 36z"/><path fill="#8a5a33" d="M14 84Q16 72 40 72H84L74 86Q66 104 42 104T14 84z"/></svg>`;
+const palm = (x, y, h) => `<g fill="#6f8354"><path fill="#9a7650" d="M${x - 5} ${y}L${x - 2} ${y - h}H${x + 4}L${x + 7} ${y}z"/>${[[-60, 8], [-48, -26], [-14, -44], [22, -44], [50, -24], [62, 8]].map(([a, b]) => `<path d="M${x} ${y - h}Q${x + a / 2} ${y - h + b - 18} ${x + a} ${y - h + b + 16}Q${x + a / 2} ${y - h + b} ${x} ${y - h + 6}z"/>`).join("")}</g>`;
+const mud = (x, y, w, h, c) => `<path fill="${c}" d="M${x} ${y}V${y - h}H${x + w}V${y}z"/><path fill="#7a5a3c" d="M${x + w * .4} ${y}v-44h26v44zM${x + w * .15} ${y - h + 22}h14v20h-14zM${x + w * .75} ${y - h + 22}h14v20h-14z" opacity=".55"/>`;
+const stallArt = `<svg aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bcd9dc"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient></defs>
+  <rect width="1000" height="700" fill="url(#sky)"/><path fill="#dcc09a" d="M0 330L160 250L330 315L520 235L720 310L880 250L1000 300V500H0z"/>
+  ${palm(150, 440, 190)}${palm(872, 440, 170)}${mud(200, 450, 170, 120, "#d9b488")}${mud(390, 450, 130, 90, "#cfa679")}${mud(540, 450, 150, 135, "#dcb98f")}${mud(705, 450, 120, 95, "#cfa679")}
+  <path fill="#e7cfa4" d="M0 440H1000V560H0z"/><path fill="#7a5433" d="M40 90H58V520H40zM942 90H960V520H942z"/>
+  <path fill="#b0894f" d="M0 50H1000V104H0z"/><path fill="#c9a263" d="${Array.from({ length: 26 }, (_, i) => `M${i * 40 - 4} 96L${i * 40 + 18} ${146 + i * 37 % 26}L${i * 40 + 40} 96z`).join("")}"/>
+  <path fill="#9a6b42" d="M0 500H1000V700H0z"/><path fill="#b98755" d="M0 486H1000V524H0z"/><path stroke="#7f5533" stroke-width="3" fill="none" d="M0 590H1000M250 524V590M640 524V590M430 590V700M830 590V700"/></svg>`;
+const homeArt = `<svg aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="glow" cx=".86" cy=".5" r=".75"><stop stop-color="#e0a65c"/><stop offset=".5" stop-color="#8d6040"/><stop offset="1" stop-color="#4d3a35"/></radialGradient></defs>
+  <rect width="1000" height="700" fill="url(#glow)"/><path fill="#1f2b47" d="M150 330V170A85 85 0 0 1 320 170V330z"/><g fill="#fff3cf"><circle cx="195" cy="170" r="3"/><circle cx="250" cy="130" r="2.5"/><circle cx="285" cy="205" r="3"/><circle cx="215" cy="250" r="2"/><circle cx="268" cy="282" r="2.5"/><path d="M262 148a24 24 0 1 0 22 36a20 20 0 1 1-22-36z"/></g>
+  <path fill="none" stroke="#3b2b27" stroke-width="12" d="M150 332V170A85 85 0 0 1 320 170V332z"/>
+  <path fill="#5f4030" d="M430 210H690V224H430z"/><path fill="#a8744a" d="M450 210Q446 168 480 168T510 210zM535 210Q530 176 556 176T580 210z"/><path fill="#7d8f69" d="M606 210V182H668V210z"/>
+  <path fill="#3b2b27" d="M0 490H1000V700H0z"/><path fill="#8f4636" d="M70 560H930L985 680H15z"/><path fill="none" stroke="#dba765" stroke-width="5" d="M105 578H895L935 664H65z"/></svg>`;
+
+// A thing on the counter or the mat. It is a button only when tapping it does something now.
+function thing(art, x, width, top, text, count, act, key) {
+  const e = el(act ? "button" : "div", { className: "thing" });
+  if (act) { e.type = "button"; e.onclick = act; }
+  e.style.cssText = `left:${x}%;top:${top}%;width:${width}%`;
+  e.innerHTML = art;
+  e.append(text, ...(count ? [el("br"), count] : []));
+  e.dataset.key = key || "";
+  return e;
+}
+function wobble(key) {
+  if (!calm) document.querySelector(`[data-key="${key}"] svg`)?.animate([{ transform: "none" }, { transform: "rotate(24deg) translateY(-8px)" }, { transform: "none" }], 320);
+}
+function again(key) { store(st); draw(false); wobble(key); document.querySelector(`button[data-key="${key}"]`)?.focus({ preventScroll: true }); }
+
+function drawScene(e) {
+  const stall = story.parts[st.p].place === "stall", selling = stall && e.want && !st.out, night = e.night;
+  const box = $("scene");
+  box.innerHTML = stall ? stallArt : homeArt;
+  const pourFrom = kind => selling && st[kind] && st.glass.length < e.want ? () => { asking = false; if (pour(story, st, kind)) again(kind); } : null;
+  const top = stall ? 50 : 54, wide = 15;
+  if (stall || night) {
+    box.append(thing(pot("#e3d3b4", Math.min(1, st.good / 7)), 13, wide, top, L.milk, L.cups(st.good), pourFrom("good"), "good"));
+    if (st.mixed) box.append(thing(pot("#c3c9c4", Math.min(1, st.mixed / 8), "#eef3f4"), 33, wide, top, L.mixed, L.cups(st.mixed), pourFrom("mixed"), "mixed"));
+  }
+  if (stall && e.want) {
+    const sold = st.out?.kind === "sold";
+    box.append(thing(pot(e.pot, st.glass.length / e.want), 74, 30, 47, e.who.split(",")[0], selling || sold ? `${st.glass.length} of ${e.want}` : "", null, "theirs"));
+  }
+  if (night) {
+    box.append(
+      thing(pot("#5d7f93", .8, "#a9cfdd"), 53, wide, top, L.water, "", st.good ? () => { note = L.noUndo; addWater(st); again("water"); } : null, "water"),
+      thing(cupArt, 71, 13, top + 3, L.cup, "", st.good && !st.fedTonight ? () => { note = L.fed; feed(st); again("cup"); } : null, "cup"),
+      thing(lampArt, 88, 14, 36, L.lamp, "", step(() => next(story, st)), "lamp"));
+  }
+}
+
+function draw(moved = true) {
+  const e = eventOf(story, st), part = story.parts[st.p], talk = $("talk");
+  $("day").hidden = $("coins").hidden = false;
+  $("day").textContent = part.name;
+  $("coins").textContent = `${st.coins} of ${L.coins(story.goal)}`;
+  if (e.end) $("coins").hidden = true;
+  drawScene(e);
+  const title = el("h2", { tabIndex: -1 }, e.title || e.who || part.name), body = [], side = [];
+  const onward = button(L.continue, step(() => next(story, st)), "go");
+  if (st.out) {
+    const o = st.out, c = e.choices?.[o.k];
+    body.push(...(c ? [small(c.label), ...c.out.map(para)] : o.kind === "none" ? e.none.map(para) : [...(o.short ? [para(o.short === "tell" ? L.told : L.quieted)] : []), ...e.thanks.map(para)]));
+    if (o.coins) body.push(el("span", { className: "coin" }, (o.coins > 0 ? "+" : "−") + L.coins(Math.abs(o.coins))));
+    side.push(onward);
+  } else {
+    body.push(...e.say.filter(s => typeof s === "string" || passes(st, s.if)).map(s => para(s.text || s)));
+    if (e.choices) side.push(...e.choices.map((c, k) => button(c.label, step(() => choose(story, st, k)))));
+    else if (e.want) {
+      const n = st.glass.length;
+      if (asking) side.push(small(L.shortAsk(n, e.want)), button(L.tell, step(() => handOver(story, st, "tell"))), button(L.quiet, step(() => handOver(story, st, "quiet"))));
+      else {
+        side.push(small(L.pourHelp(n, e.want)));
+        if (n) side.push(button(L.hand, () => n < e.want ? (asking = true, draw(false)) : step(() => handOver(story, st))(), "go"));
+        else side.push(button(L.none, step(() => handOver(story, st))));
+      }
+      if (n) side.push(button(L.back, () => { asking = false; pourBack(st); store(st); draw(false); }));
+    } else if (e.night) side.push(small(note || L.nightHelp), button(L.sleep, step(() => next(story, st)), "go"));
+    else if (e.end) { side.push(button(L.again, drawTitle, "go"), parents(true)); countPlay("finish", "milk"); }
+    else side.push(onward);
+  }
+  talk.replaceChildren(title, ...body, ...side);
+  if (moved) { scrollTo(0, 0); title.focus({ preventScroll: true }); }
+}
+
+function parents(open) {
+  const p = story.parents;
+  return el("details", { open }, el("summary", {}, p.title),
+    small(L.talk), el("ul", {}, ...p.talk.map(t => el("li", {}, t))),
+    small(L.from), el("ul", {}, ...p.facts.map(t => el("li", {}, t)), ...p.sources.map(s => el("li", {}, s.text + " ", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))),
+    small(p.note));
+}
+
+function drawTitle() {
+  const saved = recall(), playing = saved && !eventOf(story, saved).end ? saved : null;
+  $("day").hidden = $("coins").hidden = true;
+  $("scene").innerHTML = stallArt;
+  $("scene").append(thing(pot("#e3d3b4", 1), 20, 17, 47, "", ""), thing(pot("#b5623c"), 42, 15, 50, "", ""), thing(pot("#7d8f69"), 76, 14, 51, "", ""));
+  const fresh = button(L.start, () => {
+    if (playing && !fresh.dataset.sure) { fresh.dataset.sure = 1; fresh.textContent = L.sure; return; }
+    countPlay("start", "milk");
+    step(() => { st = newGame(story); })();
+  }, playing ? "pick" : "go");
+  $("talk").replaceChildren(el("h1", { tabIndex: -1 }, story.title), para(story.about), small(story.ages),
+    ...(playing ? [button(L.resume, () => { st = playing; draw(); }, "go")] : []), fresh);
+}
+
+fetch("story.en.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(s => { story = s; drawTitle(); }).catch(() => $("talk").replaceChildren(para(L.loadError)));
+</script>
+</body>
+</html>

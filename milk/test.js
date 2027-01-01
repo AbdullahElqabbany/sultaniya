@@ -1,0 +1,51 @@
+// Plays thousands of games of the milk stall. Run: node milk/test.js. Prints only counts, never story text.
+const fs = require("fs"), path = require("path");
+const story = JSON.parse(fs.readFileSync(path.join(__dirname, "story.en.json"), "utf8"));
+const rules = fs.readFileSync(path.join(__dirname, "index.html"), "utf8").match(/<script id="rules">([\s\S]*?)<\/script>/)[1];
+const R = new Function(rules + "; return { num, eventOf, newGame, next, choose, pour, handOver, addWater, feed };")();
+const any = n => Math.floor(Math.random() * n), N = 3000;
+let bad = 0;
+const check = (name, ok) => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name); };
+const seen = new Set(), rows = {};
+// water: chance of each splash. feed: chance each night. quiet: short pots go unmentioned. own: admits it when asked. poor: gives to those who can't pay.
+const PLAYERS = {
+  "honest and kind": { water: 0, feed: 1, own: 1, poor: 1 }, "honest, keeps every cup": { water: 0, feed: 0, own: 1, poor: 0 },
+  "waters a lot, never admits it": { water: .8, feed: 0, quiet: 1, own: 0, poor: 0 }, "slips, then owns up": { water: .3, feed: .5, own: 1, poor: 1 }, "random": { water: .4, feed: .5, quiet: .5, own: .5, poor: .5, random: 1 },
+};
+for (const [name, p] of Object.entries(PLAYERS)) {
+  const r = rows[name] = { "pays all 30": 0, "gets more time": 0, "came clean": 0, "kept silent": 0, coins: 0, steps: 0 };
+  for (let g = 0; g < N; g++) {
+    let st = R.newGame(story), peak = 0;
+    for (let i = 0; ; i++) {
+      if (i > 500) throw new Error("stuck");
+      st = JSON.parse(JSON.stringify(st));
+      const e = R.eventOf(story, st);
+      seen.add(st.p + "/" + st.i);
+      peak = Math.max(peak, st.coins);
+      if (e.end) { r.steps += i; break; }
+      if (e.choices) {
+        // In these stories the honest answer is the first choice, except for gossip, where it is the last.
+        const k = p.random ? any(e.choices.length) : e.choices.some(c => c.set?.includes("gossip")) ? 1 : Math.random() < p.own ? 0 : e.choices.length - 1;
+        R.choose(story, st, k);
+      } else if (e.want) {
+        if (e.pay || Math.random() < p.poor) while (!(p.random && Math.random() < .15) && R.pour(story, st, st.mixed && (!st.good || Math.random() < .6) ? "mixed" : "good"));
+        R.handOver(story, st, Math.random() < (p.quiet || 0) ? "quiet" : "tell");
+      } else if (e.night) { if (Math.random() < p.feed) R.feed(st); for (let k = 0; k < 4; k++) if (Math.random() < p.water) R.addWater(st); }
+      if (st.good < 0 || st.mixed < 0 || st.coins < 0) throw new Error("below zero");
+      R.next(story, st);
+    }
+    if (st.flags.paid) r["pays all 30"]++;
+    if (st.flags.time) r["gets more time"]++;
+    if (st.flags.cameclean) r["came clean"]++;
+    if (st.flags.silent) r["kept silent"]++;
+    r.coins += peak;
+  }
+  for (const k of Object.keys(r)) r[k] = k === "coins" || k === "steps" ? Math.round(r[k] / N) : Math.round(100 * r[k] / N) + "%";
+}
+console.table(rows);
+const all = story.parts.flatMap((p, i) => p.events.map((_, k) => i + "/" + k));
+check("nobody gets stuck", true);
+check("every scene comes up", all.every(x => seen.has(x)));
+if (!all.every(x => seen.has(x))) console.log("     never seen:", all.filter(x => !seen.has(x)).join(" "));
+check("no long dashes", !/[\u2013\u2014]/.test(JSON.stringify(story)));
+process.exitCode = bad ? 1 : 0;

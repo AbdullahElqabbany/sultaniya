@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sultaniya: stories you play</title>
+<style>
+@font-face { font-family: Amiri; font-display: swap; src: url(fonts/amiri-latin-400-normal.woff2); }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-latin.woff2); }
+:root { --land: #f6f0e3; --paper: #fffdf8; --ink: #2b2118; --soft: #6b5a45; --accent: #84501f; --tint: #f5e8d2; --hole: #f5e8d2; --shade: 0 1px 5px #2b211826; --go: #2b2118; --ongo: #fff; }
+@media (prefers-color-scheme: dark) { :root { --land: #1a1612; --paper: #2d261e; --ink: #ece2d1; --soft: #b9a98f; --accent: #dfad6d; --tint: #382c1d; --hole: #382c1d; --shade: 0 1px 5px #0007; --go: #dfad6d; --ongo: #1f1810; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--land); color: var(--ink); font: 400 17px/1.5 Readex, system-ui, sans-serif; }
+main { max-width: 58rem; margin: 0 auto; padding: 5vh 16px 3rem; }
+h1, h2, p { margin: 0; }
+h1 { font: 400 3em/1.2 Amiri, Georgia, serif; }
+h2 { font: 400 1.75em/1.25 Amiri, Georgia, serif; }
+.small { font-size: 15px; color: var(--soft); }
+fieldset { border: 0; margin: 26px 0 30px; padding: 0; }
+legend { padding: 0; margin-bottom: 10px; }
+.pills { display: flex; flex-wrap: wrap; gap: 9px; }
+.pills button { min-height: 46px; padding: 8px 19px; border: 0; border-radius: 23px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; cursor: pointer; }
+.pills button[aria-pressed="true"] { background: var(--go); color: var(--ongo); }
+#list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 20px; }
+.story { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--paper); box-shadow: var(--shade); color: inherit; text-decoration: none; }
+.story .art { height: 150px; background: var(--tint); color: var(--accent); }
+.story svg { display: block; width: 100%; height: 100%; }
+.story .in { padding: 14px 18px 18px; }
+.story p { margin-top: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; font-size: 13.5px; }
+.tags span { padding: 3px 11px; border-radius: 12px; background: var(--tint); }
+.fit { color: var(--accent); font-weight: 600; font-size: 15px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sultaniya</h1>
+  <p>Stories where you decide what happens.</p>
+  <fieldset><legend>How old are you?</legend><div class="pills" id="ages"></div></fieldset>
+  <div id="list" aria-live="polite"></div>
+</main>
+<script src="places.js"></script>
+<script>
+// To add a story, add a line here. from and to are the recommended ages.
+const STORIES = [
+  { title: "The Milk Stall", link: "milk/", art: "market", from: 8, to: 12, withParent: 6, about: "Run a milk stall in Madinah for five days. Pour the milk, meet the neighbours, and make the hard calls at night.", tags: ["Girl hero", "Honesty", "20 minutes"] },
+  { title: "Tarsus", link: "index.html?story=story", art: "walls", from: 14, to: 99, about: "You are the governor of a city on the border. Keep your post, and keep your soul.", tags: ["Man hero", "Leadership", "Harder"] },
+];
+const AGES = [["6 to 7", 6, 7], ["8 to 10", 8, 10], ["11 to 13", 11, 13], ["14 to 17", 14, 17], ["18 and up", 18, 99]];
+let chosen = null;
+try { chosen = localStorage.getItem("age-group"); } catch { /* no storage */ }
+function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+// 0: made for this age. 1: fine with a parent. 2: a bit young. 3: for when you're older.
+function fit(s, age) {
+  if (s.from <= age[2] && s.to >= age[1]) return 0;
+  if (s.from > age[2]) return s.withParent <= age[2] ? 1 : 3;
+  return 2;
+}
+const WORDS = ["Good for your age", "Play it with a parent", "Made for younger players, but you can still play", "For when you're older"];
+function draw() {
+  const age = AGES.find(a => a[0] === chosen);
+  document.getElementById("ages").replaceChildren(...AGES.map(a => {
+    const b = el("button", { type: "button", onclick() { chosen = a[0]; try { localStorage.setItem("age-group", chosen); } catch { /* no storage */ } draw(); document.querySelector('[aria-pressed="true"]').focus(); } }, a[0]);
+    b.setAttribute("aria-pressed", a[0] === chosen);
+    return b;
+  }));
+  const list = STORIES.map(s => [s, age ? fit(s, age) : 0]).sort((x, y) => x[1] - y[1]);
+  document.getElementById("list").replaceChildren(...list.map(([s, f]) => {
+    const art = el("div", { className: "art" });
+    art.innerHTML = place(s.art);
+    return el("a", { className: "story", href: s.link }, art, el("div", { className: "in" }, ...(age ? [el("span", { className: "fit" }, WORDS[f])] : []),
+      el("h2", {}, s.title), el("p", {}, s.about), el("div", { className: "tags" }, ...[s.to > 90 ? `Ages ${s.from} and up` : `Ages ${s.from} to ${s.to}`, ...s.tags].map(t => el("span", {}, t)))));
+  }));
+}
+draw();
+</script>
+</body>
+</html>
