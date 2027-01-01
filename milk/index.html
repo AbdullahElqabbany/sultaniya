@@ -96,6 +96,7 @@ function apply(st, e) {
     st.coins = Math.max(0, st.coins - 2 * num(st, "cheated"));
     for (const f of Object.keys(st.flags)) if (f.startsWith("wrong_")) delete st.flags[f];
   }
+  if (e.topup) st.coins = Math.max(st.coins, e.topup);
   return st.coins - before;
 }
 // An event's own effects apply on leaving it, so a reload can't apply them twice.
@@ -223,7 +224,7 @@ function draw(moved = true) {
   $("coins").textContent = `${st.coins} of ${L.coins(story.goal)}`;
   if (e.end) $("coins").hidden = true;
   drawScene(e);
-  const title = el("h2", { tabIndex: -1 }, e.title || e.who || part.name), body = [], side = [];
+  const title = el("h2", { tabIndex: -1 }, e.titles?.find(t => passes(st, t.if)).text || e.title || e.who || part.name), body = [], side = [];
   const onward = button(L.continue, step(() => next(story, st)), "go");
   if (st.out) {
     const o = st.out, c = e.choices?.[o.k];

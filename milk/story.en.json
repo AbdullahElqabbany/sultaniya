@@ -904,6 +904,18 @@
           ]
         },
         {
+          "if": "cheated=0, !cameclean, coins<30",
+          "title": "A knock at the door",
+          "say": [
+            "You've counted the coins four times. It isn't thirty. Then someone knocks.",
+            "It's Umm Khalid, and her sister, and the baker, and behind them Abu Yusuf with a pot that leans.",
+            "“We want milk every morning for the whole month,” says Umm Khalid. “From you, not from anybody else. So we're paying now, before you get too famous.”",
+            "“I've bought milk in this lane for twenty years,” says the baker. “With you, I don't have to taste it first.”",
+            "They put their coins on the mat, one after another. You count again. **Thirty.** Hamza counts too, and gets forty."
+          ],
+          "topup": 30
+        },
+        {
           "if": "coins>=30",
           "who": "Abu Salih",
           "say": [
@@ -961,6 +973,10 @@
             },
             {
               "if": "silent",
+              "text": "In the morning you open the stall and line up your jugs. Umm Khalid walks past. The baker walks past. By noon the milk is still there, and nobody has asked for a single cup."
+            },
+            {
+              "if": "silent",
               "text": "It isn't too late. Everyone on the lane will still be there in the morning, and so will you."
             },
             {
@@ -1001,6 +1017,19 @@
             },
             {
               "text": "Outside, very far away, you think you can hear camel bells."
+            }
+          ],
+          "titles": [
+            {
+              "if": "silent",
+              "text": "The quiet stall"
+            },
+            {
+              "if": "cameclean",
+              "text": "A clean start"
+            },
+            {
+              "text": "The best stall in Madinah"
             }
           ]
         }

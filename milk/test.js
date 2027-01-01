@@ -2,9 +2,9 @@
 const fs = require("fs"), path = require("path");
 const story = JSON.parse(fs.readFileSync(path.join(__dirname, "story.en.json"), "utf8"));
 const rules = fs.readFileSync(path.join(__dirname, "index.html"), "utf8").match(/<script id="rules">([\s\S]*?)<\/script>/)[1];
-const R = new Function(rules + "; return { canPick, num, eventOf, newGame, next, choose, pour, handOver, addWater, feed };")();
+const R = new Function(rules + "; return { passes, canPick, num, eventOf, newGame, next, choose, pour, handOver, addWater, feed };")();
 const any = n => Math.floor(Math.random() * n), N = 3000;
-let bad = 0;
+let bad = 0, honestLost = 0, silentWon = 0;
 const check = (name, ok) => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name); };
 const seen = new Set(), rows = {};
 // water: chance of each splash. feed: chance each night. quiet: short pots go unmentioned. own: admits it when asked. poor: gives to those who can't pay.
@@ -35,6 +35,8 @@ for (const [name, p] of Object.entries(PLAYERS)) {
       if (st.good < 0 || st.mixed < 0 || st.coins < 0) throw new Error("below zero");
       R.next(story, st);
     }
+    if (!st.flags.silent && !st.flags.cameclean && !st.flags.paid) honestLost++;
+    if (st.flags.silent && R.eventOf(story, st).titles.find(t => R.passes(st, t.if)).text === story.parts.at(-1).events.at(-1).titles.at(-1).text) silentWon++;
     if (st.flags.paid) r["pays all 30"]++;
     if (st.flags.time) r["gets more time"]++;
     if (st.flags.cameclean) r["came clean"]++;
@@ -48,9 +50,11 @@ console.table(rows);
 const all = story.parts.flatMap((p, i) => p.events.map((_, k) => i + "/" + k));
 check("nobody gets stuck", true);
 const honest = rows["honest and kind"], cheat = rows["waters a lot, never admits it"];
+check("everyone who was honest wins", honestLost === 0);
+check("nobody who cheated and hid it gets the winning ending", silentWon === 0);
 check("watering pays well by day 3", cheat["after day 3"] >= honest["after day 3"] + 6);
 check("watering leaves more coins than being kind and honest", cheat["before paying"] > honest["before paying"]);
-check("the honest player can still be a little short", honest["before paying"] >= 24 && honest["before paying"] < 30);
+check("honesty is hard: the kind player is short before the last evening", honest["before paying"] >= 24 && honest["before paying"] < 30);
 check("every scene comes up", all.every(x => seen.has(x)));
 if (!all.every(x => seen.has(x))) console.log("     never seen:", all.filter(x => !seen.has(x)).join(" "));
 check("no long dashes", !/[\u2013\u2014]/.test(JSON.stringify(story)));
