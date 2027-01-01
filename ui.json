@@ -72,7 +72,8 @@
       "openBudget": "Open the chest",
       "gotIt": "Got it",
       "next": "Next",
-      "progress": "Progress through the game: {n} percent"
+      "progress": "Progress through the game: {n} percent",
+      "allStories": "All stories"
     },
     "ar": {
       "langName": "العربية",
@@ -140,7 +141,8 @@
       "openBudget": "افتح الخزينة",
       "gotIt": "فهمت",
       "next": "التالي",
-      "progress": "تقدّمك في اللعبة: {n} بالمئة"
+      "progress": "تقدّمك في اللعبة: {n} بالمئة",
+      "allStories": "كل القصص"
     }
   }
 }

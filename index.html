@@ -8,136 +8,78 @@
 <title>Tarsus</title>
 <script>if (!new URLSearchParams(location.search).has("story")) location.replace("stories.html");</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='%238a5320'%3E%3Cpath d='M-7-7H7V7H-7z'/%3E%3Cpath d='M-7-7H7V7H-7z' transform='rotate(45)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="look.css">
 <style>
-@font-face { font-family: Amiri; font-weight: 400; font-display: swap; src: url(fonts/amiri-arabic-400-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url(fonts/amiri-arabic-700-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: Amiri; font-display: swap; src: url(fonts/amiri-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-arabic.woff2); unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
-/* The shapes follow ayatulquran.com: floating pills, a printed frame around the page, tinted passages. */
-:root { --land: #f6f0e3; --paper: #fffdf8; --page: #fdf9f0; --ink: #2b2118; --soft: #6b5a45; --accent: #84501f; --tint: #f5e8d2; --line: #dccdb2; --frame: #a87a45; --low: #a3281c; --hole: #fdf9f0; --shade: 0 1px 5px #2b211826; --go: #2b2118; --ongo: #fff;
-  --ui: Readex, system-ui, sans-serif; --book: Amiri, "Palatino Linotype", Georgia, serif; }
-@media (prefers-color-scheme: dark) {
-  :root { --land: #1a1612; --paper: #2d261e; --page: #221c16; --ink: #ece2d1; --soft: #b9a98f; --accent: #dfad6d; --tint: #382c1d; --line: #4a3e2d; --frame: #8d6a3f; --low: #f08a76; --hole: #221c16; --shade: 0 1px 5px #0007; --go: #dfad6d; --ongo: #1f1810; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--land); color: var(--ink); font: 400 17px/1.55 var(--ui); }
-main, .wrap { max-width: 37rem; margin: 0 auto; padding: 0 12px; }
-main { padding-top: 8px; padding-bottom: 2.5rem; }
-h1, h2, h3, p, ul { margin: 0; }
-h1, h2 { font: 400 1.6em/1.3 var(--book); margin-bottom: .5em; }
-h3 { font: 500 16px/1.4 var(--ui); color: var(--accent); margin: 1.5em 0 .4em; }
-:lang(ar) h1, :lang(ar) h2 { font-weight: 700; }
-h1:focus, h2:focus, .said:focus { outline: none; }
-p { margin-bottom: .75em; overflow-wrap: break-word; }
-a { color: var(--accent); overflow-wrap: anywhere; }
-ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
-.small { font: 400 15px/1.5 var(--ui); color: var(--soft); margin-bottom: .4em; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-
-#bar { padding: 10px 0 4px; font-size: 13.5px; line-height: 1.3; }
-#top { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
-#top button, #top span { width: auto; min-height: 0; margin: 0; padding: 7px 13px; border-radius: 18px; background: var(--paper); box-shadow: var(--shade); font: inherit; white-space: nowrap; }
-#top #lang { margin-inline-start: auto; }
-#scores { display: flex; gap: 10px; padding: 0 4px; }
-#scores div { flex: 1 1 0; min-width: 0; white-space: nowrap; }
-#scores i { display: block; height: 4px; margin-top: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
-#scores b { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
-#scores .low { color: var(--low); font-weight: 600; }
+/* Fonts, sizes, gaps, colours and buttons are in look.css. This is only what this page adds. */
+#scores { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s) var(--m); max-width: 72rem; margin: 0 auto; padding: var(--s) var(--m) 0; font-size: var(--small); }
+#scores i { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#scores b { display: block; height: 100%; background: var(--accent); }
+#scores .low { color: var(--low); font-weight: 500; }
 #scores .low b { background: var(--low); }
-@media (max-width: 480px) { #scores { gap: 6px; padding: 0 1px; font-size: 11.5px; letter-spacing: -.02em; } }
-/* The title screen shows only the language button. */
-#bar.plain #top > :not(#lang), #bar.plain #scores { display: none; }
+/* The title screen shows only the way home and the language. */
+#bar.plain :is(#chapter, #purse, #scores), #bar:not(.plain) #home, .pouring #purse { display: none; }
+/* On a phone the picture is a light background, except on the title. */
+@media (max-width: 859px) {
+  #scores { grid-template-columns: repeat(3, 1fr); grid-auto-flow: row; }
+  #bar:not(.plain) ~ .two .picture { position: fixed; inset: 0; z-index: -1; aspect-ratio: auto; border-radius: 0; background: none; --hole: var(--land); pointer-events: none; }
+  #bar:not(.plain) ~ .two .picture svg { height: 50%; opacity: .2; }
+  #bar:not(.plain) ~ .two .picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 15%, var(--land) 50%); }
+}
+:root[data-story="station"] { --land: #faf5ea; --accent: #1c6270; --tint: #e0eeec; }
+@media (prefers-color-scheme: dark) { :root[data-story="station"] { --land: #131a1d; --paper: #20292d; --ink: #e9e4d6; --soft: #a9b5b3; --accent: #7fc4cd; --tint: #213539; --line: #37464a; } }
 
-/* One screen, one short text, one thing to do. Everything else opens in a window. */
-.page { padding: .2em 8px 0; font: 400 var(--read, 21px)/1.5 var(--book); }
-:lang(ar) .page, :lang(ar) #pop { line-height: 1.65; }
-.page p { margin-bottom: .6em; }
-[hidden] { display: none !important; }
-#behind { position: fixed; inset: 0; z-index: -1; color: var(--frame); --hole: var(--land); pointer-events: none; }
-#behind svg { display: block; width: 100%; height: 55%; opacity: .22; }
-#behind::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 20%, var(--land) 56%); }
-:root[data-story="station"] { --land: #faf5ea; --accent: #1c6270; --tint: #e0eeec; --frame: #5b9097; --go: #17464f; }
-:root[data-story="station"] #behind svg { opacity: .32; }
-@media (prefers-color-scheme: dark) { :root[data-story="station"] { --land: #131a1d; --paper: #20292d; --ink: #e9e4d6; --soft: #a9b5b3; --accent: #7fc4cd; --tint: #213539; --line: #37464a; --frame: #4d858c; --go: #7fc4cd; } }
-#pop { width: min(34rem, calc(100vw - 20px)); max-height: calc(100dvh - 20px); margin: auto; padding: 18px 18px 10px; border: 0; border-radius: 24px; overflow: auto; background: var(--land); color: var(--ink); box-shadow: 0 8px 40px #0005; font: 400 var(--read, 20px)/1.45 var(--book); }
-#pop::backdrop { background: #1a120a8c; }
-#pop h2 { font-size: 1.3em; margin-bottom: .4em; padding-inline-end: 44px; }
-#pop .group { margin: 14px 0 0; }
-#pop button { font: 400 17px/1.4 var(--ui); }
-#pop button.go { font-weight: 500; }
-#pop .shut { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; min-height: 44px; margin: 0; padding: 0; background: none; box-shadow: none; text-align: center; font-size: 22px; }
-.jobs { display: grid; gap: 8px; }
-.jobs button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; min-height: 46px; margin: 0; padding: 9px 16px; }
+/* Everything but the story opens in a window over the page. */
+#pop { width: min(36rem, calc(100vw - 2 * var(--s))); max-height: calc(100dvh - 2 * var(--s)); margin: auto; padding: var(--l); border: 0; border-radius: 16px; overflow: auto; background: var(--land); color: var(--ink); box-shadow: 0 8px 40px #0005; }
+#pop::backdrop { background: #1a120a99; }
+#pop h2 { padding-inline-end: var(--xl); }
+#pop .shut { position: absolute; top: var(--m); inset-inline-end: var(--m); width: 48px; padding: 0; background: none; box-shadow: none; text-align: center; font-size: var(--heading); line-height: 1; }
+@media (max-width: 859px) { #pop { padding: var(--m); } #pop .group { margin-top: var(--m); } #pop .jobs button { min-height: 44px; padding-block: 8px; } #pop .shut { top: var(--s); inset-inline-end: var(--s); } }
+.jobs { margin-top: var(--m); }
+.jobs button { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--m); }
 .jobs button > .small { flex-basis: 100%; order: 1; }
-.jobs button > .price { flex: none; order: 0; margin: 0; }
-@media (min-width: 700px) { #pop.wide { width: min(50rem, calc(100vw - 40px)); } .jobs { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 699px) { .jobs button:not(.last) > .small:not(.price) { display: none; } }
-.pair { display: flex; gap: 10px; }
-.pair button { margin-bottom: 10px; text-align: center; }
-.more { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
-.more button { width: auto; min-height: 42px; margin: 0; padding: 8px 15px; font-size: 15px; }
-.pouring #purse { display: none; }
-@media (min-width: 900px) and (min-height: 760px) { main.scene { padding-top: 7vh; } main, .wrap { max-width: 42rem; } }
-.things, .pots { display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
-.things button, .pots button { flex: 1 1 0; max-width: 130px; min-width: 0; margin: 0; padding: 6px 2px; background: none; box-shadow: none; text-align: center; font-size: 15px; line-height: 1.25; }
-.things svg { display: block; width: 52px; height: 52px; margin: 0 auto 4px; }
-.things button.ask { box-shadow: none; }
-.pots svg { display: block; width: 100%; max-width: 76px; margin: 0 auto 6px; }
-.pots button:disabled { box-shadow: none; color: inherit; }
-@media (max-height: 640px) { .pots svg { max-width: 54px; } .store svg { width: 40px; } }
-.dots { display: flex; justify-content: center; gap: 5px; margin-top: 6px; }
+.jobs button > .price { flex: none; order: 0; }
+@media (min-width: 860px) { #pop.wide { width: 52rem; } .jobs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 859px) { .jobs button:not(.last) > .small:not(.price) { display: none; } }
+.pair { grid-auto-flow: column; grid-auto-columns: 1fr; }
+.more { display: flex; flex-wrap: wrap; gap: var(--s); margin-top: var(--l); }
+.more + .group { margin-top: var(--m); }
+
+/* What someone says, and what changed. */
+.said { margin-bottom: var(--m); padding-inline-start: var(--m); border-inline-start: 3px solid var(--accent); }
+.said p:last-child { margin-bottom: 0; }
+.kind, .verdict, .price, .said .small { color: var(--accent); font-weight: 500; }
+.crisis .kind, .crisis .verdict, .down { color: var(--low); }
+button:disabled .price { color: inherit; }
+.verdict { font: 500 var(--text)/1.5 var(--ui); margin-bottom: 0; }
+.change { display: flex; flex-wrap: wrap; gap: 0 var(--l); font: 500 var(--text)/1.5 var(--ui); }
+.change span:not(.down) { color: var(--accent); }
+.rows { list-style: none; padding: 0; }
+.rows li { border-top: 1px solid var(--line); padding: var(--s) 0; }
+.read li strong { font: 500 var(--text)/1.5 var(--ui); }
+.read > p:last-child, .read > ul:last-child { margin-bottom: 0; }
+
+/* The water station: things to tap, pots to fill, jugs to share. */
+.things, .pots { display: flex; align-items: flex-start; gap: var(--s); }
+.things button, .pots button { flex: 1 1 0; min-width: 0; padding: var(--s) 0; background: none; box-shadow: none; text-align: center; font-size: var(--small); }
+.things svg, .pots svg { display: block; width: 100%; max-width: 72px; margin: 0 auto var(--s); }
+.things svg { max-width: 56px; }
+@media (max-height: 670px) { .pots svg { max-width: 48px; } .store svg { width: 40px; } }
+.dots { display: flex; justify-content: center; gap: 4px; margin-top: var(--s); }
 .dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .dots .on { background: var(--accent); }
-.store { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; font-weight: 500; }
-.store svg { width: 54px; }
-.store button { width: auto; min-height: 40px; margin: 0; padding: 7px 16px; font-size: 15px; }
-.page.crisis { padding-inline-start: 14px; border-inline-start: 4px solid var(--low); }
-.kind { color: var(--accent); font-weight: 500; }
-.crisis .kind { color: var(--low); }
-.verdict { font: 600 19px/1.4 var(--ui); color: var(--accent); margin-bottom: .3em; }
-.crisis .verdict { color: var(--low); }
-.said { margin: .9em -.5em; padding: .5em .6em .1em; border-radius: 10px; background: var(--tint); }
-.said p { margin-bottom: .4em; }
-.change { display: flex; flex-wrap: wrap; gap: 8px; margin: .9em 0 .6em; font: 500 15px/1.3 var(--ui); }
-.change span { padding: 6px 12px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); }
-.change .down { color: var(--low); }
-.rows { list-style: none; padding: 0; }
-.rows li { border-top: 1px solid var(--line); padding: .3em 0; }
-.rows .small { margin: 0; }
-.rows strong, .page li strong, #pop li strong { font: 500 16px/1.5 var(--ui); }
-
-button { display: block; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 12px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-@media (hover: hover) { button:hover:enabled { background: var(--tint); } button.go:hover { background: var(--go); } }
-button:active:enabled { transform: scale(.985); }
-button:focus-visible { border-radius: 22px; }
-button:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); cursor: default; }
-button[aria-pressed="true"] { background: var(--tint); box-shadow: inset 0 0 0 2px var(--accent); }
-button .small { display: block; margin: 2px 0 0; }
-button .price { color: var(--accent); }
-button:disabled .price { color: inherit; }
-button.ask { background: none; box-shadow: inset 0 0 0 1px var(--frame); }
-button.go { background: var(--go); color: var(--ongo); text-align: center; font-weight: 500; }
-.group { margin: 14px 0 0; }
-.group > .small { margin-inline-start: 8px; }
-.title { padding-top: 5vh; }
-.title .page { text-align: center; }
-.title .page svg { width: 100%; height: 120px; color: var(--frame); }
-.title h1 { font-size: 3.1em; margin: .35em 0 .2em; }
-.title button { text-align: center; }
-#lang { position: relative; width: auto; min-height: 0; margin: 0; margin-inline-start: auto; border-radius: 18px; white-space: nowrap; }
-#lang::after { content: ""; position: absolute; inset: -7px -5px; } /* a bigger area to tap */
+.store { display: flex; align-items: center; gap: var(--m); font-weight: 500; }
+.store svg { width: 56px; }
 </style>
 </head>
 <body>
-<header id="bar" class="plain"><div class="wrap">
-  <div id="top"><button id="chapter" type="button"></button><span id="purse"></span><button id="lang" type="button" hidden></button></div>
+<header id="bar" class="plain">
+  <div class="top"><a id="home" class="button pill" href="stories.html"></a><button id="chapter" class="pill" type="button"></button><span id="purse"></span><button id="lang" class="pill" type="button" hidden></button></div>
   <div id="scores"></div>
-</div></header>
-<div id="behind" aria-hidden="true"></div>
-<main id="page"><p>…</p></main>
-<dialog id="pop"></dialog>
+</header>
+<div class="two"><div id="behind" class="picture" aria-hidden="true"></div><main id="page"><p>…</p></main></div>
+<dialog id="pop" class="read"></dialog>
 <script src="places.js"></script>
+<script src="turn.js"></script>
 <script src="analytics.js"></script>
 
 <!-- Game rules: no page access and no text in here, so test.js can run them on their own. -->
@@ -339,7 +281,7 @@ function popup(kids, { locked = false, wide = false } = {}) {
   const shut = button("×", () => pop.close(), "shut");
   shut.setAttribute("aria-label", T.close);
   pop.replaceChildren(...(locked ? [] : [shut]), ...kids);
-  pop.className = wide ? "wide" : "";
+  pop.className = wide ? "read wide" : "read";
   pop.dataset.locked = locked ? "yes" : "";
   if (!pop.open) pop.showModal();
   fitPop();
@@ -350,31 +292,10 @@ pop.oncancel = e => { if (pop.dataset.locked) e.preventDefault(); };
 pop.onclose = () => { if (!pop.open && pop.dataset.locked && st?.result) draw(); };
 pop.onclick = e => { if (e.target === pop && !pop.dataset.locked) pop.close(); };
 
-// Long texts get a little smaller, down to 18px, so that a screen needs no scrolling.
-function fit(box, fits) {
-  for (const size of box === pop ? [20, 19, 18, 17] : [...(innerWidth > 899 ? [24, 23, 22] : []), 21, 20, 19, 18]) {
-    box.style.setProperty("--read", size + "px");
-    if (fits()) return;
-  }
-}
-// A text that is still too long turns like a book: the rest of it waits behind a Next button.
-function turn(box, body, actions, fits, from = 0) {
-  box.querySelector(".turn")?.remove();
-  const parts = body.flatMap(e => e.tagName === "UL" ? [...e.children] : [e]);
-  const see = end => { parts.forEach((p, i) => { p.hidden = i < from || i >= end; }); actions.forEach(a => { a.hidden = end < parts.length; }); };
-  see(parts.length);
-  fit(box, fits);
-  if (fits() || parts.length - from < 2) return;
-  let end = parts.length;
-  const next = group(button(T.next, () => { turn(box, body, actions, fits, end); drawnAt = performance.now(); box.querySelector("h1, h2")?.focus({ preventScroll: true }); }, "go"));
-  next.classList.add("turn");
-  box.append(next);
-  do see(--end); while (!fits() && end > from + 1);
-}
 const fitPage = () => turn(page, [...page.querySelectorAll(".page > :not(h1, h2, .kind)")], [...page.children].slice(1).filter(a => !a.classList.contains("turn")),
-  () => document.documentElement.scrollHeight <= innerHeight);
+  () => document.documentElement.scrollHeight <= innerHeight, T.next, () => { drawnAt = performance.now(); });
 const fitPop = () => turn(pop, [...pop.querySelectorAll(":scope > :not(h2, .shut, .group, .jobs)")], [...pop.querySelectorAll(":scope > .group:not(.turn)")],
-  () => pop.scrollHeight <= pop.clientHeight);
+  () => pop.scrollHeight <= pop.clientHeight, T.next, () => { drawnAt = performance.now(); });
 addEventListener("resize", () => fitPage());
 
 function drawBar(money = st.money, men = st.men) {
@@ -395,10 +316,9 @@ function drawBar(money = st.money, men = st.men) {
 function show(parts, actions, kind = "") {
   pop.dataset.locked = "";
   if (pop.open) pop.close();
-  page.className = "scene";
-  page.replaceChildren(el("article", { className: "page " + kind }, ...parts), ...actions);
+  page.replaceChildren(el("article", { className: "page read " + kind }, ...parts), ...actions);
   const scene = st && story.nodes[st.id].place ? [story.nodes[st.id].place, story.nodes[st.id].sky] : story.cover;
-  $("behind").innerHTML = scene ? scenery(...scene) : st ? place(scenes[st.id]) : "";
+  $("behind").innerHTML = scene ? scenery(...scene) : place(st ? scenes[st.id] : "walls");
   fitPage();
   drawnAt = performance.now();
   scrollTo(0, 0);
@@ -408,7 +328,7 @@ function show(parts, actions, kind = "") {
 
 const goalsOf = chapter => story.chapters[chapter].goals.map(g => g.text);
 // Small buttons that open more in a window, for anyone who wants it.
-const more = items => el("div", { className: "more" }, ...items.map(([title, ...kids]) => button(title, () => popup([heading("h2", title), ...kids]))));
+const more = items => el("div", { className: "more" }, ...items.map(([title, ...kids]) => button(title, () => popup([heading("h2", title), ...kids]), "pill")));
 $("chapter").onclick = () => popup([heading("h2", T.yearGoals), list(goalsOf(st.chapter))]);
 
 function draw() {
@@ -425,12 +345,12 @@ function draw() {
   const open = openChoices(story, st), used = st.used[st.id];
   if (!open.length) return show(body, [...sources, onward(node.next)], node.kind);
 
-  const choose = () => popup([heading("h2", T.choose), ...open.map(i => {
+  const choose = () => popup([heading("h2", T.choose), group(...open.map(i => {
     const c = node.choices[i], price = priceOf(c.cost), ok = canAfford(st, c.cost);
     const b = button(c.label, () => step(() => pick(story, st, i)), "", "", ok ? price : `${price}. ${T.notEnough}`);
     b.disabled = !ok;
     return b;
-  })]);
+  }))]);
   const reply = q => popup([heading("h2", q.who), ...q.say.map(para), group(button(T.decide, choose, "go"))]);
   const askable = used === undefined ? (node.ask || []).filter(q => passes(st, q.if)) : [];
   const people = askable.map(q => {
@@ -438,7 +358,7 @@ function draw() {
     if (things[q.thing]) b.insertAdjacentHTML("afterbegin", things[q.thing]);
     return b;
   });
-  const advice = () => popup([heading("h2", T.ask), ...(st.chapter === 1 ? [small(T.askHow)] : []), el("div", { className: askable[0].thing ? "things" : "" }, ...people)]);
+  const advice = () => popup([heading("h2", T.ask), ...(st.chapter === 1 ? [small(T.askHow)] : []), el("div", { className: "group" + (askable[0].thing ? " things" : "") }, ...people)]);
   const before = used !== undefined ? [button(t("said", { who: node.ask[used].who }), () => reply(node.ask[used]))] : askable.length ? [button(T.advice, advice)] : [];
   show(body, [el("div", { className: "group pair" }, ...before, button(T.decide, choose, "go"))], node.kind);
 }
@@ -507,7 +427,7 @@ function drawPlan(node) {
     rest.textContent = t("budgetLeft", { what: supplies({ money: left("money"), men: left("men") }) });
   }
   const chest = () => {
-    popup([heading("h2", node.title), rest, el("div", { className: "jobs" }, ...jobs),
+    popup([heading("h2", node.title), rest, el("div", { className: "group jobs" }, ...jobs),
       group(button(T.budgetDone, () => step(() => spend(story, st, [...picks].sort((a, b) => a - b))), "go"))], { wide: true });
     refresh();
   };
@@ -568,11 +488,6 @@ function drawEnding(node) {
   ], [more([[T.man, ...story.portraits.find(p => passes(st, p.if)).text.map(para)]]), group(...(!won && st.level === "easy" ? [button(T.restartChapter, () => step(() => { st = restartChapter(story, st); }), "go")] : []), again)], won || node.honour ? "" : "crisis");
 }
 
-const PATTERN = `<svg aria-hidden="true"><defs><pattern id="stars" width="40" height="40" patternUnits="userSpaceOnUse">
-  <g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 10H30V30H10z"/><path d="M10 10H30V30H10z" transform="rotate(45 20 20)"/>
-  <path d="M0 5.9 5.9 0M34.1 0 40 5.9M40 34.1 34.1 40M5.9 40 0 34.1M0 20H5.9M34.1 20H40M20 0V5.9M20 34.1V40"/></g></pattern></defs>
-  <rect width="100%" height="100%" fill="url(#stars)"/></svg>`;
-
 function savedGame() {
   const s = recall(SAVE), node = s && story.nodes[s.id];
   return node && story.chapters[s.chapter] && node.kind !== "ending" ? s : null;
@@ -590,13 +505,11 @@ function drawTitle() {
       }
       countPlay("start", NAME);
       step(() => { st = newGame(story, level); });
-    }, "", T[level + "About"]);
+    }, saved || level !== "easy" ? "" : "go", T[level + "About"]);
     return b;
   };
   $("bar").className = "plain";
   show([heading("h1", story.title)], [group(...(saved ? [button(T.continueGame, () => { st = saved; draw(); }, "go")] : []), start("easy"), start("hard"))]);
-  page.className = "title";
-  page.querySelector(".page").insertAdjacentHTML("afterbegin", story.cover ? "" : PATTERN);
 }
 
 const storyFile = code => `${NAME}.${code}.json`;
@@ -613,6 +526,7 @@ async function useLanguage(code) {
   document.documentElement.lang = code;
   document.documentElement.dir = T.dir;
   document.title = story.title;
+  $("home").textContent = T.allStories;
   st ? draw() : drawTitle();
   document.fonts?.ready.then(() => fitPage());
 }

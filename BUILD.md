@@ -52,15 +52,17 @@ The owner's rule: simplicity. One short text and one thing to do per screen, and
 
 The top row shows the chapter, the money and men left, the language, and one thin line of visible scores.
 
-A text that is too long for the screen first gets smaller, down to 18px, and then turns like a book with a Next button. Write short enough that this is rare.
+A text that is too long for the screen turns like a book, with a Next button (`turn.js`). Write short enough that this is rare.
 
 ## Look
 
-- A light picture of the place behind the top of the page. No frames or boxes around the story.
-- Buttons are floating pills with a soft shadow and no border. The main button is a dark filled pill.
-- Amiri for the story, Readex for everything else. One column, about 65 characters wide.
-- Warm paper background with dark ink, and a dark mode that follows the system setting.
-- Buttons work with the keyboard and are easy to tap, and text meets normal contrast rules.
+Every page uses `look.css`. Use its sizes, gaps and colours, and don't add new ones to a page.
+
+- **Contrast.** Big differences or none. Two fonts: Amiri for titles and the story, Readex for everything else. Five sizes: 44, 28, 21 (18 on phones), 17 and 15. One accent colour, for the main button and for what matters. Red only for losses.
+- **Repetition.** Every screen is the same: a row at the top, the picture, then the text beside it. On phones they stack, and during a game the picture is a light background. Only things you can tap look like buttons, and each screen has one filled button.
+- **Alignment.** Everything starts on the same edge, button labels too. Nothing is centred, except names under pictures you tap.
+- **Proximity.** Four gaps: 8, 16, 24 and 40. Things that belong together are 8 apart. A note about a button goes inside the button.
+- Dark mode follows the system setting. Buttons work with the keyboard and are easy to tap, and text meets normal contrast rules.
 - No pictures of people.
 - The layout works left to right and right to left. Use logical CSS (`margin-inline-start`, `text-align: start`), never `left` or `right`. Arabic uses Arabic numerals (١٢٣), set by `numbers` in `ui.json`.
 

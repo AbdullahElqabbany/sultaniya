@@ -1,0 +1,57 @@
+/* The look of every page. Two fonts, five sizes, four gaps, one accent colour, and everything starts on the same edge. */
+@font-face { font-family: Amiri; font-weight: 400; font-display: swap; src: url(fonts/amiri-arabic-400-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url(fonts/amiri-arabic-700-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; font-display: swap; src: url(fonts/amiri-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-arabic.woff2); unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+:root {
+  --land: #f6f0e3; --paper: #fffdf8; --ink: #2b2118; --soft: #6b5a45; --accent: #84501f; --onaccent: #fff; --tint: #f0e2c8; --line: #dccdb2; --low: #a3281c; --shade: 0 1px 4px #2b211830;
+  --title: 44px; --heading: 28px; --read: 18px; --text: 17px; --small: 15px;
+  --s: 8px; --m: 16px; --l: 24px; --xl: 40px; --para: var(--s);
+  --ui: Readex, system-ui, sans-serif; --book: Amiri, "Palatino Linotype", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root { --land: #1a1612; --paper: #2d261e; --ink: #ece2d1; --soft: #b9a98f; --accent: #dfad6d; --onaccent: #1f1810; --tint: #382c1d; --line: #4a3e2d; --low: #f08a76; --shade: 0 1px 4px #0007; } }
+@media (min-width: 860px) { :root { --read: 21px; --para: var(--m); } }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--land); color: var(--ink); font: 400 var(--text)/1.5 var(--ui); }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font: 400 var(--heading)/1.3 var(--book); margin-bottom: var(--s); }
+h1 { font-size: var(--title); line-height: 1.2; }
+:lang(ar) h1, :lang(ar) h2 { font-weight: 700; }
+h1:focus, h2:focus { outline: none; }
+h3 { font: 500 var(--small)/1.5 var(--ui); color: var(--accent); margin-top: var(--m); }
+p { margin-bottom: var(--para); overflow-wrap: break-word; }
+ul { padding-inline-start: 1.1em; margin-bottom: var(--m); }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.read { font: 400 var(--read)/1.5 var(--book); }
+:lang(ar) .read { line-height: 1.65; }
+.read strong { font-weight: 400; color: var(--accent); }
+.small { font: 400 var(--small)/1.5 var(--ui); color: var(--soft); margin-bottom: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Only things you can tap look like buttons. */
+.button, button { display: block; width: 100%; min-height: 48px; padding: 11px var(--m); border: 0; border-radius: 24px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: 400 var(--text)/1.5 var(--ui); text-align: start; text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button .small { display: block; }
+button.go { background: var(--accent); color: var(--onaccent); font-weight: 500; }
+button.go .small { color: inherit; }
+button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+button:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); cursor: default; }
+@media (hover: hover) { button:hover:enabled:not(.go), .button:hover { box-shadow: inset 0 0 0 1px var(--accent); } button.go:hover { opacity: .9; } }
+.pill { width: auto; min-height: 40px; padding: 8px var(--m); font-size: var(--small); white-space: nowrap; }
+.group { display: grid; gap: var(--s); margin-top: var(--l); }
+
+/* Every screen: a row at the top, then the picture beside the text. On a phone they stack. */
+.top, .two { max-width: 72rem; margin: 0 auto; padding: var(--m); }
+.top { display: flex; align-items: center; gap: var(--m); padding-bottom: 0; font-size: var(--small); white-space: nowrap; }
+.top > :last-child { margin-inline-start: auto; }
+.picture { aspect-ratio: 2; border-radius: 16px; overflow: hidden; background: var(--tint); color: var(--accent); --hole: var(--tint); }
+.picture > svg { display: block; width: 100%; height: 100%; }
+.two > :last-child { padding-top: var(--l); }
+@media (max-width: 859px) { .pill { padding: 8px 12px; } .top { gap: var(--s); } .two > :last-child { padding-top: var(--m); } }
+@media (min-width: 860px) {
+  .two { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: var(--xl); align-items: start; padding-top: var(--l); }
+  .two > :last-child { padding-top: 0; }
+  .picture { aspect-ratio: 10 / 7; }
+}

@@ -6,54 +6,29 @@
 <meta name="color-scheme" content="light dark">
 <title>The Milk Stall</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b5623c' d='M8 3h8v3c4 3 5 6 5 9 0 4-3 6-9 6s-9-2-9-6c0-3 1-6 5-9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../look.css">
 <style>
-@font-face { font-family: Amiri; font-display: swap; src: url(../fonts/amiri-latin-400-normal.woff2); }
-@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(../fonts/readex-latin.woff2); }
-:root { --land: #f6f0e3; --paper: #fffdf8; --ink: #2b2118; --soft: #6b5a45; --accent: #84501f; --line: #dccdb2; --shade: 0 1px 5px #2b211826; --go: #2b2118; --ongo: #fff; }
-@media (prefers-color-scheme: dark) { :root { --land: #1a1612; --paper: #2d261e; --ink: #ece2d1; --soft: #b9a98f; --accent: #dfad6d; --line: #4a3e2d; --shade: 0 1px 5px #0007; --go: #dfad6d; --ongo: #1f1810; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--land); color: var(--ink); font: 400 17px/1.5 Readex, system-ui, sans-serif; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 72rem; margin: 0 auto; padding: 10px 12px; font-size: 15px; }
-header span, header a { padding: 6px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--shade); color: inherit; text-decoration: none; white-space: nowrap; }
-main { max-width: 72rem; margin: 0 auto; padding: 0 12px 2.5rem; }
-#scene { position: relative; aspect-ratio: 10 / 7; border-radius: 18px; overflow: hidden; container-type: inline-size; }
-#scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.thing { position: absolute; transform: translateX(-50%); padding: 0; border: 0; background: none; color: #fff6e6; font: 500 max(13px, 2.3cqw)/1.25 Readex, system-ui, sans-serif; text-align: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Fonts, sizes, gaps, colours and buttons are in look.css. */
+#scene { position: relative; aspect-ratio: 10 / 7; container-type: inline-size; }
+#scene > svg { position: absolute; inset: 0; }
+.thing { position: absolute; transform: translateX(-50%); width: auto; min-height: 0; padding: 0; border-radius: var(--s); background: none; box-shadow: none; color: #fff6e6; font: 500 max(13px, 2.3cqw)/1.25 var(--ui); text-align: center; }
 .thing svg { display: block; width: 100%; margin: 0 auto 4px; overflow: visible; }
 .thing[data-key="theirs"] svg { width: 57%; }
-button.thing { cursor: pointer; }
+button.thing:enabled:hover { box-shadow: none; }
 button.thing:enabled svg { filter: drop-shadow(0 0 7px #ffe9b8); }
 button.thing:hover:enabled svg { transform: translateY(-3px); }
-#talk { padding: 16px 4px 0; }
-h1, h2, p, ul { margin: 0; }
-h1, h2 { font: 400 1.7em/1.25 Amiri, Georgia, serif; margin-bottom: .35em; }
-h1 { font-size: 2.8em; }
-h1:focus, h2:focus { outline: none; }
-#talk p { font: 400 21px/1.5 Amiri, Georgia, serif; margin-bottom: .6em; }
-#talk .small, .small { font: 400 15px/1.5 Readex, system-ui, sans-serif; color: var(--soft); }
-.coin.missed { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
-.gap { color: var(--accent); font-weight: 500; margin: 12px 0 0; }
-.pick:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); cursor: default; }
-.coin { display: inline-block; padding: 5px 13px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); font-weight: 500; color: var(--accent); }
-.go, .pick { display: block; width: 100%; min-height: 48px; margin: 10px 0 0; padding: 11px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; }
-.go { background: var(--go); color: var(--ongo); text-align: center; font-weight: 500; }
-.go:disabled { opacity: .45; cursor: default; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-details { margin-top: 24px; padding: 12px 18px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); font-size: 15px; }
-summary { cursor: pointer; font-weight: 500; }
-details ul { padding-inline-start: 1.1em; margin: .7em 0; }
-a { color: var(--accent); }
-@media (max-width: 500px) { #scene { aspect-ratio: 10 / 8; } header span, header a { padding: 6px 10px; } #day { white-space: normal; text-align: center; } }
-@media (min-width: 860px) {
-  main { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 26px; align-items: start; }
-  #scene { position: sticky; top: 12px; }
-  #talk { padding-top: 4px; }
-}
+.coin { color: var(--accent); font-weight: 500; }
+.coin.missed { color: var(--soft); margin-inline-start: var(--m); }
+.gap { color: var(--accent); font-weight: 500; }
+details { margin-top: var(--m); font-size: var(--small); }
+summary { min-height: 40px; font-weight: 500; cursor: pointer; }
+@media (max-width: 859px) { #day { white-space: normal; } #scene { aspect-ratio: 10 / 6; } #scene:has(~ #talk h1) { aspect-ratio: 2; } }
+@media (min-width: 860px) { #scene { position: sticky; top: var(--l); } }
 </style>
 </head>
 <body>
-<header><a href="../stories.html">All stories</a><span id="day" hidden></span><span id="coins" hidden></span></header>
-<main><div id="scene"></div><div id="talk" aria-live="polite"><p>…</p></div></main>
+<header class="top"><a class="button pill" href="../stories.html">All stories</a><span id="day" hidden></span><span id="coins" hidden></span></header>
+<main class="two"><div id="scene" class="picture"></div><div id="talk" aria-live="polite"><p>…</p></div></main>
 
 <!-- Game rules: no page access and no story text, so test.js can run them on their own. -->
 <script id="rules">
@@ -146,9 +121,10 @@ function feed(st) { if (st.good < 1 || st.fedTonight) return false; st.good--; s
 </script>
 
 <script src="../analytics.js"></script>
+<script src="../turn.js"></script>
 <script>
 const L = {
-  continue: "Continue", again: "Play again", start: "Open the stall", hard: "Open the stall: hard", hardAbout: "Less milk, less help, and harder customers.", resume: "Keep playing", sure: "Start again from day 1?",
+  continue: "Continue", next: "Next", again: "Play again", start: "Open the stall", hard: "Open the stall: hard", hardAbout: "Less milk, less help, and harder customers.", resume: "Keep playing", sure: "Start again from day 1?",
   milk: "Milk", mixed: "Watered", water: "Water", cup: "Hamza's cup", lamp: "Lamp", cups: n => n === 1 ? "1 cup" : n + " cups",
   pourHelp: (n, w) => `Tap a jug to pour. ${n} of ${w} in the pot.`, hand: "Hand it over", back: "Pour one back", none: "Say there's no milk left", refuse: "Don't sell them any",
   shortAsk: (n, w) => `That's ${n}, not ${w}.`, tell: "Tell them, and only charge for what's there", quiet: "Say nothing, and charge for all of it",
@@ -167,9 +143,10 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = v => { try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch { /* play on without saving */ } };
 const recall = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && story.parts[s.p]?.events[s.i] ? s : null; } catch { return null; } };
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
-const para = s => el("p", {}, ...s.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
+const para = s => el("p", { className: "read" }, ...s.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
 const small = s => el("p", { className: "small" }, s);
-const button = (text, act, cls = "pick") => el("button", { type: "button", className: cls, onclick: act }, text);
+const button = (text, act, cls = "", ...more) => el("button", { type: "button", className: cls, onclick: act }, text, ...more);
+const group = (...kids) => el("div", { className: "group" }, ...kids);
 const step = (act, moved) => () => { act(); note = ""; asking = false; hand = ""; store(st); draw(moved); };
 
 // ---- Drawing. No people or animals, only places and things. ----
@@ -238,6 +215,7 @@ function drawScene(e) {
   }
 }
 
+let from = 0; // where the text has been turned to
 function draw(moved = true) {
   const e = eventOf(story, st), part = story.parts[st.p], talk = $("talk");
   $("day").hidden = $("coins").hidden = false;
@@ -273,10 +251,14 @@ function draw(moved = true) {
         button(hand === "milk" ? L.giveCup : L.mixIn, () => { const milk = hand === "milk"; hand = ""; note = milk ? L.fed : L.noUndo; milk ? feed(st) : addWater(st); again(milk ? "cup" : "water"); }),
         button(hand === "milk" ? L.cupBack : L.leaveIt, () => { hand = ""; note = ""; draw(false); })]
       : [small(note || L.nightHelp), button(L.sleep, step(() => next(story, st)), "go")]));
-    else if (e.end) { side.push(button(L.again, drawTitle, "go"), parents(true)); countPlay("finish", "milk"); }
+    else if (e.end) { side.push(button(L.again, drawTitle, "go"), parents(false)); countPlay("finish", "milk"); }
     else side.push(onward);
   }
-  talk.replaceChildren(title, ...body, ...side);
+  const actions = group(...side);
+  if (asking || hand) body.length = 0; // one question at a time
+  talk.replaceChildren(title, ...body, actions);
+  if (moved) from = 0;
+  turn(talk, body, [actions], () => document.documentElement.scrollHeight <= innerHeight, L.next, n => { from = n; }, from);
   if (moved) { scrollTo(0, 0); title.focus({ preventScroll: true }); }
 }
 
@@ -292,16 +274,16 @@ function drawTitle() {
   $("day").hidden = $("coins").hidden = true;
   $("scene").innerHTML = stallArt;
   $("scene").append(thing(pot("#e3d3b4", 1), 20, 17, 47, "", ""), thing(pot("#b5623c"), 42, 15, 50, "", ""), thing(pot("#7d8f69"), 76, 14, 51, "", ""));
-  const open = (text, hard, cls) => {
+  const open = (text, hard, cls, ...more) => {
     const b = button(text, () => {
-      if (playing && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = L.sure; return; }
+      if (playing && !b.dataset.sure) { b.dataset.sure = 1; b.firstChild.data = L.sure; return; }
       countPlay("start", "milk");
       step(() => { st = newGame(story, hard); })();
-    }, cls);
+    }, cls, ...more);
     return b;
   };
   $("talk").replaceChildren(el("h1", { tabIndex: -1 }, story.title), para(story.about), small(story.ages),
-    ...(playing ? [button(L.resume, () => { st = playing; draw(); }, "go")] : []), open(L.start, false, playing ? "pick" : "go"), open(L.hard, true, "pick"), small(L.hardAbout));
+    group(...(playing ? [button(L.resume, () => { st = playing; draw(); }, "go")] : []), open(L.start, false, playing ? "" : "go"), open(L.hard, true, "", el("span", { className: "small" }, L.hardAbout))));
 }
 
 fetch("story.en.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); })
