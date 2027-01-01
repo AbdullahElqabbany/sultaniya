@@ -19,11 +19,13 @@ They were set against similar games. About half of the players who got going in 
 
 ## To do next, in this order
 
-Under way: another LLM may refine the English wording on the branch `language-pass`. Before merging it, check that only display text changed and that no ruling shifted. The Arabic story is being written from scratch at the same time.
+The English wording was refined by another LLM and merged, with six lines fixed afterwards.
+
+The Arabic story is live. It was written from scratch in Modern Standard Arabic and edited by a second reader. Its text and build script are in the private notes outside this repo (`arabic-source/`): change the text there and run `build.py`, not `story.ar.json` by hand. If the structure of `story.en.json` changes, build it again.
 
 1. **Hear how the owner's playthrough went** and fix what felt boring, obvious or unfair.
 2. **Ask the owner about three scenes** where the outcome may teach the wrong lesson. They are in the private notes outside this repo, which give away the story. Ask only after the owner has played.
-3. **Write the Arabic story.** The owner has said yes to this. The steps are in `BUILD.md` under "Adding Arabic". Modern Standard Arabic, written from scratch the way an Arab would write it, not translated. Give the owner the scene ids of all verses and hadith for checking. The language button appears once `ar` is added to the list in `ui.json`.
+3. **Correct the English history pages**, if the owner agrees: c1_history, c3_history and c4_history. The Arabic already follows the sources.
 4. **Later, only when the owner asks:** versions for girls and for different age groups.
 
 Known and left alone: in about 4% of games one recap line shows again in the next recap.
@@ -60,6 +62,10 @@ A scholar should look at these first: c1_raid, c3_audience, c3_history, c4_plot,
 | Dropped with their scene | c1_dinner, c1_close, c2_night, c3_night, c4_night, c3_camp, c3_qadi, c3_chains, c4_donor, c5_oldman, c5_seal, c5_books |
 | Reworded or trimmed in the read-through | c1_friday, c1_raid, c2_prisoners, c3_audience, c3_order, c4_shaykh, c4_plot, c4_road, c4_history, c5_eve, c5_last, c5_history, crisis_ulama, warn_spots, lose_spots |
 | Shortened when repeats were cut | c5_eve (check this one first), c4_shaykh, c5_winter, c3_audience, c1_raid, c1_gift, c1_history, the five recaps (one shared line), lose_treasury, lose_ulama, lose_spots, lose_zeal |
+| In the Arabic: a verse | c5_eve |
+| In the Arabic: a hadith, shortened from the source | c1_gift |
+| In the Arabic: reports and sayings | c5_eve, c3_audience, c4_plot (paraphrased, original wording not found) |
+| In the Arabic: rulings given by meaning | c1_raid, c3_order, c5_last |
 
 ## Checking the page without spoilers
 
