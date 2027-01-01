@@ -133,7 +133,7 @@ Save to `localStorage` after every step. Save ids and positions, not text, so a 
 
 ## Adding Arabic, or another language
 
-1. Copy `story.en.json` to `story.ar.json` and translate the text. Keep every scene id, number, flag and `if` the same.
+1. Copy `story.en.json` to `story.ar.json` and write the text again in that language. For Arabic, use Modern Standard Arabic and write each scene from scratch, the way an Arab writer would tell it. Take what happens from the English, not the sentences. Word for word translation gives English in Arabic words, and the owner does not want that. Verses and hadith use the original Arabic, copied from a source. Keep every scene id, number, flag and `if` the same.
 2. In `ui.json`, change `"story": ["en"]` to `"story": ["en", "ar"]`. The Arabic menu text is already there. Another language needs its own part under `text`, with the same keys.
 3. Run `node test.js`. It checks that the files match each other and the list.
 

@@ -2,7 +2,7 @@
   "title": "Tarsus",
   "start": "c1_friday",
   "goal": [
-    "Be governor of Tarsus for fifteen years, and still be governor at the end of them.",
+    "Stay governor of Tarsus for fifteen years.",
     "Six things hold you up: the treasury, the garrison, the people, the scholars, the caliph and your own family. They all want something, and there's never enough. If one of them gives up on you, it's over."
   ],
   "visible": [
@@ -38,7 +38,7 @@
     },
     "hard": {
       "scores": {
-        "treasury": 6,
+        "treasury": 7,
         "garrison": 6,
         "people": 6,
         "ulama": 6,
@@ -303,7 +303,7 @@
     {
       "if": "tested_them",
       "text": [
-        "You did what you were told, in a clear voice. You always meant to put it back afterwards."
+        "You did what you were told, or you had it done. You always meant to put it right afterwards."
       ]
     },
     {
@@ -360,12 +360,12 @@
       "title": "Friday",
       "text": [
         "You reach Tarsus an hour before the Friday prayer. “The last governor went straight to the palace,” says Ziyad, the garrison commander. “The men noticed.”",
-        "Your wife Maryam is behind you with Salma, who's eleven, and Yusuf, who's nine and has had a fever for two days.",
-        "You pray Jumu'ah with the city. Then everyone waits to see where you go."
+        "Your wife Maryam is behind you with Salma, who's eleven, and Yusuf, who's nine and has a fever.",
+        "After Jumu'ah everyone waits to see where you go."
       ],
       "choices": [
         {
-          "label": "Stay and listen to people until Asr",
+          "label": "Stay and listen to people",
           "fx": {
             "people": 2,
             "family": -2
@@ -374,7 +374,7 @@
             "friday_people"
           ],
           "out": [
-            "You hear forty complaints and one joke. When you get home, Yusuf's fever is worse."
+            "You hear forty complaints and one joke. At home, Yusuf's fever is worse."
           ],
           "react": {
             "who": "Maryam",
@@ -394,7 +394,7 @@
             "friday_home"
           ],
           "out": [
-            "The doctor smells of vinegar. The fever breaks by morning, and Yusuf asks for eggs."
+            "The fever breaks by morning, and Yusuf asks for eggs."
           ],
           "react": {
             "who": "Ziyad",
@@ -413,7 +413,7 @@
             "friday_wall"
           ],
           "out": [
-            "The bread is stale and they're glad you ate it. When you get home, Yusuf's fever is worse."
+            "The bread is stale and they're glad you ate it. At home, Yusuf's fever is worse."
           ],
           "react": {
             "who": "Ziyad",
@@ -430,7 +430,7 @@
       "kind": "plan",
       "title": "The chest",
       "text": [
-        "Fadl, who runs the taxes, opens the chest for you. There's less in it than the city needs."
+        "Fadl, who runs the taxes, opens the chest. There's less in it than the city needs."
       ],
       "extra": [
         {
@@ -448,14 +448,14 @@
         {
           "if": "friday_home",
           "text": [
-            "The guards on the door don't talk to you."
+            "The guards on your door don't say hello."
           ]
         }
       ],
       "projects": [
         {
           "label": "The widows' pay",
-          "about": "Umm Sa'id has been paid twice in two years.",
+          "about": "Umm Sa'id, a widow, has been paid twice in two years.",
           "cost": {
             "money": 2
           },
@@ -525,7 +525,7 @@
             "house_doctor"
           ],
           "out": [
-            "The vinegar man comes on Tuesdays."
+            "The doctor comes on Tuesdays, smelling of vinegar."
           ]
         }
       ],
@@ -534,7 +534,7 @@
           "if": "widows_paid",
           "who": "Umm Sa'id",
           "say": [
-            "“So you remember,” she says."
+            "“So somebody remembers us,” she says."
           ]
         },
         {
@@ -557,8 +557,8 @@
       "chapter": 1,
       "title": "The gift",
       "text": [
-        "Fadl brings you the yearly accounts, and a grey mare with a silver bridle. “It's a custom,” he says. “Every governor takes one.”",
-        "The totals are right. The pages are very clean. Abu Salih, the qadi, looks at the horse, then at you, and says nothing."
+        "Fadl brings the yearly accounts, and a grey mare with a silver bridle. “It's a custom,” he says. “Every governor takes one.”",
+        "The pages are very clean. Abu Salih, the qadi, looks at the horse, then you."
       ],
       "ask": [
         {
@@ -573,7 +573,7 @@
         {
           "who": "Ask Salma",
           "say": [
-            "“It's too clean,” she says. “When I do sums I cross things out. There'd be other papers. The messy ones.”"
+            "“It's too clean,” she says. “I cross things out when I do sums. Where are the messy papers?”"
           ],
           "set": [
             "salma_saw"
@@ -602,7 +602,7 @@
           }
         },
         {
-          "label": "Call Fadl a thief",
+          "label": "Call Fadl a thief in public",
           "fx": {
             "people": 2,
             "treasury": -3,
@@ -622,7 +622,7 @@
           }
         },
         {
-          "label": "Ask for the messy papers",
+          "label": "Ask Fadl for the messy papers",
           "if": "salma_saw",
           "fx": {
             "people": 1,
@@ -633,7 +633,7 @@
             "receipts"
           ],
           "out": [
-            "Fadl's cousin has been signing for dead men's pay. He goes to the qadi, and the merchants start paying late."
+            "Fadl's cousin has been signing for dead men's pay. He goes to the qadi, and the money to the widows. The merchants pay late."
           ],
           "react": {
             "who": "Fadl",
@@ -643,7 +643,7 @@
           }
         },
         {
-          "label": "Give her to the garrison",
+          "label": "Give the mare to the garrison",
           "fx": {
             "garrison": 1,
             "treasury": -1
@@ -662,7 +662,7 @@
           }
         },
         {
-          "label": "Send her back",
+          "label": "Send the mare back",
           "fx": {
             "ulama": 1,
             "treasury": -2
@@ -671,7 +671,7 @@
             "mare_back"
           ],
           "out": [
-            "The merchants pay late this season, and nobody can tell you why."
+            "The merchants pay late this season. Nobody can say why."
           ],
           "react": {
             "who": "Abu Salih",
@@ -695,20 +695,20 @@
         }
       ],
       "text": [
-        "“There's a grain convoy two days north,” says Harith, who leads the volunteers. “Give me the word.” There's a truce with two months left on it.",
-        "That afternoon Nikolaos, the emperor's envoy, rides in. “Two of our shepherds were taken last week,” he says. “I'm not saying you ordered it. I'd like them back.”"
+        "“There's a Byzantine grain convoy two days north,” says Harith, who leads the volunteers. “Give me the word.” The truce has two months left.",
+        "Then Nikolaos, the emperor's envoy, rides in. “Somebody took two of our shepherds,” he says. “I'm not saying you ordered it. I'd like them back.”"
       ],
       "extra": [
         {
           "if": "!patrols",
           "text": [
-            "Nobody was watching the north road, and two farms were emptied in one night."
+            "With nobody on the north road, two farms were emptied in one night."
           ]
         },
         {
           "if": "patrols",
           "text": [
-            "Your patrols say the volunteers' camp has two more mouths than it did."
+            "Your patrols count two extra mouths in the volunteers' camp."
           ]
         }
       ],
@@ -737,14 +737,14 @@
           "label": "Hold Harith back, return the shepherds",
           "if": "asked_shaykh",
           "fx": {
-            "garrison": -2,
+            "garrison": -1,
             "ulama": 1
           },
           "set": [
             "nikolaos_trust"
           ],
           "out": [
-            "Harith doesn't speak to you for days. The shepherds ask if they can keep the blankets."
+            "Harith won't speak to you. The shepherds ask if they can keep the blankets."
           ],
           "react": {
             "who": "Nikolaos",
@@ -754,7 +754,7 @@
           }
         },
         {
-          "label": "Let Harith go, and keep quiet",
+          "label": "Let Harith raid, and keep quiet",
           "fx": {
             "treasury": 2,
             "garrison": 1,
@@ -798,23 +798,23 @@
         {
           "label": "Hold Harith back, say you know nothing",
           "fx": {
-            "garrison": -2
+            "garrison": -1
           },
           "set": [
             "nikolaos_cold"
           ],
           "out": [
-            "A week later they're found in Harith's camp. You send them home with an apology."
+            "A week later the shepherds turn up in Harith's camp. You send them home and apologise."
           ],
           "react": {
             "who": "Nikolaos",
             "say": [
-              "He takes the shepherds. He doesn't mention the apology."
+              "He doesn't mention the apology."
             ]
           }
         },
         {
-          "label": "Give formal notice that the truce is over",
+          "label": "Give formal notice ending the truce",
           "if": "asked_qadi",
           "fx": {
             "garrison": 1,
@@ -824,7 +824,7 @@
             "nikolaos_respect"
           ],
           "out": [
-            "The convoy is gone before Harith can look for it, and the northern trade stops."
+            "The convoy gets away, and the northern trade stops."
           ],
           "react": {
             "who": "Nikolaos",
@@ -855,20 +855,20 @@
         }
       ],
       "text": [
-        "Rafi', the head of the post, brings a letter. The caliph, al-Ma'mun, is bringing his army through this summer, and he wants grain.",
+        "Rafi', who runs the post, brings a letter. The caliph, al-Ma'mun, is marching through this summer and wants grain.",
         "He'd also like the names of your leading scholars, with a note on what each one teaches about the Quran."
       ],
       "extra": [
         {
           "if": "!grain_store",
           "text": [
-            "The store is empty. You buy grain at whatever price the merchants name."
+            "The store is empty, so you buy grain at the merchants' price."
           ]
         },
         {
           "if": "!widows_paid, !receipts",
           "text": [
-            "Outside, thirty widows have put their empty pouches on your step, in a row."
+            "Thirty widows have left their empty pouches on your step."
           ]
         },
         {
@@ -911,7 +911,7 @@
           }
         },
         {
-          "label": "Show the shaykh the letter first",
+          "label": "Show Shaykh Abu Ya'qub the letter first",
           "fx": {
             "ulama": 2,
             "caliph": -2
@@ -920,7 +920,7 @@
             "shaykh_knows"
           ],
           "out": [
-            "“Put my name at the top,” he says. “Then the others can stand behind it.”"
+            "“Put my name at the top,” he says. “The others can stand behind it.”"
           ],
           "react": {
             "who": "Rafi'",
@@ -974,7 +974,7 @@
           }
         },
         {
-          "label": "Send the names everyone already knows",
+          "label": "Send only the famous names",
           "fx": {
             "caliph": -2
           },
@@ -998,8 +998,15 @@
       "chapter": 1,
       "kind": "history",
       "title": "What really happened, 830",
+      "enter": [
+        {
+          "set": [
+            "recap_done"
+          ]
+        }
+      ],
       "text": [
-        "Al-Ma'mun really came, in the summer of 830. Nobody knows who governed Tarsus. The list has a gap between 813 and 844, and you're standing in it.",
+        "Al-Ma'mun really came, in the summer of 830. Nobody knows who governed Tarsus between 813 and 844. You're standing in the gap.",
         "The truce, the shepherds and the line about scholars are invented."
       ],
       "sources": [
@@ -1023,13 +1030,13 @@
       "kind": "recap",
       "title": "Your first year",
       "text": [
-        "The army has gone through. People have time to talk about you."
+        "The army has gone, so people talk about you."
       ],
       "extra": [
         {
           "if": "wall_started",
           "text": [
-            "The mason keeps talking about the other half of the crack."
+            "The mason keeps asking about the other half of the crack."
           ]
         },
         {
@@ -1047,7 +1054,7 @@
         {
           "if": "receipts",
           "text": [
-            "Fadl sent his cousin in jail a basket of fruit. He sent you one too."
+            "Fadl sent his cousin in jail some fruit. You got some too."
           ]
         },
         {
@@ -1059,13 +1066,13 @@
         {
           "if": "secret_raid | false_raid",
           "text": [
-            "Nobody in the north believes a white flag any more."
+            "Nobody in the north trusts a white flag now."
           ]
         },
         {
           "if": "nikolaos_trust | nikolaos_respect",
           "text": [
-            "Across the mountains, one man says you can be believed."
+            "Across the mountains, one man says he believes you."
           ]
         },
         {
@@ -1083,7 +1090,7 @@
         {
           "if": "list_short | list_wagons | list_defied | shaykh_knows",
           "text": [
-            "In Baghdad there's a page with a gap in it, and your name at the top."
+            "Your page in Baghdad has a gap in it."
           ]
         },
         {
@@ -1095,7 +1102,7 @@
         {
           "if": "cr_house",
           "text": [
-            "There's somebody else's seal on your kitchen door until the debt is paid."
+            "There's a debt on your house, and the neighbours know."
           ]
         },
         {
@@ -1107,7 +1114,7 @@
         {
           "if": "cr_watch",
           "text": [
-            "You stood a month of nights on the wall. You've fallen asleep at dinner twice."
+            "After a month of nights on the wall, you fall asleep at dinner."
           ]
         },
         {
@@ -1155,7 +1162,7 @@
         {
           "if": "cr_doors",
           "text": [
-            "You knocked on eleven scholars' doors, and the capital heard about all eleven."
+            "The capital heard about all eleven doors you knocked on."
           ]
         },
         {
@@ -1191,13 +1198,13 @@
         {
           "if": "cr_shadow",
           "text": [
-            "A stranger ate at your table for a month and wrote down what you said."
+            "A stranger wrote down what you said at dinner for a month."
           ]
         },
         {
           "if": "cr_out",
           "text": [
-            "People still cheer about the polite man and his bag."
+            "People still cheer about the day the polite man left."
           ]
         },
         {
@@ -1337,6 +1344,7 @@
       "title": "Talk at the inns",
       "enter": [
         {
+          "if": "!late_crisis",
           "clear": [
             "cr_tax",
             "cr_house",
@@ -1368,6 +1376,12 @@
             "cr_hard",
             "cr_ask"
           ]
+        },
+        {
+          "clear": [
+            "recap_done",
+            "late_crisis"
+          ]
         }
       ],
       "text": [
@@ -1377,7 +1391,7 @@
         {
           "if": "nikolaos_trust",
           "text": [
-            "Then a boy brings a blanket you once gave to a shepherd. There's a note in the hem. “Count your sheep.”"
+            "Then a boy brings a blanket you once gave a shepherd, with a note in the hem. “Count your sheep.”"
           ]
         },
         {
@@ -1504,30 +1518,30 @@
       "chapter": 2,
       "title": "The north gate",
       "text": [
-        "They come down out of the mountains at sunset, and the emperor is with them."
+        "At sunset the Byzantines come down out of the mountains, with their emperor."
       ],
       "extra": [
         {
           "if": "villages_in",
           "text": [
-            "Most of the villages are already inside. One line of carts is still on the road, maybe two hundred people."
+            "Most of the villages are inside. About two hundred people are still out there with their carts."
           ]
         },
         {
           "if": "!villages_in",
           "text": [
-            "The road is full of people, and people carrying other people. You can't see the end of it."
+            "The road is full of people, and people carrying people, as far as you can see."
           ]
         },
         {
           "text": [
-            "Behind them, not far behind, there are riders. “Now,” says Ziyad, holding the chain. “We close it now, or we fight in the street.”"
+            "Riders are close behind. “We close it now,” says Ziyad, holding the chain, “or we fight in the street.”"
           ]
         }
       ],
       "choices": [
         {
-          "label": "Close the gate",
+          "label": "Close the gate now",
           "fx": {
             "garrison": 1,
             "people": -2
@@ -1567,7 +1581,7 @@
             "harith_sent"
           ],
           "out": [
-            "He takes a hundred men out, singing. Fifty-eight come back, and nobody is singing."
+            "Harith takes a hundred men out, singing. Fifty-eight come back, and nobody is singing."
           ],
           "react": {
             "who": "Harith",
@@ -1606,7 +1620,7 @@
             "gate_held"
           ],
           "out": [
-            "After a moment Ziyad swears and comes down too, and then the rest of them."
+            "Ziyad swears and comes down too, and then the rest of them."
           ],
           "outIf": [
             {
@@ -1633,7 +1647,7 @@
           "react": {
             "who": "Maryam",
             "say": [
-              "She sews up your arm and pulls the thread hard. “They were watching from the roof,” she says."
+              "She sews up your arm and pulls the thread hard. “The children were watching,” she says."
             ]
           }
         }
@@ -1671,13 +1685,13 @@
         {
           "if": "wall_fixed",
           "text": [
-            "He tries the south wall twice. The mason watches with his arms folded."
+            "He tries the south wall twice. The mason watches with folded arms."
           ]
         },
         {
           "if": "!wall_fixed, wall_started",
           "text": [
-            "They break the old half of the south wall. Ziyad's men stand in the hole until dawn."
+            "They break through the open half of the south wall. Ziyad's men stand in the gap until dawn."
           ]
         },
         {
@@ -1689,12 +1703,12 @@
         {
           "if": "!cellar",
           "text": [
-            "A stone comes through your own roof. It breaks Salma's hand, the one she writes with."
+            "A stone comes through your roof and breaks Salma's left hand. She writes with the other one."
           ]
         },
         {
           "text": [
-            "Then he goes home. Harith has sixty of his men locked in a stable, and everyone in the crowd outside has buried somebody this week. “Give them to us,” says the man who sells lamp oil."
+            "Then he goes home. Harith has sixty of his men locked in a stable. “Give them to us,” says the man who sells lamp oil. Everyone behind him has buried somebody this week."
           ]
         }
       ],
@@ -1720,7 +1734,7 @@
       ],
       "choices": [
         {
-          "label": "Free the doctor, hold the rest for exchange",
+          "label": "Free the doctor, hold the rest",
           "if": "saw_doctor",
           "fx": {
             "ulama": 1,
@@ -1732,7 +1746,7 @@
             "doctor_freed"
           ],
           "out": [
-            "He stays two more days, because he isn't finished. He looks at your children too."
+            "He stays two more days to finish. He looks at your children too."
           ],
           "react": {
             "who": "Maryam",
@@ -1742,7 +1756,7 @@
           }
         },
         {
-          "label": "Let the crowd in",
+          "label": "Let the crowd into the stable",
           "fx": {
             "people": 2,
             "ulama": -3,
@@ -1762,7 +1776,7 @@
           }
         },
         {
-          "label": "Ransom them, and keep a third",
+          "label": "Ransom them, and pocket a third",
           "fx": {
             "treasury": 2,
             "people": -2,
@@ -1828,12 +1842,12 @@
       "chapter": 2,
       "title": "What Yusuf wants",
       "text": [
-        "Yusuf saw all of it from the roof, and he's started asking what a spear weighs. “I want to learn something,” he says. “I don't care what.”",
-        "Salma has been writing the list of the dead for the qadi. Nobody asked her to."
+        "Yusuf has seen too much this month, and he's started asking what a spear weighs. “Teach me something,” he says. “I don't care what.”",
+        "Salma has been listing the dead. Nobody asked her to."
       ],
       "choices": [
         {
-          "label": "Tell them to wait until things calm down",
+          "label": "Tell them to wait",
           "fx": {
             "treasury": 1,
             "family": -3
@@ -1842,7 +1856,7 @@
             "yusuf_ignored"
           ],
           "out": [
-            "In the autumn you find out that he's been running errands for Fadl, and he's good at it."
+            "In the autumn you find out that Yusuf has been running errands for Fadl, and he's good at it."
           ],
           "react": {
             "who": "Yusuf",
@@ -1852,7 +1866,7 @@
           }
         },
         {
-          "label": "Send him to learn from Harith",
+          "label": "Send Yusuf to learn from Harith",
           "fx": {
             "garrison": 1,
             "family": -1
@@ -1861,7 +1875,7 @@
             "yusuf_harith"
           ],
           "out": [
-            "He comes home with bruises and stories. He starts using Harith's words for people."
+            "He comes home with bruises and Harith's words for people."
           ],
           "react": {
             "who": "Maryam",
@@ -1900,7 +1914,7 @@
             "yusuf_shaykh"
           ],
           "out": [
-            "A month later you hear Yusuf repeating something to the goat, very carefully."
+            "A month later you hear Yusuf repeating something to a goat, very carefully."
           ],
           "react": {
             "who": "Rafi'",
@@ -1916,8 +1930,15 @@
       "chapter": 2,
       "kind": "history",
       "title": "What really happened, 831",
+      "enter": [
+        {
+          "set": [
+            "recap_done"
+          ]
+        }
+      ],
       "text": [
-        "The emperor Theophilos really crossed the mountains in 831. Al-Tabari gives a figure of 1,600 dead, though historians disagree about it.",
+        "The emperor Theophilos really crossed the mountains in 831. Al-Tabari says 1,600 people died, though historians disagree.",
         "The siege of Tarsus is invented."
       ],
       "sources": [
@@ -1937,7 +1958,7 @@
       "kind": "recap",
       "title": "After the nine days",
       "text": [
-        "It's winter, and people have started counting what's left."
+        "It's winter, and people are counting what's left."
       ],
       "extra": [
         {
@@ -1991,13 +2012,13 @@
         {
           "if": "prisoners_kept",
           "text": [
-            "The prisoners are mending the road, and people mostly leave them alone."
+            "The prisoners are mending the road, mostly in peace."
           ]
         },
         {
           "if": "prisoners_ransomed",
           "text": [
-            "New roofs went up in the villages, all in the same week."
+            "The villages all got new roofs in one week."
           ]
         },
         {
@@ -2039,7 +2060,7 @@
         {
           "if": "cr_house",
           "text": [
-            "There's somebody else's seal on your kitchen door until the debt is paid."
+            "There's a debt on your house, and the neighbours know."
           ]
         },
         {
@@ -2051,7 +2072,7 @@
         {
           "if": "cr_watch",
           "text": [
-            "You stood a month of nights on the wall. You've fallen asleep at dinner twice."
+            "After a month of nights on the wall, you fall asleep at dinner."
           ]
         },
         {
@@ -2099,7 +2120,7 @@
         {
           "if": "cr_doors",
           "text": [
-            "You knocked on eleven scholars' doors, and the capital heard about all eleven."
+            "The capital heard about all eleven doors you knocked on."
           ]
         },
         {
@@ -2135,13 +2156,13 @@
         {
           "if": "cr_shadow",
           "text": [
-            "A stranger ate at your table for a month and wrote down what you said."
+            "A stranger wrote down what you said at dinner for a month."
           ]
         },
         {
           "if": "cr_out",
           "text": [
-            "People still cheer about the polite man and his bag."
+            "People still cheer about the day the polite man left."
           ]
         },
         {
@@ -2281,6 +2302,7 @@
       "title": "The camp",
       "enter": [
         {
+          "if": "!late_crisis",
           "clear": [
             "cr_tax",
             "cr_house",
@@ -2312,10 +2334,16 @@
             "cr_hard",
             "cr_ask"
           ]
+        },
+        {
+          "clear": [
+            "recap_done",
+            "late_crisis"
+          ]
         }
       ],
       "text": [
-        "It's 833, and the caliph is back. His camp is bigger than your city, and it's hungrier. Yusuf is twelve."
+        "It's 833, and the caliph is back. His camp is bigger than your city, and hungrier. Yusuf is twelve."
       ],
       "projects": [
         {
@@ -2447,13 +2475,13 @@
         {
           "if": "!market_guard",
           "text": [
-            "Last night soldiers broke open three shops, and nobody was there to stop them."
+            "Last night soldiers broke open three shops, and nobody stopped them."
           ]
         },
         {
           "text": [
-            "Al-Ma'mun sends for you. He's the most intelligent man you've ever met.",
-            "“The Quran,” he says. “Allah made everything. So He made that too. It's created.” He smiles at you. “What does the governor of Tarsus say?”"
+            "Al-Ma'mun sends for you. He's the cleverest man you've ever met.",
+            "“The Quran,” he says. “Allah made everything. So He made that too. It's created. What does the governor of Tarsus say?”"
           ]
         }
       ],
@@ -2552,7 +2580,7 @@
           "if": "asked_rafi",
           "fx": {
             "caliph": 1,
-            "family": -2
+            "family": -1
           },
           "set": [
             "talked_books"
@@ -2612,7 +2640,7 @@
       ],
       "choices": [
         {
-          "label": "Carry it out",
+          "label": "Carry out the order",
           "fx": {
             "caliph": 2,
             "ulama": -3,
@@ -2685,7 +2713,7 @@
             "shaykh_warned"
           ],
           "out": [
-            "In the morning he's in his usual place, with the boys in front of him, repeating a hadith."
+            "In the morning he's in his usual place, teaching the boys a hadith."
           ],
           "react": {
             "who": "Shaykh Abu Ya'qub",
@@ -2695,7 +2723,7 @@
           }
         },
         {
-          "label": "Write that it'll take months",
+          "label": "Write back that it'll take months",
           "if": "slow_road",
           "cost": {
             "money": 2
@@ -2707,7 +2735,7 @@
             "stalled"
           ],
           "out": [
-            "You pay riders to look for them, slowly. You send a list of villages, spelled badly."
+            "You pay riders to look for the scholars, slowly. You send a list of villages, spelled badly."
           ],
           "react": {
             "who": "Rafi'",
@@ -2717,7 +2745,7 @@
           }
         },
         {
-          "label": "Have your clerk ask it",
+          "label": "Have your clerk ask the question",
           "if": "spots>=3",
           "fx": {
             "caliph": 1,
@@ -2756,7 +2784,7 @@
       ],
       "text": [
         "The two men never arrive. In August the caliph eats fresh dates by a cold spring, and by evening he has a fever. They bury him in Tarsus.",
-        "He named his brother, Abu Ishaq. Many soldiers want his son, al-Abbas. Abu Ishaq's steward finds you first. He'd like your oath tonight, and he'd like Yusuf, for the palace school. “It's an honour,” he says. “It's also a precaution.”"
+        "He named his brother, Abu Ishaq, to follow him. Many soldiers want his son, al-Abbas. Abu Ishaq's steward wants your oath tonight, and Yusuf for the palace school. “It's an honour,” he says. “It's also a precaution.”"
       ],
       "extra": [
         {
@@ -2798,7 +2826,7 @@
             "yusuf_court"
           ],
           "out": [
-            "Abu Ishaq takes the name al-Mu'tasim. Maryam holds the bridle until somebody asks her to let go."
+            "Abu Ishaq becomes the caliph al-Mu'tasim. Maryam holds the bridle until she's asked to let go."
           ],
           "react": {
             "who": "Yusuf",
@@ -2808,7 +2836,7 @@
           }
         },
         {
-          "label": "See to the dead man's treasury",
+          "label": "Keep some of the dead caliph's gold",
           "fx": {
             "treasury": 2,
             "garrison": -1,
@@ -2833,14 +2861,14 @@
           "label": "Swear to Abu Ishaq, and keep Yusuf",
           "fx": {
             "family": 1,
-            "caliph": -2
+            "caliph": -1
           },
           "set": [
             "sworn",
             "yusuf_kept"
           ],
           "out": [
-            "Abu Ishaq takes the name al-Mu'tasim. Yusuf listens to all of it from behind the door."
+            "Abu Ishaq becomes the caliph al-Mu'tasim. Yusuf listens from behind the door."
           ],
           "react": {
             "who": "The steward",
@@ -2873,7 +2901,7 @@
           }
         },
         {
-          "label": "Burn the dead man's file on the scholars",
+          "label": "Burn the dead caliph's file on the scholars",
           "fx": {
             "ulama": 2,
             "caliph": -2
@@ -2882,7 +2910,7 @@
             "file_burned"
           ],
           "out": [
-            "By the time you're back, the steward has been waiting for three hours."
+            "When you get back, the steward has been waiting three hours."
           ],
           "react": {
             "who": "Salma",
@@ -2898,6 +2926,13 @@
       "chapter": 3,
       "kind": "history",
       "title": "What really happened, 833",
+      "enter": [
+        {
+          "set": [
+            "recap_done"
+          ]
+        }
+      ],
       "text": [
         "This is the mihna. Ahmad ibn Hanbal refused to say the Quran is created, and he was sent toward the camp at Tarsus. Al-Ma'mun died before he could see him. Ahmad was flogged under al-Mu'tasim and still didn't give the answer they wanted.",
         "Your meeting with the caliph, the test in Tarsus and the steward are invented. The caliph's argument is real."
@@ -2931,13 +2966,13 @@
         {
           "if": "salma_books",
           "text": [
-            "Salma has filled nine books, and she's hidden two of them."
+            "Salma has filled nine books, and hidden two."
           ]
         },
         {
           "if": "said_it | dodged",
           "text": [
-            "The shaykh's boys have a game about what you said in the tent."
+            "The shaykh's boys act out what you said in the tent."
           ]
         },
         {
@@ -3015,7 +3050,7 @@
         {
           "if": "cr_house",
           "text": [
-            "There's somebody else's seal on your kitchen door until the debt is paid."
+            "There's a debt on your house, and the neighbours know."
           ]
         },
         {
@@ -3027,7 +3062,7 @@
         {
           "if": "cr_watch",
           "text": [
-            "You stood a month of nights on the wall. You've fallen asleep at dinner twice."
+            "After a month of nights on the wall, you fall asleep at dinner."
           ]
         },
         {
@@ -3075,7 +3110,7 @@
         {
           "if": "cr_doors",
           "text": [
-            "You knocked on eleven scholars' doors, and the capital heard about all eleven."
+            "The capital heard about all eleven doors you knocked on."
           ]
         },
         {
@@ -3111,13 +3146,13 @@
         {
           "if": "cr_shadow",
           "text": [
-            "A stranger ate at your table for a month and wrote down what you said."
+            "A stranger wrote down what you said at dinner for a month."
           ]
         },
         {
           "if": "cr_out",
           "text": [
-            "People still cheer about the polite man and his bag."
+            "People still cheer about the day the polite man left."
           ]
         },
         {
@@ -3257,6 +3292,7 @@
       "title": "Zibatra",
       "enter": [
         {
+          "if": "!late_crisis",
           "clear": [
             "cr_tax",
             "cr_house",
@@ -3288,10 +3324,16 @@
             "cr_hard",
             "cr_ask"
           ]
+        },
+        {
+          "clear": [
+            "recap_done",
+            "late_crisis"
+          ]
         }
       ],
       "text": [
-        "It's 837. The emperor has burned Zibatra, a town like yours, and hundreds are at your gate. Next summer al-Mu'tasim's army will gather here to answer."
+        "It's 837. The emperor has burned the town of Zibatra, and hundreds are at your gate. Next summer the new caliph, al-Mu'tasim, will gather his army here to answer."
       ],
       "extra": [
         {
@@ -3303,7 +3345,7 @@
         {
           "if": "!yusuf_court",
           "text": [
-            "Yusuf is sixteen, and he's taller than Ziyad."
+            "Yusuf is sixteen, and taller than Ziyad."
           ]
         }
       ],
@@ -3326,7 +3368,7 @@
         },
         {
           "label": "Water carts",
-          "about": "The short road home has no water on it.",
+          "about": "The army's short road home has no water on it.",
           "cost": {
             "money": 1,
             "men": 1
@@ -3446,12 +3488,12 @@
         {
           "if": "!shaykh_jailed",
           "text": [
-            "Shaykh Abu Ya'qub isn't allowed to teach, so he teaches at night. Now the inspectors have a page from the lessons. It's in Salma's handwriting."
+            "Shaykh Abu Ya'qub is banned from teaching, so he teaches at night. Inspectors have a page of notes in Salma's handwriting."
           ]
         },
         {
           "text": [
-            "Fadl has brought another page. It says the shaykh accepts that the Quran is created, and it only needs a witness. “He never has to know,” Fadl says."
+            "Fadl has written a page saying the shaykh accepts that the Quran is created. It only needs a witness. “He'll never know,” Fadl says."
           ]
         }
       ],
@@ -3469,7 +3511,7 @@
           "who": "Ask Salma about the page",
           "if": "!shaykh_jailed",
           "say": [
-            "“Are you asking as my father or as the governor?” she says. Then she says, “They'd never look in the barracks.”"
+            "“Are you asking as my father or as the governor?” she says. “They'd never look in the barracks.”"
           ],
           "set": [
             "asked_salma"
@@ -3488,7 +3530,7 @@
       ],
       "choices": [
         {
-          "label": "Witness the page",
+          "label": "Witness Fadl's page",
           "fx": {
             "caliph": 1,
             "ulama": -3,
@@ -3501,7 +3543,7 @@
             "shaykh_jailed"
           ],
           "out": [
-            "He gets up in the masjid to say he never said it, and he can't make himself heard over the coughing."
+            "The shaykh gets up in the masjid to say he never said it, and nobody can hear him over his own coughing."
           ],
           "react": {
             "who": "Salma",
@@ -3511,7 +3553,7 @@
           }
         },
         {
-          "label": "Carry him home, and answer for it",
+          "label": "Carry the shaykh home, and answer for it",
           "if": "shaykh_jailed",
           "fx": {
             "ulama": 3,
@@ -3564,7 +3606,7 @@
           }
         },
         {
-          "label": "Sit with him every evening",
+          "label": "Sit with him in the jail every evening",
           "if": "shaykh_jailed",
           "fx": {
             "ulama": 1,
@@ -3584,7 +3626,7 @@
           }
         },
         {
-          "label": "Ask him to stop for one year",
+          "label": "Ask him to stop teaching for a year",
           "if": "!shaykh_jailed",
           "fx": {
             "caliph": 1,
@@ -3604,7 +3646,7 @@
           }
         },
         {
-          "label": "Move the lessons into your own house",
+          "label": "Move the lessons into your house",
           "if": "!shaykh_jailed",
           "fx": {
             "ulama": 2,
@@ -3673,8 +3715,8 @@
         },
         {
           "text": [
-            "A general comes to your door after Isha, without a lamp. “Al-Abbas should have been caliph,” he says. “There's a narrow place in the pass.”",
-            "He knows what you care about. “The questioning stops the same day,” he says. “We only need nobody to be looking.”"
+            "It's summer. A general comes to your door after Isha, without a lamp. “Al-Abbas should have been caliph,” he says. “There's a narrow place in the pass.”",
+            "“The questioning stops the same day,” he says. “We only need you to look away.”"
           ]
         }
       ],
@@ -3692,7 +3734,7 @@
         {
           "who": "Ask Maryam",
           "say": [
-            "“He's been to other doors,” she says. “Somebody always talks. Be somewhere that isn't here when they do.”"
+            "“He's been to other doors,” she says. “Somebody always talks. Be somewhere else when they do.”"
           ],
           "set": [
             "asked_maryam4"
@@ -3701,7 +3743,7 @@
       ],
       "choices": [
         {
-          "label": "Join them",
+          "label": "Join the plot",
           "fx": {
             "caliph": -5,
             "garrison": -3,
@@ -3770,7 +3812,7 @@
             "door_shut"
           ],
           "out": [
-            "You inspect farms for nine days. Al-Abbas dies in chains, and nobody mentions your door."
+            "You inspect farms for nine days. Al-Abbas dies in chains. Nobody mentions your door."
           ],
           "react": {
             "who": "Ziyad",
@@ -3790,12 +3832,12 @@
             "warned_abbas"
           ],
           "out": [
-            "“I said no once already,” he says. “Then say it again,” you tell him. He nearly does. He dies in chains, on the way home."
+            "“I said no to the throne once,” he says. “Then say it again,” you tell him. He nearly does. He dies in chains."
           ],
           "react": {
             "who": "Al-Abbas",
             "say": [
-              "“You're the first person who's told me to say no twice,” he says."
+              "“Nobody else has told me to say no twice,” he says."
             ]
           }
         }
@@ -3814,7 +3856,7 @@
         }
       ],
       "text": [
-        "Amorium burned. The army's coming home by a road with no water on it, with thousands of captives. The ones who can't keep up are killed."
+        "Amorium has burned. The army comes home by a road with no water, with thousands of captives. Those who can't keep up are killed."
       ],
       "extra": [
         {
@@ -3831,7 +3873,7 @@
         },
         {
           "text": [
-            "A woman is walking next to your wheel with a boy of about three. She's just looking at the barrel."
+            "A woman walks by your wheel with a boy of about three, looking at the barrel."
           ]
         }
       ],
@@ -3846,7 +3888,7 @@
             "water_given"
           ],
           "out": [
-            "An officer rides up to shout at you. You offer him a cup. He drinks it and rides away."
+            "An officer rides up to shout. You offer him a cup. He drinks and rides away."
           ],
           "outIf": [
             {
@@ -3890,7 +3932,7 @@
           }
         },
         {
-          "label": "Follow the order",
+          "label": "Keep the water for the soldiers",
           "fx": {
             "garrison": 1,
             "people": -1,
@@ -3900,7 +3942,7 @@
             "water_kept"
           ],
           "out": [
-            "She walks next to you for another mile. You keep your eyes on the mule."
+            "She walks next to you for another mile. You watch the mule."
           ],
           "react": {
             "who": "Maryam",
@@ -3910,7 +3952,7 @@
           }
         },
         {
-          "label": "Buy captives here, and sell them in Antioch",
+          "label": "Buy captives, and sell them in Antioch",
           "fx": {
             "treasury": 2,
             "ulama": -2,
@@ -3932,7 +3974,7 @@
           }
         },
         {
-          "label": "Buy mothers and children, and take them home",
+          "label": "Buy mothers and children, and free them",
           "cost": {
             "money": 3
           },
@@ -3950,7 +3992,7 @@
           "react": {
             "who": "Maryam",
             "say": [
-              "She counts them in the doorway. She counts them again. Then she sends out for bread."
+              "She counts them in the doorway, twice. Then she sends out for bread."
             ]
           }
         }
@@ -3961,8 +4003,15 @@
       "chapter": 4,
       "kind": "history",
       "title": "What really happened, 837 and 838",
+      "enter": [
+        {
+          "set": [
+            "recap_done"
+          ]
+        }
+      ],
       "text": [
-        "Theophilos took Zibatra in 837, and al-Mu'tasim destroyed Amorium in 838. On the march back, captives who couldn't keep up were killed. After some tried to escape, about 6,000 more were executed.",
+        "Theophilos took Zibatra in 837, and al-Mu'tasim destroyed Amorium in 838. Captives who couldn't keep up were killed, and about 6,000 more were executed after some tried to escape.",
         "The conspiracy around al-Abbas was real. The forged page and your visitor are invented."
       ],
       "sources": [
@@ -3982,13 +4031,13 @@
       "kind": "recap",
       "title": "Winter again",
       "text": [
-        "There's grey in Maryam's hair now, and you can't think when that happened."
+        "There's grey in Maryam's hair, and you missed it happening."
       ],
       "extra": [
         {
           "if": "second_watch",
           "text": [
-            "Nobody was robbed near the walls all summer."
+            "Nobody was robbed all summer."
           ]
         },
         {
@@ -4018,7 +4067,7 @@
         {
           "if": "lessons_stopped",
           "text": [
-            "The room where he taught is a store now."
+            "The shaykh's room is a store now."
           ]
         },
         {
@@ -4036,7 +4085,7 @@
         {
           "if": "plot_silent",
           "text": [
-            "There's a question mark next to your name in the capital."
+            "The capital has a question mark next to your name."
           ]
         },
         {
@@ -4048,7 +4097,7 @@
         {
           "if": "warned_abbas",
           "text": [
-            "You think about al-Abbas, saying no."
+            "You still think about al-Abbas, nearly saying no."
           ]
         },
         {
@@ -4090,7 +4139,7 @@
         {
           "if": "cr_house",
           "text": [
-            "There's somebody else's seal on your kitchen door until the debt is paid."
+            "There's a debt on your house, and the neighbours know."
           ]
         },
         {
@@ -4102,7 +4151,7 @@
         {
           "if": "cr_watch",
           "text": [
-            "You stood a month of nights on the wall. You've fallen asleep at dinner twice."
+            "After a month of nights on the wall, you fall asleep at dinner."
           ]
         },
         {
@@ -4150,7 +4199,7 @@
         {
           "if": "cr_doors",
           "text": [
-            "You knocked on eleven scholars' doors, and the capital heard about all eleven."
+            "The capital heard about all eleven doors you knocked on."
           ]
         },
         {
@@ -4186,13 +4235,13 @@
         {
           "if": "cr_shadow",
           "text": [
-            "A stranger ate at your table for a month and wrote down what you said."
+            "A stranger wrote down what you said at dinner for a month."
           ]
         },
         {
           "if": "cr_out",
           "text": [
-            "People still cheer about the polite man and his bag."
+            "People still cheer about the day the polite man left."
           ]
         },
         {
@@ -4332,6 +4381,7 @@
       "title": "Good news, for once",
       "enter": [
         {
+          "if": "!late_crisis",
           "clear": [
             "cr_tax",
             "cr_house",
@@ -4363,22 +4413,28 @@
             "cr_hard",
             "cr_ask"
           ]
+        },
+        {
+          "clear": [
+            "recap_done",
+            "late_crisis"
+          ]
         }
       ],
       "text": [
-        "It's 845. The emperor's mother wants to trade prisoners. All of them, in September, at the river Lamos, man for man. You're to run it."
+        "It's 845. The emperor's mother wants to trade every prisoner, man for man, at the river Lamos in September. You're to run it."
       ],
       "extra": [
         {
           "if": "!yusuf_court",
           "text": [
-            "Yusuf is one of them. Six years ago he rode out with Harith, and neither of them came back."
+            "Yusuf is one of them. Six years ago he rode out with Harith, and neither came back."
           ]
         },
         {
           "if": "yusuf_court",
           "text": [
-            "Harith is one of them. Yusuf writes that he works for the chief qadi now, and that he'll see you in September."
+            "Harith is one of them. Yusuf writes that he works for the chief qadi now. He'll be there."
           ]
         }
       ],
@@ -4398,7 +4454,7 @@
         },
         {
           "label": "Tents, soup and doctors",
-          "about": "Some of them have been in the ground for ten years.",
+          "about": "Some of them have been in underground cells for ten years.",
           "cost": {
             "money": 2
           },
@@ -4487,25 +4543,25 @@
       "chapter": 5,
       "title": "Not enough",
       "text": [
-        "You're three hundred prisoners short. Whoever's left over can be ransomed in gold."
+        "You're three hundred prisoners short. The difference has to be paid in gold."
       ],
       "extra": [
         {
           "if": "prisoners_kept",
           "text": [
-            "It would be worse without the men from that stable. They've gone grey."
+            "It would be worse without the men from Harith's stable. They've gone grey."
           ]
         },
         {
           "if": "prisoners_killed",
           "text": [
-            "It would be better by sixty. You think about that stable."
+            "It would be sixty fewer if the men in that stable were alive."
           ]
         },
         {
           "if": "chest",
           "text": [
-            "Your chest covers about half."
+            "You've already counted the ransom chest."
           ]
         },
         {
@@ -4517,7 +4573,7 @@
       ],
       "ask": [
         {
-          "who": "Ask Umm Sa'id what the city could bear",
+          "who": "Ask Umm Sa'id, the widow, what the city could bear",
           "say": [
             "“Don't ask us for money,” she says. “Ask us for names. Everyone who gives gets to say who it's for.”"
           ],
@@ -4537,7 +4593,7 @@
             "ransom_short"
           ],
           "out": [
-            "It comes to three hundred names. You make yourself read them."
+            "You make yourself read all three hundred names."
           ],
           "react": {
             "who": "Ziyad",
@@ -4581,7 +4637,7 @@
           "react": {
             "who": "Fadl",
             "say": [
-              "“I did keep the city fed,” he says, looking into the empty chest. That's true as well."
+              "“I did keep the city fed,” he says, looking into the empty chest. That's true too."
             ]
           }
         },
@@ -4646,12 +4702,12 @@
           "react": {
             "who": "Umm Sa'id",
             "say": [
-              "She brings one dinar, and waits until she's seen it go in the box."
+              "She brings one dinar, and watches it go in the box."
             ]
           }
         },
         {
-          "label": "Ask the families you freed",
+          "label": "Ask the captives you freed to help",
           "if": "bought_families",
           "fx": {
             "people": 1,
@@ -4662,7 +4718,7 @@
             "ransom_full"
           ],
           "out": [
-            "Nineteen of them want to go home this way, and they know others."
+            "Nineteen of them want to go home this way, and they know enough others."
           ],
           "react": {
             "who": "The boy who walked next to your cart",
@@ -4672,7 +4728,7 @@
           }
         },
         {
-          "label": "Keep a little of the gold",
+          "label": "Keep some of the ransom gold",
           "fx": {
             "treasury": 2,
             "people": -3,
@@ -4713,8 +4769,8 @@
         }
       ],
       "text": [
-        "The night before, a man arrives from the chief qadi, with a folding table. Each Muslim who comes off the bridge will be asked if the Quran is created. If he says yes, he gets two dinars. If he says no, he goes back.",
-        "“Back where?” you say. “Back over the bridge,” he says."
+        "The night before, a man arrives from the chief qadi, with a folding table.",
+        "Each Muslim who comes off the bridge will be asked if the Quran is created. If he says yes, he gets two dinars. If he says no, he goes back over the bridge."
       ],
       "extra": [
         {
@@ -4732,7 +4788,7 @@
         {
           "if": "!tents",
           "text": [
-            "There's nowhere for anyone to sleep, and it's started to rain."
+            "There's nowhere for anyone to sleep, and it's raining."
           ]
         }
       ],
@@ -4758,7 +4814,7 @@
       ],
       "choices": [
         {
-          "label": "Do what he says",
+          "label": "Let him ask his question",
           "fx": {
             "caliph": 2,
             "people": -2,
@@ -4779,7 +4835,7 @@
           }
         },
         {
-          "label": "Get word across the river tonight",
+          "label": "Send word to the captives tonight",
           "cost": {
             "men": 1
           },
@@ -4796,12 +4852,12 @@
           "react": {
             "who": "Ziyad",
             "say": [
-              "“My man got across,” he says. “He says nobody over there is asleep.”"
+              "“My man got across,” he says. “Nobody over there is asleep.”"
             ]
           }
         },
         {
-          "label": "Have him tied up in a tent",
+          "label": "Have the examiner tied up in a tent",
           "if": "zeal>=2",
           "fx": {
             "people": 1,
@@ -4890,7 +4946,7 @@
         }
       ],
       "text": [
-        "When the first man reaches your bank, everyone shouts Allahu akbar at once. It goes on for ten days."
+        "When the first man reaches your bank, everyone shouts Allahu akbar at once. The exchange takes ten days."
       ],
       "extra": [
         {
@@ -4902,7 +4958,7 @@
         {
           "if": "eve_word",
           "text": [
-            "Most of them say yes at the table, in a flat voice, looking straight at you."
+            "Most of them say yes in a flat voice, looking straight at you."
           ]
         },
         {
@@ -4944,7 +5000,7 @@
         {
           "if": "!yusuf_court, !ransom_short | yusuf_first",
           "text": [
-            "Yusuf comes across, thin, with a beard. Maryam gets to him before you do."
+            "Yusuf comes across, thin, with a beard. Maryam gets to him first."
           ]
         },
         {
@@ -4962,7 +5018,7 @@
         {
           "text": [
             "The last man is Harith. He walks as if somebody had broken both his feet. “Is the Quran created?” the examiner says.",
-            "“I spent six years in a hole in the ground,” Harith says, “with nothing in it but the Quran. No.” The examiner points back at the bridge."
+            "“I spent six years in a hole in the ground,” Harith says, “with nothing in it but the Quran. No.” The examiner points at the bridge."
           ]
         }
       ],
@@ -5001,7 +5057,7 @@
             "harith_crossed"
           ],
           "out": [
-            "“How do you spell it?” the examiner says. He knows whose name it is, and who likes it."
+            "“How do you spell it?” the examiner says. He already knows, and he knows the caliph likes you."
           ],
           "react": {
             "who": "Harith",
@@ -5011,7 +5067,7 @@
           }
         },
         {
-          "label": "Go and check on the horses",
+          "label": "Walk off to check on the horses",
           "fx": {
             "caliph": 1,
             "people": -3,
@@ -5125,13 +5181,13 @@
       "chapter": 5,
       "title": "Snow",
       "text": [
-        "It's winter. The caliph's generals want you to lead seven thousand men across the mountains, now, while the Byzantines are still celebrating. It's an order."
+        "It's winter. The caliph's generals order you to lead seven thousand men across the mountains while the Byzantines are still celebrating."
       ],
       "ask": [
         {
           "who": "Ask Ziyad",
           "say": [
-            "He puts his hand out of the window and brings it back with snow on it. “I'd wait for the scouts,” he says. “And I'd choose the scouts.”"
+            "He puts his hand out of the window and brings back snow. “I'd wait for the scouts,” he says. “And I'd choose the scouts.”"
           ],
           "set": [
             "asked_scouts"
@@ -5189,7 +5245,7 @@
           }
         },
         {
-          "label": "Lead them out, and turn around",
+          "label": "Lead them out, then turn back at the ice",
           "fx": {
             "garrison": 1,
             "caliph": -3
@@ -5203,7 +5259,7 @@
           "react": {
             "who": "A general",
             "say": [
-              "“I'll have to say what I saw,” he tells you. “I saw a governor afraid of water.”"
+              "“I'll have to report this,” he tells you. “A governor afraid of water.”"
             ]
           }
         },
@@ -5235,9 +5291,9 @@
       "kind": "history",
       "title": "What really happened, 845 and after",
       "text": [
-        "The exchange was real, and so was the question. Al-Tabari says 4,600 people came home. Those who gave the wrong answer are reported to have stayed in captivity. The old man from Adana is in the history books too.",
+        "The exchange was real, and so was the question. Al-Tabari says 4,600 people came home. Those who gave the wrong answer are reported to have stayed in captivity.",
         "The winter raid was real. About 500 men died, 200 were captured, and the governor of Tarsus lost his job. The mihna ended a few years later.",
-        "You, your family, Harith, Ziyad, Fadl, Nikolaos, the shaykh and the qadi are invented."
+        "You and nearly everyone you talked to are invented."
       ],
       "sources": [
         {
@@ -5270,7 +5326,7 @@
         {
           "if": "house_ready",
           "text": [
-            "Somebody sleeps in the back room again."
+            "The back room has a dry roof now."
           ]
         },
         {
@@ -5288,7 +5344,7 @@
         {
           "if": "freed_helped",
           "text": [
-            "Nineteen families went home over the bridge. One sent back a cheese."
+            "Nineteen of the people you freed went home over the bridge. One sent a cheese."
           ]
         },
         {
@@ -5306,7 +5362,7 @@
         {
           "if": "chest_skim",
           "text": [
-            "The chest came home lighter. Somebody here could count that fast."
+            "The ransom gold came up short. Somebody here could count that fast."
           ]
         },
         {
@@ -5318,7 +5374,7 @@
         {
           "if": "harith_said | harith_bought | harith_crossed",
           "text": [
-            "Harith comes to dinner on Fridays. He says he wants meat."
+            "Harith comes to dinner on Fridays. He asks for meat."
           ]
         },
         {
@@ -5330,7 +5386,7 @@
         {
           "if": "refused_winter | turned_back",
           "text": [
-            "The generals have a word for you. Seven thousand families have another one."
+            "The generals have a word for you. Seven thousand families have another."
           ]
         },
         {
@@ -5348,7 +5404,7 @@
         {
           "if": "cr_house",
           "text": [
-            "There's somebody else's seal on your kitchen door until the debt is paid."
+            "There's a debt on your house, and the neighbours know."
           ]
         },
         {
@@ -5360,7 +5416,7 @@
         {
           "if": "cr_watch",
           "text": [
-            "You stood a month of nights on the wall. You've fallen asleep at dinner twice."
+            "After a month of nights on the wall, you fall asleep at dinner."
           ]
         },
         {
@@ -5408,7 +5464,7 @@
         {
           "if": "cr_doors",
           "text": [
-            "You knocked on eleven scholars' doors, and the capital heard about all eleven."
+            "The capital heard about all eleven doors you knocked on."
           ]
         },
         {
@@ -5444,13 +5500,13 @@
         {
           "if": "cr_shadow",
           "text": [
-            "A stranger ate at your table for a month and wrote down what you said."
+            "A stranger wrote down what you said at dinner for a month."
           ]
         },
         {
           "if": "cr_out",
           "text": [
-            "People still cheer about the polite man and his bag."
+            "People still cheer about the day the polite man left."
           ]
         },
         {
@@ -5608,6 +5664,14 @@
     "crisis_treasury": {
       "kind": "crisis",
       "title": "One dinar",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
         "Fadl turns the city's chest over. One dinar falls out. “The guards are paid on Thursday,” he says. “By Friday they'll want somebody who can pay them.”"
       ],
@@ -5671,7 +5735,7 @@
           }
         },
         {
-          "label": "Put your season's money in",
+          "label": "Put this season's money in the chest",
           "cost": {
             "money": 3
           },
@@ -5697,8 +5761,16 @@
     "crisis_garrison": {
       "kind": "crisis",
       "title": "The empty wall",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
-        "Ziyad comes in without his sword. “There was nobody on the north wall last night,” he says. “They've stopped changing the watch. One more week of this and there's no garrison.”"
+        "Ziyad comes in without his sword. “There was nobody on the north wall last night,” he says. “One more week of this and there's no garrison.”"
       ],
       "choices": [
         {
@@ -5732,7 +5804,7 @@
             "cr_watch"
           ],
           "out": [
-            "The second week somebody hands you a blanket. At home they stop leaving a bowl out."
+            "The second week somebody hands you a blanket. At home they stop leaving you a bowl."
           ],
           "react": {
             "who": "Ziyad",
@@ -5788,8 +5860,16 @@
     "crisis_people": {
       "kind": "crisis",
       "title": "The shut market",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
-        "The market is shut, and it isn't a holiday. “They've stopped complaining,” Ziyad says. “By tomorrow night they'll be at your gate, and my men have cousins in that crowd.”"
+        "The market is shut, and it isn't a holiday. “By tomorrow night they'll be at your gate,” Ziyad says, “and my men have cousins in that crowd.”"
       ],
       "choices": [
         {
@@ -5813,7 +5893,7 @@
           }
         },
         {
-          "label": "Sit there until everyone's been heard",
+          "label": "Sit in the market until everyone's been heard",
           "fx": {
             "people": 3,
             "family": -2,
@@ -5823,7 +5903,7 @@
             "cr_listen"
           ],
           "out": [
-            "You hear about drains, sons, debts and a stolen door. The letters from the capital pile up."
+            "You hear about drains, sons, debts and a stolen door. Letters from the capital pile up."
           ],
           "react": {
             "who": "The man who sells lamp oil",
@@ -5855,7 +5935,7 @@
           }
         },
         {
-          "label": "Send Ziyad with sticks",
+          "label": "Send Ziyad's men in with sticks",
           "fx": {
             "people": 1,
             "garrison": -3,
@@ -5880,6 +5960,14 @@
     "crisis_ulama": {
       "kind": "crisis",
       "title": "The front row",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
         "On Friday the front row of the masjid is empty, and the court is shut. “They can't find anything to say to you,” Ziyad says. “If they write that down, every city will read it.”"
       ],
@@ -5906,7 +5994,7 @@
           }
         },
         {
-          "label": "Tell the masjid they're hiding",
+          "label": "Tell the whole masjid the scholars are hiding",
           "fx": {
             "people": 1,
             "ulama": -2,
@@ -5926,7 +6014,7 @@
           }
         },
         {
-          "label": "Go to each of their doors, alone",
+          "label": "Go to each scholar's door, alone",
           "fx": {
             "ulama": 3,
             "caliph": -3
@@ -5970,8 +6058,16 @@
     "crisis_caliph": {
       "kind": "crisis",
       "title": "A polite man",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
-        "A polite man arrives from the capital. He's here to help you hand over, he says, if it comes to that. “You get him first,” Rafi' tells you. “After him there's only the letter.”"
+        "A polite man arrives from the capital, to help you hand over if it comes to that. “You get him first,” Rafi' tells you. “After him there's only the letter.”"
       ],
       "choices": [
         {
@@ -5989,7 +6085,7 @@
           "react": {
             "who": "Maryam",
             "say": [
-              "“Good night,” she tells you. Then she turns to the corner. “And good night to you.”"
+              "“Good night,” she tells you. “And good night to you,” she tells the corner."
             ]
           }
         },
@@ -6058,8 +6154,16 @@
     "crisis_family": {
       "kind": "crisis",
       "title": "What Maryam says",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
-        "“You used to tell me what you did all day,” Maryam says. “Then you used to tell me some of it.” There's a trunk by the door, already tied. Her sister has room in Antioch."
+        "“You used to tell me what you did all day,” Maryam says. “Then some of it.” There's a trunk by the door, already tied. Her sister has room in Antioch."
       ],
       "choices": [
         {
@@ -6093,7 +6197,7 @@
             "cr_bracelet"
           ],
           "out": [
-            "She sold it in the first year, to help somebody you forgot. The last shop knows what it's worth to you."
+            "She sold it to help somebody you forgot. The last shop knows what it's worth to you."
           ],
           "react": {
             "who": "Maryam",
@@ -6123,7 +6227,7 @@
           }
         },
         {
-          "label": "Take them all to the sea",
+          "label": "Take the family to the sea",
           "fx": {
             "family": 3,
             "people": -2,
@@ -6148,8 +6252,16 @@
     "warn_spots": {
       "kind": "crisis",
       "title": "Your door, late",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
-        "Abu Salih is waiting outside. “I've buried four governors,” he says. “They each took one small thing, and then they had a reason for the next one. Their own clerks handed them over. You're most of the way there. I won't say this twice.”"
+        "Abu Salih is waiting outside. “I've buried four governors,” he says. “They each did one small wrong thing, and then they had a reason for the next one. Their own clerks handed them over. You're most of the way there. I won't say this twice.”"
       ],
       "choices": [
         {
@@ -6218,8 +6330,16 @@
     "warn_zeal": {
       "kind": "crisis",
       "title": "When you last laughed",
+      "enter": [
+        {
+          "if": "recap_done",
+          "set": [
+            "late_crisis"
+          ]
+        }
+      ],
       "text": [
-        "Ziyad waits until the room is empty. “The ones who argued with you have stopped coming,” he says. “The ones who still come are nineteen, and they agree with everything. Men like that turn on you the first time you're tired. I'm telling you once. Next time I'll be afraid to.”"
+        "Ziyad waits until the room is empty. “The ones who argued with you have stopped coming,” he says. “The ones who still come are nineteen, and they agree with everything. They'll turn on you the first time you're tired. I'm telling you once. Next time I'll be afraid to.”"
       ],
       "choices": [
         {
@@ -6297,7 +6417,7 @@
       "result": "lose",
       "title": "The open gate",
       "text": [
-        "It isn't an attack. Somebody just leaves the north gate open one night and goes home. In the morning there are goats in the street, and a letter from the other side of the mountains, pinned to your door, asking if you're all right.",
+        "Somebody leaves the north gate open one night and goes home. In the morning there are goats in the street, and a letter from the other side of the mountains, pinned to your door, asking if you're all right.",
         "You lost because the garrison stopped standing behind you. A governor of Tarsus without men is a man with a good view. Ziyad walks you as far as the bridge, and he doesn't find anything to say."
       ]
     },
@@ -6325,7 +6445,7 @@
       "title": "Four lines",
       "text": [
         "The letter about you is four lines long. You're thanked. You're replaced. The new man is called Musa, and he's already on the road.",
-        "You lost because the caliph gave up on you. He didn't hate you. You'd become one more thing to answer. You give back the seal and the keys, and it takes less time than you'd think."
+        "You lost because the caliph gave up on you. You'd become one more thing he had to answer. You give back the seal and the keys, and it takes less time than you'd think."
       ]
     },
     "lose_family": {
@@ -6342,8 +6462,8 @@
       "result": "lose",
       "title": "The price",
       "text": [
-        "It isn't an enemy who does it. It's your own clerk, and he's a little embarrassed. There's a new man coming from the capital with a list. It's very accurate, because your own people wrote it. They each got something for their page. You taught them what a page is worth.",
-        "You lost because of what you took, one small thing at a time. They take you out by the back gate, before Fajr. As the cart goes over the river you hear the adhan start, and you try to think when you stopped getting up for it. There wasn't a day. You go back through the years looking for one, and it was never any one day."
+        "Your own clerk does it, and he's a little embarrassed. There's a new man coming from the capital with a list. It's very accurate, because your own people wrote it. They each got something for their page. You taught them what a page is worth.",
+        "You lost because of small wrongs, one at a time. They take you out by the back gate, before Fajr. As the cart goes over the river you hear the adhan start, and you try to think when you stopped getting up for it. You can't find the day."
       ],
       "extra": [
         {
@@ -6400,7 +6520,7 @@
       "title": "Somebody talks",
       "text": [
         "Generals are dying in chains all along the road. The one who came to your door wrote everything down, because he wanted it remembered who was brave.",
-        "You lost because you joined a plot to kill a caliph, and it came apart the way they do. Nobody in any jail went home. They come for you before Fajr, and they're quite gentle with Maryam. The shaykh hears about it that evening. He asks how many others."
+        "You lost because you joined a plot to kill a caliph, and it came apart the way they do. Nobody in any jail went home. They come for you before Fajr, and they're quite gentle with Maryam. Abu Salih hears about it that evening. He asks how many others."
       ]
     },
     "win_gate": {
@@ -6408,9 +6528,9 @@
       "result": "win",
       "title": "The governor of Tarsus",
       "text": [
-        "Nobody replaces you. The capital means to, every spring, and every spring somebody there says that Tarsus works.",
-        "You won because you never let any one of them have all of you. You went home often enough, and paid often enough, and when it mattered most you'd already saved up what it was going to cost.",
-        "A hundred years later a monk beyond the mountains writes it down. “At the great exchange not one captive was left behind. My teacher saw it, and could not tell the story without stopping.” He doesn't know your name. Maryam would have liked that."
+        "The capital means to replace you every spring, and every spring somebody there says that Tarsus works.",
+        "You won because you never let any one of them have all of you, and you'd saved up for the day it mattered.",
+        "A hundred years later a monk beyond the mountains writes it down. “At the great exchange hardly a captive was left behind. My teacher saw it, and could not tell the story without stopping.” He doesn't know your name. Maryam would have liked that."
       ]
     },
     "win_river": {
@@ -6418,8 +6538,8 @@
       "result": "win",
       "title": "Slow to answer letters",
       "text": [
-        "You're still governor. It's spring, the river's high, and there's a line outside your door that goes around the corner.",
-        "You won because when one side of the city pulled, you didn't forget the others. It cost you some things. Some of them have names, and you know them.",
+        "You're still governor. It's spring, the river's high, and the line outside your door goes around the corner.",
+        "You won because when one side of the city pulled, you didn't forget the others. Some of what it cost you had names, and you know them.",
         "A hundred years later a court secretary in Samarra gives you one sentence. “The governor at that time was slow to answer letters. He was thought to be honest, and nobody thought to promote him.”"
       ]
     },
@@ -6430,7 +6550,7 @@
       "text": [
         "You're still governor. You have the seal, the keys and the chair. Everybody who could have taken them from you was given something.",
         "You won because you always knew what each of them wanted, and you always found somebody to pay for it. Some evenings you go over who paid. The lamp burns out before you're finished.",
-        "The desk is yours. People stand up when you come in. At night you can hear the river from here, and you've moved your bed to the other side of the house."
+        "People stand up when you come in. At night you can hear the river, and you've moved your bed away from the window."
       ]
     }
   }

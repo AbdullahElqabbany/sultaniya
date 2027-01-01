@@ -4,24 +4,27 @@ Read `CLAUDE.md` first, then `BUILD.md`, then this file. The owner is going to p
 
 ## Where things stand
 
-The new version is on main and live at https://abdullahelqabbany.github.io/sultaniya/. All the changes the owner asked for after the first play test are in. `node test.js` passes every check (44,000 games, nobody stuck). The page itself played 150 full games in a browser with no errors.
+The second version is on main and live at https://abdullahelqabbany.github.io/sultaniya/. The English story has been read from start to finish, fixed and trimmed. A full game is about 2,900 words. `node test.js` passes every check, and 60 full games were clicked through on the page at phone and desktop size with no errors.
 
-| Player | Wins on easy | Wins on hard | Target |
-| --- | --- | --- | --- |
-| Always the worst choice | 0%, lost by chapter two | 0%, lost by chapter two | met |
-| Pleases one group only | under 1% | 0% | met |
-| Random | under 1% | under 1% | met |
-| Careful, with some mistakes | 51% | 18% | easy 45 to 55% is met, hard 20 to 30% is not |
-| Balances everyone | 95% | 61% | can win, met |
-| Balances everyone, never sins | 78% | 9% | can win, met |
+The owner agreed to these win rates. They are for simulated players who guess what a choice will do, and are usually off by about one point per score. The players in `test.js` see the exact result before they pick, so they win more often.
+
+| Player | First try | Within five tries |
+| --- | --- | --- |
+| Easy | about 57 to 62% | about 92% |
+| Easy, always honest | 40% | 77% |
+| Hard | 22% | 73% |
+| Hard, always honest | 7% | 31% |
+
+They were set against similar games. About half of the players who got going in Yes, Your Grace finished it (Steam achievements). In Slay the Spire 2, 16% of runs on the lowest difficulty are wins (the developer's May 2026 newsletter).
 
 ## To do next, in this order
 
-1. **Read the English story from start to finish** (helper). Nobody has done that since the last cuts. Look for short choice labels that are no longer clear, and text that refers to something that was cut. Fix without describing it, and give scene ids only.
-2. **Make hard a little easier.** Careful players should win 20 to 30%. `caliph` and `family` run out first. In tests, starting `caliph` at 7 on hard gave 24%. Keep every hard start at or under the easy start.
-3. **Cut about 100 words from a full game.** It is about 3,100 words by the count in `test.js`. The target is under 3,000.
-4. **Write the Arabic story.** The owner has said yes to this. Do it after steps 1 to 3, so nothing is translated twice. The steps are in `BUILD.md` under "Adding Arabic". The Arabic menu text in `ui.json` is done. Verses and hadith must use the original Arabic wording copied from a source, never translated back from English. Give the owner those scene ids for checking. The language button appears once `ar` is added to the list in `ui.json`.
-5. **Later, only when the owner asks:** versions for girls and for different age groups.
+1. **Hear how the owner's playthrough went** and fix what felt boring, obvious or unfair.
+2. **Ask the owner about three scenes** where the outcome may teach the wrong lesson. They are in the private notes outside this repo, which give away the story. Ask only after the owner has played.
+3. **Write the Arabic story.** The owner has said yes to this. The steps are in `BUILD.md` under "Adding Arabic". Modern Standard Arabic, written from scratch the way an Arab would write it, not translated. Give the owner the scene ids of all verses and hadith for checking. The language button appears once `ar` is added to the list in `ui.json`.
+4. **Later, only when the owner asks:** versions for girls and for different age groups.
+
+Known and left alone: in about 4% of games one recap line shows again in the next recap.
 
 After each step, run `node test.js`, look at the page, push to main, and send the owner the link.
 
@@ -43,6 +46,8 @@ One thing was never cleared up: the owner mentioned "a vision board" and "New Ye
 
 No hadith, verse or ruling was added. Every line that was kept comes from the first version of the story.
 
+A scholar should look at these first: c1_raid, c3_audience, c3_history, c4_plot, c5_eve, c5_last.
+
 | Kind of change | Scene ids |
 | --- | --- |
 | Shortened | c1_friday, c1_gift, c1_raid, c1_letter, c2_prisoners, c3_audience (one answer also reworded), c3_death, c3_history, c4_shaykh, c4_plot, c5_count, c5_last, c5_winter, c5_history |
@@ -51,6 +56,7 @@ No hadith, verse or ruling was added. Every line that was kept comes from the fi
 | Choices in a new setting | c4_shaykh |
 | New text that touches on a religious matter | crisis_ulama, crisis_treasury, warn_spots, lose_letter, lose_ulama, lose_plot, c3_recap, c4_recap |
 | Dropped with their scene | c1_dinner, c1_close, c2_night, c3_night, c4_night, c3_camp, c3_qadi, c3_chains, c4_donor, c5_oldman, c5_seal, c5_books |
+| Reworded or trimmed in the read-through | c1_friday, c1_raid, c2_prisoners, c3_audience, c3_order, c4_shaykh, c4_plot, c4_road, c4_history, c5_eve, c5_last, c5_history, crisis_ulama, warn_spots, lose_spots |
 
 ## Checking the page without spoilers
 
