@@ -1,91 +1,154 @@
 # Build instructions
 
-Build a browser game that plays `story.json`, and host it on GitHub Pages. The story is finished. Your job is the player.
+Tarsus is a browser game on GitHub Pages. You are a governor, and you try to keep your post to the end of the last chapter.
 
 Follow the no-spoiler rules in `CLAUDE.md`.
 
-## Keep it simple
+## Files
 
-- One `index.html` with its CSS and JavaScript inside, next to `story.json`. No framework, no build step, no dependencies.
-- As little code as possible. It should come to a few hundred lines at most.
-- Load the story with a relative `fetch("story.json")` so it works under a GitHub Pages subfolder.
-- Don't change `story.json` unless a test fails.
+| File | What it holds |
+| --- | --- |
+| `index.html` | The page, its CSS and its JavaScript. No framework, no build step, no dependencies |
+| `story.en.json` | The story in English, with all scenes and numbers |
+| `ui.json` | All button and menu text in English and Arabic, and the list of finished stories and languages |
+| `fonts/` | Amiri for the story and Readex for the controls. Both are free fonts under the Open Font License |
+| `test.js` | Checks the story files and plays thousands of games. Prints only counts and scene ids |
+| `demo.js` | Makes a placeholder story, to look at every screen without spoilers |
+
+Load files with relative paths so the game works under a GitHub Pages subfolder.
+
+## Winning and losing
+
+- **Win:** still be governor at the end of the last chapter.
+- **Lose:** any visible score hits zero, in any chapter. Losing the post loses the game, even for a good reason.
+- **Lose:** too many sins, or too much harshness without knowledge. These two scores are hidden.
+- **One warning each.** The first time a visible score gets low, a crisis scene comes and gives one chance to fix it. The first time a hidden score gets high, a character says something. There is no second warning.
+- The warning always comes first. If one choice would take a score from safe to lost, the page holds it one point short and plays the warning.
+- Every choice that pleases one group costs something with another. Pleasing one group all the time must lose.
+- Doing the right thing can be survived, but it takes timing, advice, trust or money saved up first.
+
+## Levels
+
+Easy starts with higher scores and warns earlier. Hitting zero loses on both. After a loss, easy can restart the chapter. Hard starts again from the beginning.
+
+## Length
+
+Five short chapters. Each one has a goals card, a budget, three or four decisions, a history page and a recap. A full game is about 18 decisions and under 3,000 words of reading.
 
 ## Screens
 
-1. **Title.** The game's name, a New game button, and a Continue button if there's a save.
-2. **Scene.** Chapter name, title, text, then any "ask" buttons, then the choices.
-3. **Result.** After a choice: what happened, any change in the visible scores (for example "People +1"), and a Continue button.
-4. **History.** Scenes with `kind: "history"` get a slightly different look, and list their `sources` as links under the text.
-5. **The end.** When `next` is `END`: Play again, and Restart this chapter.
+1. **Title.** The name, New game on easy or hard, and Continue if there's a save.
+2. **Goals card.** At the start of each chapter: its number and name, and the goals for that year. The first one also gives the goal of the whole game.
+3. **Budget.** Limited money and men for the season. The player picks which projects get them before trouble comes.
+4. **Scene.** Title, text, then the people you can ask, then the choices. There is time to ask one person per scene.
+5. **Result.** After a choice: what happened, a character's reaction, and the changes in scores, money and men. Never "right" or "wrong".
+6. **Crisis.** Looks different from a normal scene.
+7. **History.** A slightly different look, with its `sources` as links.
+8. **Recap.** What came of the decisions, each score's change and the scenes that caused it, which goals were met, and how the city, the scholars and the caliph see you now.
+9. **Ending.** Win or lose, why, what kind of man you were, which ending it is and how many you haven't seen.
+
+The top row always shows the chapter number, a progress bar with one part per chapter, the visible scores, and the money and men left.
 
 ## Look
 
-- A calm reading page: one column about 65 characters wide, a serif font at 18px or larger, generous line spacing.
-- On wide screens (900px and up) the questions and choices sit in a second column on the right and stay in view. On phones they go under the text.
-- Warm paper background with dark ink. Add a dark mode that follows the system setting.
-- The visible scores sit in a thin row at the top, as small labelled bars.
-- Works well on a phone. Buttons are full width and easy to tap.
-- No pictures of people. A simple geometric pattern on the title screen is enough.
-- Buttons work with the keyboard, and text meets normal contrast rules.
+The shapes follow ayatulquran.com, with this game's own warm colors.
+
+- The story sits on a page with a printed frame: a strong line outside and a fine one inside. A crisis has a red frame. A history page has one light line.
+- Buttons are floating white pills with a soft shadow and no border. The main button, such as Continue, is a dark filled pill.
+- What people say sits in a tinted passage with round corners.
+- Amiri for the story at 21px, Readex for everything else. Lines are about 65 characters wide.
+- On wide screens (900px and up) the questions and choices sit in a second column and stay in view. On phones they go under the page.
+- Warm paper background with dark ink, and a dark mode that follows the system setting.
+- Full width buttons, easy to tap. They work with the keyboard, and text meets normal contrast rules.
+- No pictures of people.
+- The layout works left to right and right to left. Use logical CSS (`margin-inline-start`, `text-align: start`), never `left` or `right`. Arabic uses Arabic numerals (١٢٣), set by `numbers` in `ui.json`.
 
 ## Story format
 
-Top level: `title`, `start` (first scene id), `vars` (starting scores), `visible` (scores the player sees), `labels`, `hiddenWhenOut`, `chapters` (names by number) and `nodes` (scenes by id).
+`text`, `say`, `out` and `goal` are always lists of paragraphs, even with one paragraph. Names, labels, `about` and the text of a goal are plain strings. `**bold**` is the only formatting.
 
-All text is an array of paragraphs. `**bold**` is the only formatting.
+Top level:
+
+| Field | Meaning |
+| --- | --- |
+| `title`, `start` | The game's name and the first scene id |
+| `goal` | The goal of the whole game, shown on the first goals card |
+| `visible`, `labels` | The scores the player sees, in order, and their names |
+| `levels` | `easy` and `hard`. Each has `scores` (starting values for every score, hidden ones too), `warnAt` (a visible score at or under this starts its crisis) and `money` (added to each season's income) |
+| `season` | `{"money": {"base": 1, "from": "treasury"}, "men": {"base": 1, "from": "garrison"}}`. Each season brings `base` plus half that score, rounded down. Money carries over. Men are counted fresh |
+| `watch` | One entry per score that can lose the game: `score`, `warn` (crisis scene id), `lose` (ending id). Hidden scores also have `warnAt` and `loseAt` |
+| `chapters` | By number: `name`, and `goals`, a list of `text`, `if`, `met` and `missed` |
+| `portraits` | What kind of man you were. A list of `if` and `text`. The first one that passes is shown on the ending |
+| `nodes` | Scenes by id |
+
+A goal's `met` and `missed` are effects, such as `{"fx": {"people": 1}}`. They apply on arriving at the chapter's recap.
 
 A scene can have:
 
 | Field | Meaning |
 | --- | --- |
-| `chapter`, `title`, `text` | What to show |
-| `kind` | `history` or `ending`. Missing means a normal scene |
-| `enter` | Effects applied once, on arriving, before anything is shown |
-| `extra` | More paragraphs, in order after `text`. Show each one whose `if` passes |
-| `ask` | Optional questions: `who` is the button, `say` is the reply. Each can be used once. Asking applies its effects and can unlock choices, so refresh the choices afterwards |
-| `choices` | `label` is the button, `out` is the result text, `next` overrides the scene's `next` |
-| `outIf` | Extra results inside a choice. Every one whose `if` passes is applied, and its text goes after `out` |
-| `next` | The next scene id, or `END` |
+| `chapter`, `title`, `text` | What to show. Crisis and ending scenes have no `chapter` |
+| `kind` | `plan`, `crisis`, `history`, `recap` or `ending`. Missing means a normal scene |
+| `enter` | Effects applied once, on arriving. Visible changes are shown under the text |
+| `extra` | More paragraphs after `text`, as a list of `if` and `text`. Show each one whose `if` passes |
+| `ask` | People to ask: `who` is the button, `say` is the reply. The player can ask one per scene. Asking can set flags and unlock choices. It never changes a visible score |
+| `choices` | `label` is the button, `cost` is the price, `out` is the result text, `react` is a character's reaction (`{"who": "...", "say": ["..."]}`), `next` overrides the scene's `next` |
+| `outIf` | Extra results inside a choice. Every one whose `if` passes is applied, and its `text` goes after `out` |
+| `projects` | On a `plan` scene: `label`, `about` (one line), `cost`, `out` (the result, one short paragraph) and effects |
+| `react` | On a `plan` scene: a list of `if` and `who` and `say`. The first one that passes is the reaction to the whole budget |
+| `views` | On a `recap`: a list of `who` and `say`, where `say` is a list of `if` and `text`. The first one that passes is shown |
+| `sources` | On `history`: a list of `name` and `url` |
+| `result`, `honour` | On an `ending`: `win` or `lose`. `honour` is true for a loss that came from doing the right thing |
+| `next` | The next scene id. A crisis uses `BACK`, which returns to where the story was going |
 | `route` | No screen. Go to the `to` of the first entry whose `if` passes. An entry with no `if` always passes |
 
-A scene with no `choices` just gets a Continue button. If a choice has no `out`, go straight to the next scene.
+**Effects** can appear on `enter`, `ask`, `choices`, `outIf`, `projects` and goals:
 
-**Effects** can appear on `enter`, `ask`, `choices` and `outIf`:
-
-- `fx`: amounts to add to scores. Keep every score between 0 and 10.
+- `fx`: amounts to add to scores, or to `money` and `men`. Scores stay between 0 and 10. Money and men never go under 0.
 - `set` and `clear`: flags to turn on and off.
 
-**Order when a choice is picked:** check every `outIf` condition against the state before the choice, then apply the choice's own effects, then the effects of the `outIf` entries that passed.
+**Cost** is `{"money": 2, "men": 1}`. A choice the player can't afford is shown with its price, but can't be picked.
+
+**Order when a choice is picked:** check every `outIf` condition against the state before the choice, pay the cost, apply the choice's effects, then the effects of the `outIf` entries that passed.
 
 **Conditions** (`if`) are strings:
 
 - A comma means and. `|` means or, inside one part.
-- `flag` is true if the flag is on. `!flag` is true if it's off.
-- `spots<3`, `steady>=2` and so on compare a score. The operators are `>=`, `<=`, `<`, `>` and `=`.
+- `flag` is true if the flag is on. `!flag` is true if it's off. `easy` and `hard` are flags too.
+- `people<3`, `money>=2`, `chapter=4` and so on compare a number. The operators are `>=`, `<=`, `<`, `>` and `=`.
 - Example: `a | b, !c` means (a or b) and not c.
 
 ## Rules that matter
 
-- **Never show hidden scores.** Only scores listed in `visible` appear anywhere. Don't hint that others exist.
-- **Never show that a choice is missing.** If its `if` fails, leave it out completely. No greyed-out buttons, no "locked" text.
-- **Hide the scores in `hiddenWhenOut` while the flag `out` is on**, in the top row and in the results.
+- **Never show hidden scores.** Only scores in `visible` appear anywhere. Don't hint at the others in the page's own text.
+- **Never show that a choice is missing.** If its `if` fails, leave it out completely. Only choices that cost too much are shown greyed out.
 - Keep the choices in the order they're written.
 - No undo button. Living with a choice is the point of the game.
+- Every scene has at least one choice with no `if` and no `cost`, so nobody gets stuck.
+- Every choice sets something that comes back in the same chapter, even if only in the recap.
 
 ## Saving
 
-Save to `localStorage` after every step: scene id, scores, flags, used questions, and a snapshot from the start of each chapter for Restart this chapter. Wrap it in try/catch so the game still runs without storage. Make sure reloading a page doesn't apply `enter` or a choice twice.
+Save to `localStorage` after every step. Save ids and positions, not text, so a save works in every language. Wrap it in try/catch so the game still runs without storage. Reloading must not apply anything twice. The endings a player has seen are kept apart from the save.
+
+## Adding Arabic, or another language
+
+1. Copy `story.en.json` to `story.ar.json` and translate the text. Keep every scene id, number, flag and `if` the same.
+2. In `ui.json`, change `"story": ["en"]` to `"story": ["en", "ar"]`. The Arabic menu text is already there. Another language needs its own part under `text`, with the same keys.
+3. Run `node test.js`. It checks that the files match each other and the list.
+
+The language button shows once a story has two languages.
+
+## Adding another version of the story
+
+Make a new file such as `girls.en.json` in the same format, and add `"girls": ["en"]` to `stories` in `ui.json`. It opens at `?story=girls`, with its own save and its own endings.
 
 ## Test before you publish
 
-1. Write a throwaway script that plays 5,000 random games using the same condition and effect code as the page. Print only: how many finished, how many got stuck, and how many reached each ending id. None should get stuck, and at least three different endings should be reached. Delete the script afterwards.
-2. Run `python3 -m http.server` and check that the title screen, first scene, one result, reload and Continue all work at phone width and desktop width.
+1. Run `node test.js`. It plays thousands of games on easy and hard. Nobody gets stuck. Picking the worst choices loses by the end of chapter two. Pleasing only one group loses. Balancing everyone can win.
+2. Run a local server and check the title, goals card, budget, first scene, one result, reload and Continue, at phone and desktop width, and with `dir="rtl"`.
 3. Check the browser console has no errors.
 
 ## Publish
 
-1. Make a git repo and commit with plain messages, like "Add game page".
-2. Ask the owner what to call the GitHub repo. It has to be public for free GitHub Pages. Tell them that anyone who opens the repo can read `story.json`.
-3. Push with `gh`, turn on Pages for the main branch at the root folder, and wait until the page loads.
-4. Reply with the link, and nothing about the story.
+GitHub Pages serves the main branch of this repo, so a push to main is live in a minute or two. The repo is public, and anyone who opens it can read the story files.

@@ -4,237 +4,443 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Tarsus</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='%238a5320'%3E%3Cpath d='M-7-7H7V7H-7z'/%3E%3Cpath d='M-7-7H7V7H-7z' transform='rotate(45)'/%3E%3C/svg%3E">
 <style>
-:root { --paper: #f6efe1; --panel: #ede2cc; --ink: #2a2119; --soft: #65543f; --accent: #84501f; --line: #cdbb9a; }
+@font-face { font-family: Amiri; font-weight: 400; font-display: swap; src: url(fonts/amiri-arabic-400-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; font-weight: 700; font-display: swap; src: url(fonts/amiri-arabic-700-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; font-display: swap; src: url(fonts/amiri-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-arabic.woff2); unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(fonts/readex-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+/* The shapes follow ayatulquran.com: floating pills, a printed frame around the page, tinted passages. */
+:root { --land: #f6f0e3; --paper: #fffdf8; --page: #fdf9f0; --ink: #2b2118; --soft: #6b5a45; --accent: #84501f; --tint: #f5e8d2; --line: #dccdb2; --frame: #a87a45; --low: #a3281c; --shade: 0 1px 5px #2b211826; --go: #2b2118; --ongo: #fff;
+  --ui: Readex, system-ui, sans-serif; --book: Amiri, "Palatino Linotype", Georgia, serif; }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #1b1713; --panel: #28211a; --ink: #e9dfce; --soft: #b8a88f; --accent: #dba765; --line: #51442f; }
+  :root { --land: #1a1612; --paper: #2d261e; --page: #221c16; --ink: #ece2d1; --soft: #b9a98f; --accent: #dfad6d; --tint: #382c1d; --line: #4a3e2d; --frame: #8d6a3f; --low: #f08a76; --shade: 0 1px 5px #0007; --go: #dfad6d; --ongo: #1f1810; }
 }
 * { box-sizing: border-box; }
-html { font-size: 118.75%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.65; }
-main, #scores { max-width: 34rem; margin: 0 auto; padding: 0 1.1rem; }
-main { padding-top: 1.6rem; padding-bottom: 4rem; }
-h1, h2 { line-height: 1.25; font-weight: 600; margin: 0 0 1.1rem; }
-h1:focus, h2:focus, .reply:focus { outline: none; }
-p { margin: 0 0 1.05rem; overflow-wrap: break-word; }
+body { margin: 0; background: var(--land); color: var(--ink); font: 400 17px/1.55 var(--ui); }
+main, .wrap { max-width: 37rem; margin: 0 auto; padding: 0 12px; }
+main { padding-top: 8px; padding-bottom: 2.5rem; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font: 400 1.6em/1.3 var(--book); margin-bottom: .5em; }
+h3 { font: 500 16px/1.4 var(--ui); color: var(--accent); margin: 1.5em 0 .4em; }
+:lang(ar) h1, :lang(ar) h2 { font-weight: 700; }
+h1:focus, h2:focus, .said:focus { outline: none; }
+p { margin-bottom: .75em; overflow-wrap: break-word; }
 a { color: var(--accent); overflow-wrap: anywhere; }
-.small { font-size: .8rem; color: var(--soft); margin: 0 0 .35rem; }
+ul { padding-inline-start: 1.1em; margin-bottom: .75em; }
+.small { font: 400 15px/1.5 var(--ui); color: var(--soft); margin-bottom: .4em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 
-#bar { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
-#scores { display: flex; gap: .7rem; padding-top: .45rem; padding-bottom: .55rem; }
-#scores div { flex: 1; min-width: 0; font-size: .68rem; line-height: 1.4; color: var(--soft); }
-#scores i { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-#scores b { display: block; height: 100%; background: var(--accent); }
+#bar { position: sticky; top: 0; z-index: 1; background: var(--land); padding: 10px 0 8px; font-size: 13.5px; line-height: 1.3; }
+#top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#top span { padding: 7px 14px; border-radius: 18px; background: var(--paper); box-shadow: var(--shade); white-space: nowrap; }
+#progress { flex: 1; display: flex; gap: 4px; }
+#progress i, #scores i { flex: 1; display: block; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#progress b, #scores b { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+#scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; padding: 8px 14px 10px; border-radius: 14px; background: var(--paper); box-shadow: var(--shade); }
+#scores i { margin-top: 3px; }
+#scores .low { color: var(--low); font-weight: 600; }
+#scores .low b { background: var(--low); }
+@media (min-width: 560px) { #scores { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 559px) { #top { flex-wrap: wrap; justify-content: space-between; } #progress { order: 1; flex-basis: 100%; } }
 
-button { display: block; width: 100%; min-height: 3rem; margin: 0 0 .65rem; padding: .65rem .95rem; font: inherit; line-height: 1.4; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; touch-action: manipulation; }
-button:hover { border-color: var(--accent); }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-button.ask { background: none; border-style: dashed; }
-.group { margin-top: 1.7rem; }
-.reply { border-left: 3px solid var(--line); padding-left: .95rem; margin: 1.3rem 0; }
-.change { color: var(--accent); font-weight: 600; }
+/* The frame of the page: a strong line outside and a fine one inside, as in print. */
+.page { margin: 7px; padding: 1.1em 1.1em .7em; border: 1px solid var(--frame); box-shadow: 0 0 0 4px var(--page), 0 0 0 7px var(--frame); background: var(--page); font: 400 21px/1.55 var(--book); }
+:lang(ar) .page { font-size: 22px; line-height: 1.8; }
+.page.crisis { --frame: var(--low); }
+.page.history { border-color: var(--line); box-shadow: none; }
+.kind { color: var(--accent); font-weight: 500; }
+.crisis .kind { color: var(--low); }
+.verdict { font: 600 19px/1.4 var(--ui); color: var(--accent); margin-bottom: .3em; }
+.crisis .verdict { color: var(--low); }
+.said { margin: .9em -.5em; padding: .5em .6em .1em; border-radius: 10px; background: var(--tint); }
+.said p { margin-bottom: .4em; }
+.change { display: flex; flex-wrap: wrap; gap: 8px; margin: .9em 0 .6em; font: 500 15px/1.3 var(--ui); }
+.change span { padding: 6px 12px; border-radius: 16px; background: var(--paper); box-shadow: var(--shade); }
+.change .down { color: var(--low); }
+.rows { list-style: none; padding: 0; }
+.rows li { border-top: 1px solid var(--line); padding: .3em 0; }
+.rows .small { margin: 0; }
+.rows strong { font: 500 16px/1.5 var(--ui); }
 
-.history { background: var(--panel); border-top: 3px double var(--accent); border-bottom: 3px double var(--accent); padding: 1.2rem 1.1rem .4rem; margin: 0 -1.1rem; }
-.history ul { padding-left: 1.1rem; font-size: .88rem; }
+button { display: block; width: 100%; min-height: 48px; margin: 0 0 10px; padding: 12px 20px; border: 0; border-radius: 22px; background: var(--paper); box-shadow: var(--shade); color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { button:hover:enabled { background: var(--tint); } button.go:hover { background: var(--go); } }
+button:active:enabled { transform: scale(.985); }
+button:focus-visible { border-radius: 22px; }
+button:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); cursor: default; }
+button[aria-pressed="true"] { background: var(--tint); box-shadow: inset 0 0 0 2px var(--accent); }
+button .small { display: block; margin: 2px 0 0; }
+button .price { color: var(--accent); }
+button:disabled .price { color: inherit; }
+button.ask { background: none; box-shadow: inset 0 0 0 1px var(--frame); }
+button.go { background: var(--go); color: var(--ongo); text-align: center; font-weight: 500; }
+.group { margin: 22px 7px 0; }
+.group > .small { margin-inline-start: 8px; }
+details { margin: 18px 15px 0; font-size: 15px; color: var(--soft); }
+summary { cursor: pointer; }
 
-/* Wide screens: story on the left, choices staying in view on the right. */
+/* Wide screens: the page first, choices staying in view beside it. */
 @media (min-width: 900px) {
-  main.scene, #scores { max-width: 58rem; }
-  main.scene { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 19fr); gap: 2.5rem; align-items: start; }
-  .side { position: sticky; top: 3.7rem; max-height: calc(100vh - 4.5rem); overflow-y: auto; padding: 5px; margin: -5px; }
-  .side .group:first-child { margin-top: 0; }
+  main.scene, #bar .wrap { max-width: 66rem; }
+  main.scene { display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 12fr); gap: 20px; align-items: start; }
+  .page { padding: 1.3em 1.6em .9em; }
+  .side { position: sticky; top: 104px; max-height: calc(100vh - 112px); overflow-y: auto; padding-bottom: 8px; }
+  main.scene .side .group:first-child { margin-top: 4px; }
 }
 
-.title { text-align: center; padding-top: 12vh; }
-.title svg { width: 100%; height: 120px; color: var(--accent); margin-bottom: 1.6rem; }
-.title h1 { font-size: 2.6rem; }
+.title { padding-top: 5vh; }
+.title .page { text-align: center; padding: 1.1em 1.1em .6em; }
+.title svg { width: 100%; height: 120px; color: var(--frame); }
+.title h1 { font-size: 3.1em; margin: .35em 0 .2em; }
 .title button { text-align: center; }
+#lang { width: auto; min-width: 8rem; margin: 0 auto 2rem; text-align: center; }
+#lang[hidden] { display: none; }
 </style>
 </head>
 <body>
-<header id="bar" hidden><div id="scores"></div></header>
-<main id="page"><p>Loading…</p></main>
+<header id="bar" hidden><div class="wrap">
+  <div id="top"><span id="chapter"></span><div id="progress" role="img"></div><span id="purse"></span></div>
+  <div id="scores"></div>
+</div></header>
+<main id="page"><p>…</p></main>
+<button id="lang" type="button" hidden></button>
 
-<!-- Game rules: no page access in here, so they can be tested on their own. -->
+<!-- Game rules: no page access and no text in here, so test.js can run them on their own. -->
 <script id="rules">
+const num = (st, key) => key in st.scores ? st.scores[key] : st[key];
+
 function passes(st, cond) {
   if (!cond) return true;
   return cond.split(",").every(part => part.split("|").some(item => {
     item = item.trim();
     const m = item.match(/^(\w+)\s*(>=|<=|<|>|=)\s*(\d+)$/);
     if (!m) return item[0] === "!" ? !st.flags[item.slice(1)] : !!st.flags[item];
-    const have = st.scores[m[1]], want = +m[3];
+    const have = num(st, m[1]), want = +m[3];
     return { ">=": have >= want, "<=": have <= want, "<": have < want, ">": have > want, "=": have === want }[m[2]];
   }));
 }
 
-function apply(st, effect) {
-  for (const k in effect.fx || {}) st.scores[k] = Math.min(10, Math.max(0, st.scores[k] + effect.fx[k]));
+// A watched score is either visible (bad when low) or hidden with a loseAt (bad when high).
+const isLost = (st, w) => w.loseAt ? st.scores[w.score] >= w.loseAt : st.scores[w.score] <= 0;
+const isClose = (story, st, w) => w.loseAt ? st.scores[w.score] >= w.warnAt : st.scores[w.score] <= story.levels[st.level].warnAt;
+
+function apply(story, st, effect = {}) {
+  for (const k in effect.fx || {}) {
+    if (k in st.scores) st.scores[k] = Math.min(10, Math.max(0, st.scores[k] + effect.fx[k]));
+    else st[k] = Math.max(0, st[k] + effect.fx[k]);
+  }
   for (const f of effect.clear || []) delete st.flags[f];
   for (const f of effect.set || []) st.flags[f] = true;
+  // The warning always comes before the loss, so hold the score one point short until then.
+  for (const w of story.watch) if (isLost(st, w) && !st.warned[w.score]) st.scores[w.score] = w.loseAt ? w.loseAt - 1 : 1;
 }
 
-const copyState = st => ({ scores: { ...st.scores }, flags: { ...st.flags }, used: { ...st.used } });
+const canAfford = (st, cost = {}) => Object.keys(cost).every(k => st[k] >= cost[k]);
+const pay = (st, cost = {}) => { for (const k in cost) st[k] -= cost[k]; };
 
-function newGame(story) {
-  const st = { scores: { ...story.vars }, flags: {}, used: {}, snap: null };
+// Runs some effects, and returns and remembers what the player could see change.
+function track(story, st, act) {
+  const keys = [...story.visible, "money", "men"], before = keys.map(k => num(st, k));
+  act();
+  const change = keys.map((k, i) => [k, num(st, k) - before[i]]).filter(c => c[1]);
+  if (change.length) st.log.push([st.id, change]);
+  return change;
+}
+
+const copyState = st => JSON.parse(JSON.stringify({ ...st, snap: null }));
+
+function newGame(story, level) {
+  const st = {
+    level, id: null, chapter: 0, step: 0, progress: 0, card: false, after: null,
+    scores: { ...story.levels[level].scores }, money: 0, men: 0,
+    flags: { [level]: true }, used: {}, warned: {}, log: [], snap: null,
+  };
   arrive(story, st, story.start);
   return st;
+}
+
+function startChapter(story, st, chapter, id) {
+  const { money, men } = story.season;
+  st.chapter = chapter;
+  st.step = 0;
+  st.log = [];
+  st.card = true;
+  st.money += money.base + Math.floor(st.scores[money.from] / 2) + story.levels[st.level].money;
+  st.men = men.base + Math.floor(st.scores[men.from] / 2);
+  st.snap = { ...copyState(st), id };
+}
+
+function restartChapter(story, st) {
+  const fresh = { ...copyState(st.snap), snap: st.snap };
+  arrive(story, fresh, st.snap.id);
+  return fresh;
+}
+
+// The most screens still to come in this chapter, for the progress bar.
+function screensLeft(story, id, chapter) {
+  const n = story.nodes[id];
+  if (!n || n.chapter !== chapter) return 0;
+  const to = [n.next, ...(n.choices || []).map(c => c.next), ...(n.route || []).map(r => r.to)];
+  return (n.route ? 0 : 1) + Math.max(...to.map(t => screensLeft(story, t, chapter)));
 }
 
 // Moves to a scene, applying its enter effects and following any routes.
 function arrive(story, st, id) {
   for (;;) {
     const node = story.nodes[id];
-    if (node.chapter > (st.snap ? st.snap.chapter : 0)) st.snap = { chapter: node.chapter, id, ...copyState(st) };
+    if (node.chapter > st.chapter) startChapter(story, st, node.chapter, id);
     st.id = id;
     st.result = null;
-    for (const e of node.enter || []) if (passes(st, e.if)) apply(st, e);
-    if (!node.route) {
-      // Fixed on arrival, so asking a question can't rewrite text already read.
-      st.extra = (node.extra || []).flatMap((x, i) => passes(st, x.if) ? [i] : []);
-      return;
-    }
-    id = node.route.find(r => passes(st, r.if)).to;
+    st.goals = null;
+    st.entered = track(story, st, () => {
+      for (const e of node.enter || []) if (passes(st, e.if)) apply(story, st, e);
+      if (node.kind === "recap") {
+        const goals = story.chapters[node.chapter].goals;
+        st.goals = goals.map(g => passes(st, g.if));
+        goals.forEach((g, i) => apply(story, st, st.goals[i] ? g.met : g.missed));
+      }
+    });
+    if (node.route) { id = node.route.find(r => passes(st, r.if)).to; continue; }
+    if (node.chapter) st.progress = st.step / (st.step + screensLeft(story, id, node.chapter)), st.step++;
+    if (node.result === "win") st.progress = 1;
+    // Fixed on arrival, so asking someone can't rewrite text already read.
+    st.extra = (node.extra || []).flatMap((x, i) => passes(st, x.if) ? [i] : []);
+    return;
   }
 }
 
-function restartChapter(story, st) {
-  const fresh = { ...copyState(st.snap), snap: null };
-  arrive(story, fresh, st.snap.id);
-  return fresh;
+// Leaves a scene. A loss or a warning comes before wherever the story was going.
+function go(story, st, next) {
+  if (next === "BACK") next = st.after;
+  if (story.nodes[next].result !== "lose") {
+    const over = story.watch.find(w => isLost(st, w));
+    if (over) return arrive(story, st, over.lose);
+    const close = story.watch.find(w => isClose(story, st, w) && !st.warned[w.score]);
+    if (close) {
+      st.warned[close.score] = true;
+      st.after = next;
+      return arrive(story, st, close.warn);
+    }
+  }
+  arrive(story, st, next);
 }
 
-const visibleScores = (story, st) => story.visible.filter(v => !(st.flags.out && story.hiddenWhenOut.includes(v)));
+// Positions of the choices to show. Ones that cost too much are still shown.
+const openChoices = (story, st) => (story.nodes[st.id].choices || []).flatMap((c, i) => passes(st, c.if) ? [i] : []);
 
-const openChoices = (story, st) => (story.nodes[st.id].choices || []).filter(c => passes(st, c.if));
-
-function askQuestion(story, st, i) {
-  st.used[st.id + ":" + i] = true;
-  apply(st, story.nodes[st.id].ask[i]);
+function askPerson(story, st, i) {
+  st.used[st.id] = i;
+  apply(story, st, story.nodes[st.id].ask[i]);
 }
 
-function pick(story, st, choice) {
-  const before = { ...st.scores };
-  const extras = (choice.outIf || []).filter(o => passes(st, o.if));
-  apply(st, choice);
-  extras.forEach(o => apply(st, o));
-  const text = [...(choice.out || []), ...extras.flatMap(o => o.text || [])];
-  const next = choice.next || story.nodes[st.id].next;
-  if (!text.length && next !== "END") return arrive(story, st, next);
-  const change = visibleScores(story, st).map(v => [v, st.scores[v] - before[v]]).filter(c => c[1]);
-  st.result = { text, next, change };
+function pick(story, st, i) {
+  const node = story.nodes[st.id], choice = node.choices[i];
+  const more = (choice.outIf || []).flatMap((o, k) => passes(st, o.if) ? [k] : []);
+  const change = track(story, st, () => {
+    pay(st, choice.cost);
+    apply(story, st, choice);
+    more.forEach(k => apply(story, st, choice.outIf[k]));
+  });
+  st.result = { choice: i, more, change, next: choice.next || node.next };
+}
+
+function spend(story, st, picks) {
+  const node = story.nodes[st.id];
+  const change = track(story, st, () => picks.forEach(i => {
+    pay(st, node.projects[i].cost);
+    apply(story, st, node.projects[i]);
+  }));
+  st.result = { picks, react: (node.react || []).findIndex(r => passes(st, r.if)), change, next: node.next };
 }
 </script>
 
 <script>
-const KEY = "tarsus-save";
-const page = document.getElementById("page"), bar = document.getElementById("bar"), scores = document.getElementById("scores");
-let story, st, drawnAt = 0;
+const NAME = (new URLSearchParams(location.search).get("story") || "story").replace(/[^\w-]/g, "");
+const SAVE = `tarsus-2-${NAME}-save`, SEEN = `tarsus-2-${NAME}-endings`, LANG = "tarsus-lang";
+const $ = id => document.getElementById(id);
+const page = $("page");
+let ui, T, lang, story, st, drawnAt = 0;
 
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* play on without saving */ }
-}
-function load() {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    return s && story.nodes[s.id] && s.scores && s.flags && s.used && s.extra && s.snap ? s : null;
-  } catch { return null; }
-}
+const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* play on without saving */ } };
+const recall = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 
 function el(tag, props, ...kids) {
   const e = Object.assign(document.createElement(tag), props);
   e.append(...kids);
   return e;
 }
-const para = text => el("p", {}, ...text.split("**").map((t, i) => i % 2 ? el("strong", {}, t) : t));
-// The short delay stops a double click from also picking something on the next screen.
-const button = (label, act, className = "") => el("button", { type: "button", className, onclick() { if (performance.now() - drawnAt > 500) act(); } }, label);
+const figure = n => n.toLocaleString(T.numbers);
+const t = (key, values = {}) => T[key].replace(/\{(\w+)\}/g, (_, k) => typeof values[k] === "number" ? figure(values[k]) : values[k]);
+const para = text => el("p", {}, ...text.split("**").map((s, i) => i % 2 ? el("strong", {}, s) : s));
+const small = (text, cls = "") => el("p", { className: "small " + cls }, text);
+const list = (items, cls = "") => el("ul", { className: cls }, ...items.map(i => el("li", {}, ...[i].flat())));
+const group = (...kids) => el("div", { className: "group" }, ...kids);
 const heading = (tag, text) => el(tag, { tabIndex: -1 }, text);
+// Keeps the sign in front of the number in both directions.
+const signed = n => el("bdi", { dir: "ltr" }, (n > 0 ? "+" : "−") + figure(Math.abs(n)));
+const label = key => story.labels[key] || T[key];
+const priceOf = cost => ["money", "men"].filter(k => cost?.[k]).map(k => `${T[k]} ${figure(cost[k])}`).join(" · ");
+const changes = change => change.length ? [el("div", { className: "change" }, ...change.map(([k, n]) => el("span", { className: n < 0 ? "down" : "" }, label(k) + " ", signed(n))))] : [];
+const quote = (who, say) => el("div", { className: "said", tabIndex: -1 }, small(who), ...say.map(para));
+
+// Taps work at once. Only the second half of a double tap is ignored, so it can't also pick something on the next screen.
+const button = (text, act, className = "", note = "", price = "") => el("button", {
+  type: "button", className, onclick(e) { if (performance.now() - drawnAt > (e.detail > 1 ? 400 : 120)) act(); },
+}, text, ...(note ? [el("span", { className: "small" }, note)] : []), ...(price ? [el("span", { className: "small price" }, price)] : []));
 
 // Runs one step of the game, then saves and draws it.
 function step(act) {
   act();
-  save();
+  store(SAVE, st);
   draw();
 }
+const onward = next => group(button(T.continue, () => step(() => go(story, st, next)), "go"));
 
-function nextButtons(next) {
-  if (next !== "END") return [button("Continue", () => step(() => arrive(story, st, next)))];
-  return [
-    el("p", { className: "small" }, "The end"),
-    button("Play again", () => step(() => { st = newGame(story); })),
-    button("Restart this chapter", () => step(() => { st = restartChapter(story, st); })),
-  ];
-}
-
-function drawScores() {
-  const shown = visibleScores(story, st);
-  bar.hidden = !shown.length;
-  scores.replaceChildren(...shown.map(v => {
+function drawBar(money = st.money, men = st.men) {
+  const total = Object.keys(story.chapters).length, low = story.levels[st.level].warnAt;
+  $("bar").hidden = false;
+  $("chapter").textContent = t("chapterOf", { n: st.chapter, total });
+  $("purse").textContent = `${T.money} ${figure(money)} · ${T.men} ${figure(men)}`;
+  $("progress").setAttribute("aria-label", t("progress", { n: Math.round((st.chapter - 1 + st.progress) / total * 100) }));
+  $("progress").replaceChildren(...Array.from({ length: total }, (_, i) => {
+    const fill = el("b");
+    fill.style.width = (i + 1 < st.chapter ? 1 : i + 1 > st.chapter ? 0 : st.progress) * 100 + "%";
+    return el("i", {}, fill);
+  }));
+  $("scores").replaceChildren(...story.visible.map(v => {
     const fill = el("b");
     fill.style.width = st.scores[v] * 10 + "%";
-    const box = el("div", {}, story.labels[v], el("i", {}, fill));
+    const box = el("div", { className: st.scores[v] <= low ? "low" : "" }, story.labels[v], el("i", {}, fill));
     box.setAttribute("role", "img");
-    box.setAttribute("aria-label", `${story.labels[v]}: ${st.scores[v]} out of 10`);
+    box.setAttribute("aria-label", t("scoreOutOf", { label: story.labels[v], n: st.scores[v], max: 10 }));
     return box;
   }));
 }
 
-function show(parts, side, focus) {
+function show(parts, side, kind = "", focus) {
   page.className = "scene";
-  page.replaceChildren(el("div", {}, ...parts), el("div", { className: "side" }, ...side));
+  page.replaceChildren(el("article", { className: "page " + kind }, ...parts), el("div", { className: "side" }, ...side));
   drawnAt = performance.now();
-  if (focus) return focus.focus({ preventScroll: true });
+  if (focus) {
+    focus.focus({ preventScroll: true });
+    return focus.scrollIntoView({ block: "nearest" });
+  }
   scrollTo(0, 0);
   page.querySelector("h1, h2")?.focus({ preventScroll: true });
 }
 
-function draw(askedIndex) {
+const goalsOf = chapter => story.chapters[chapter].goals.map(g => g.text);
+const goalsNote = () => el("details", {}, el("summary", {}, T.yearGoals), list(goalsOf(st.chapter)));
+
+function draw(asked) {
+  drawBar();
   const node = story.nodes[st.id];
-  const chapter = story.chapters[node.chapter];
-  drawScores();
+  if (st.card) return drawCard();
+  if (st.result) return drawResult(node);
+  if (node.kind === "plan") return drawPlan(node);
+  if (node.kind === "recap") return drawRecap(node);
+  if (node.kind === "ending") return drawEnding(node);
 
-  if (st.result) {
-    const { text, change, next } = st.result;
-    return show([
-      ...(chapter ? [el("p", { className: "small" }, chapter)] : []),
-      heading("h2", node.title),
-      ...text.map(para),
-      ...(change.length ? [el("p", { className: "change" }, change.map(([v, n]) => `${story.labels[v]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`).join(" · "))] : []),
-    ], [el("div", { className: "group" }, ...nextButtons(next))]);
-  }
-
-  const body = el("article", { className: node.kind === "history" ? "history" : "" });
-  const label = [node.kind === "history" && "History", chapter].filter(Boolean).join(" · ");
-  if (label) body.append(el("p", { className: "small" }, label));
-  body.append(heading("h2", node.title), ...node.text.map(para), ...st.extra.flatMap(i => node.extra[i].text.map(para)));
+  const body = [...(T[node.kind] ? [small(T[node.kind], "kind")] : []), ...sceneText(node)];
   if (node.sources) {
-    body.append(el("p", { className: "small" }, "Sources"), el("ul", {}, ...node.sources.map(s =>
-      el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)))));
+    body.push(small(T.sources), list(node.sources.map(s => el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)), "small"));
   }
-
-  const replies = [], questions = [];
-  let latest;
-  (node.ask || []).forEach((q, i) => {
-    if (st.used[st.id + ":" + i]) {
-      const reply = el("div", { className: "reply", tabIndex: -1 }, el("p", { className: "small" }, q.who), ...q.say.map(para));
-      if (i === askedIndex) latest = reply;
-      replies.push(reply);
-    } else if (passes(st, q.if)) {
-      questions.push(button(q.who, () => { askQuestion(story, st, i); save(); draw(i); }, "ask"));
-    }
+  const open = openChoices(story, st).map(i => {
+    const c = node.choices[i], price = priceOf(c.cost), ok = canAfford(st, c.cost);
+    const b = button(c.label, () => step(() => pick(story, st, i)), "", "", ok ? price : `${price}. ${T.notEnough}`);
+    b.disabled = !ok;
+    return b;
   });
-  if (questions.length) questions.unshift(el("p", { className: "small" }, "Ask"));
+  const used = st.used[st.id], askable = used === undefined ? (node.ask || []).filter(q => passes(st, q.if)) : [];
+  const reply = used === undefined ? [] : [quote(node.ask[used].who, node.ask[used].say)];
+  show([...body, ...reply], [
+    ...(askable.length ? [group(small(T.ask), ...askable.map(q =>
+      button(q.who, () => { askPerson(story, st, node.ask.indexOf(q)); store(SAVE, st); draw(true); }, "ask")))] : []),
+    open.length ? group(small(T.choose), ...open) : onward(node.next),
+    ...(node.chapter && open.length ? [goalsNote()] : []),
+  ], node.kind, asked && reply[0]);
+}
 
-  const choices = openChoices(story, st).map(c => button(c.label, () => step(() => pick(story, st, c))));
-  show([body, ...replies], [
-    ...(questions.length ? [el("div", { className: "group" }, ...questions)] : []),
-    el("div", { className: "group" }, ...(choices.length ? choices : nextButtons(node.next))),
-  ], latest);
-  latest?.scrollIntoView({ block: "nearest" });
+const sceneText = node => [
+  heading("h2", node.title), ...(node.text || []).map(para), ...st.extra.flatMap(i => node.extra[i].text.map(para)),
+  ...(node.kind === "recap" ? [] : changes(st.entered)),
+];
+
+function drawCard() {
+  const first = st.chapter === +Object.keys(story.chapters)[0];
+  show([
+    small(t("chapterOf", { n: st.chapter, total: Object.keys(story.chapters).length }), "kind"),
+    heading("h2", story.chapters[st.chapter].name),
+    ...(first ? [el("h3", {}, T.mainGoal), ...story.goal.map(para), para(t("howYouLose", { scores: story.visible.map(label).join(T.comma) }))] : []),
+    el("h3", {}, T.yearGoals), list(goalsOf(st.chapter)),
+  ], [group(button(T.begin, () => step(() => { st.card = false; }), "go"))]);
+}
+
+function drawPlan(node) {
+  const picks = new Set();
+  const left = k => st[k] - [...picks].reduce((sum, i) => sum + (node.projects[i].cost?.[k] || 0), 0);
+  const buttons = node.projects.map((p, i) =>
+    button(p.label, () => { picks.delete(i) || picks.add(i); refresh(); }, "", p.about, priceOf(p.cost)));
+  function refresh() {
+    buttons.forEach((b, i) => {
+      b.setAttribute("aria-pressed", picks.has(i));
+      b.disabled = !picks.has(i) && !canAfford({ money: left("money"), men: left("men") }, node.projects[i].cost);
+    });
+    drawBar(left("money"), left("men"));
+  }
+  show(sceneText(node), [
+    group(small(T.budgetHelp), ...buttons),
+    group(button(T.budgetDone, () => step(() => spend(story, st, [...picks].sort((a, b) => a - b))), "go")),
+    goalsNote(),
+  ]);
+  refresh();
+}
+
+function drawResult(node) {
+  const { choice, more, picks, react, change, next } = st.result;
+  const c = picks ? null : node.choices[choice];
+  const said = picks ? node.react?.[react] : c.react;
+  const text = picks
+    ? picks.length ? [list(picks.map(i => [el("strong", {}, node.projects[i].label), ...node.projects[i].out.map(para)]))] : [para(T.budgetNone)]
+    : [small(c.label), ...c.out.map(para), ...more.flatMap(k => (c.outIf[k].text || []).map(para))];
+  show([heading("h2", node.title), ...text, ...(said ? [quote(said.who, said.say)] : []), ...changes(change)], [onward(next)]);
+}
+
+function drawRecap(node) {
+  const rows = story.visible.map(v => {
+    const why = {};
+    for (const [id, change] of st.log) for (const [k, n] of change) if (k === v) why[id] = (why[id] || 0) + n;
+    const from = st.snap.scores[v], to = st.scores[v];
+    const reasons = Object.entries(why).filter(r => r[1]).map(([id, n]) => el("span", {}, (id === st.id ? T.yearGoals : story.nodes[id].title) + " ", signed(n)));
+    return [el("strong", {}, label(v)), " ", el("bdi", {}, from === to ? T.noChange : t("fromTo", { from, to })),
+      el("p", { className: "small" }, ...reasons.flatMap((r, i) => i ? [" · ", r] : [r]))];
+  });
+  const goals = story.chapters[node.chapter].goals.map((g, i) => [el("strong", {}, T[st.goals[i] ? "met" : "missed"] + ". "), g.text]);
+  const views = (node.views || []).flatMap(v => {
+    const said = v.say.find(s => passes(st, s.if));
+    return said ? [quote(v.who, said.text)] : [];
+  });
+  show([small(T.recap, "kind"), ...sceneText(node),
+    el("h3", {}, T.yearGoals), list(goals, "rows"),
+    el("h3", {}, T.changes), list(rows, "rows"),
+    el("h3", {}, T.seen), ...views,
+  ], [onward(node.next)]);
+}
+
+function drawEnding(node) {
+  const all = Object.keys(story.nodes).filter(id => story.nodes[id].kind === "ending");
+  const seen = new Set([...(recall(SEEN) || []), st.id].filter(id => all.includes(id)));
+  store(SEEN, [...seen]);
+  const left = all.length - seen.size, total = Object.keys(story.chapters).length, won = node.result === "win";
+  const again = button(T.again, drawTitle);
+  show([el("p", { className: "verdict" }, won ? T.win : node.honour ? T.loseHonour : T.lose), ...sceneText(node),
+    ...(won ? [] : [para(t("lasted", { n: st.chapter, total }))]),
+    el("h3", {}, T.man), ...story.portraits.find(p => passes(st, p.if)).text.map(para),
+    small(t(left ? "endings" : "allEndings", { n: all.indexOf(st.id) + 1, total: all.length, left })),
+  ], [group(...(!won && st.level === "easy" ? [button(T.restartChapter, () => step(() => { st = restartChapter(story, st); }), "go")] : []), again)], won || node.honour ? "" : "crisis");
 }
 
 const PATTERN = `<svg aria-hidden="true"><defs><pattern id="stars" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -242,27 +448,64 @@ const PATTERN = `<svg aria-hidden="true"><defs><pattern id="stars" width="40" he
   <path d="M0 5.9 5.9 0M34.1 0 40 5.9M40 34.1 34.1 40M5.9 40 0 34.1M0 20H5.9M34.1 20H40M20 0V5.9M20 34.1V40"/></g></pattern></defs>
   <rect width="100%" height="100%" fill="url(#stars)"/></svg>`;
 
-function drawTitle() {
-  const saved = load();
-  const start = button("New game", () => {
-    if (saved && !start.dataset.sure) {
-      start.dataset.sure = "yes";
-      start.textContent = "Start over and lose your saved game?";
-      return;
-    }
-    step(() => { st = newGame(story); });
-  });
-  const buttons = saved ? [button("Continue", () => { st = saved; draw(); }), start] : [start];
-  bar.hidden = true;
-  show([heading("h1", story.title), ...buttons], []);
-  page.className = "title";
-  page.insertAdjacentHTML("afterbegin", PATTERN);
+function savedGame() {
+  const s = recall(SAVE), node = s && story.nodes[s.id];
+  return node && story.chapters[s.chapter] && node.kind !== "ending" ? s : null;
 }
 
-fetch("story.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(s => { story = s; document.title = s.title; drawTitle(); })
-  .catch(() => page.replaceChildren(el("p", {}, "The game didn't load. Check your connection and reload the page.")));
+function drawTitle() {
+  const saved = savedGame();
+  st = null;
+  const start = level => {
+    const b = button(T[level], () => {
+      if (saved && !b.dataset.sure) {
+        b.dataset.sure = "yes";
+        b.firstChild.data = T.sure;
+        return;
+      }
+      step(() => { st = newGame(story, level); });
+    }, "", T[level + "About"]);
+    return b;
+  };
+  $("bar").hidden = true;
+  show([heading("h1", story.title)], [group(...(saved ? [button(T.continueGame, () => { st = saved; draw(); }, "go")] : []), start("easy"), start("hard"))]);
+  page.className = "title";
+  page.firstChild.insertAdjacentHTML("afterbegin", PATTERN);
+}
+
+const storyFile = code => `${NAME}.${code}.json`;
+async function getJson(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+async function useLanguage(code) {
+  story = await getJson(storyFile(code));
+  lang = code;
+  T = ui.text[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = T.dir;
+  document.title = story.title;
+  st ? draw() : drawTitle();
+}
+
+async function start() {
+  ui = await getJson("ui.json");
+  const codes = ui.stories[NAME] || ["en"];
+  const other = () => codes[(codes.indexOf(lang) + 1) % codes.length];
+  const wanted = recall(LANG);
+  await useLanguage(codes.includes(wanted) ? wanted : codes[0]);
+  const b = $("lang");
+  b.hidden = codes.length < 2;
+  b.textContent = ui.text[other()].langName;
+  b.onclick = async () => {
+    await useLanguage(other());
+    store(LANG, lang);
+    b.textContent = ui.text[other()].langName;
+  };
+}
+start().catch(() => page.replaceChildren(el("p", {}, T?.loadError || "The game didn't load. Reload the page.")));
 </script>
 </body>
 </html>
